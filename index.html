@@ -126,6 +126,39 @@
   .home-sub{font-size:15px; color:var(--muted); line-height:1.6}
   .home-actions{display:flex; flex-direction:column; gap:10px; width:100%; margin-top:8px}
   .home-actions .btn{width:100%; padding:17px; font-size:16px}
+  .modes{display:flex; flex-direction:column; gap:10px; width:100%; margin-top:8px}
+  .mode-btn{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding:16px 18px; border-radius:12px; border:1px solid var(--line);
+    background:var(--bg); color:var(--ink); font-size:16px; font-weight:600; cursor:pointer;
+    font-family:inherit;
+  }
+  .mode-btn small{color:var(--muted); font-weight:400; font-size:13px; white-space:nowrap}
+  .mode-btn:active{transform:scale(.985)}
+  .mode-btn:disabled{opacity:.45; cursor:default}
+  .sect{font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted);
+    width:100%; text-align:left; margin-top:16px; border-bottom:1px solid var(--line); padding-bottom:6px}
+  .sec-meta{font-size:12px; color:var(--muted); line-height:1.5}
+  .why{font-size:14px; color:var(--muted); line-height:1.55; text-align:left; width:100%}
+  .choices button small{display:block; color:var(--muted); font-weight:400; font-size:13px; margin-top:3px}
+  .link{background:none; border:none; color:var(--accent); font-size:13px; cursor:pointer;
+    text-decoration:underline; padding:4px; font-family:inherit}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; width:100%}
+  .chip{padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg);
+    font-size:18px; cursor:pointer; user-select:none}
+  .chip:active{transform:scale(.95)}
+  .chip.right{border-color:var(--good); color:var(--good)}
+  .chip.wrong{border-color:var(--bad); color:var(--bad)}
+  .fill-zh{font-size:24px; line-height:1.9}
+  .fill-zh u{border-bottom:3px solid var(--accent); color:var(--accent); text-decoration:none; padding:0 8px}
+  .guide-view{width:100%; text-align:left; font-size:14px; line-height:1.65; max-height:56vh;
+    overflow:auto; color:var(--ink)}
+  .guide-view h3{font-size:15px; margin:14px 0 6px}
+  .guide-view p{margin:6px 0; color:var(--muted)}
+  .guide-view b{color:var(--ink)}
+  .guide-view table{width:100%; border-collapse:collapse; margin:8px 0}
+  .guide-view td, .guide-view th{border:1px solid var(--line); padding:6px 8px; font-size:13px}
+  .guide-view ul{margin:6px 0; padding-left:20px; color:var(--muted)}
   .types{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; font-size:12px; color:var(--muted)}
   .types span{background:var(--bg); border:1px solid var(--line); padding:4px 10px; border-radius:99px}
   /* done */
@@ -157,6 +190,7 @@
 <script>
 "use strict";
 const DECK = [{"id":"hsk3-00001","h":"爱","t":"愛","p":"ài","e":"to love; to be fond of","ez":"我爱我的家人。","ep":"Wǒ ài wǒ de jiārén.","ee":"I love my family.","ec":"我＿＿我的家人。","pos":"verb","tiles":["我","爱","我","的","家人"]},{"id":"hsk3-00002","h":"八","t":"八","p":"bā","e":"eight","ez":"我们八号去电影院。","ep":"Wǒmen bā hào qù diànyǐngyuàn.","ee":"We go to the cinema on the 8th.","ec":"我们＿＿号去电影院。","pos":"numeral","tiles":["我们","八","号","去","电影院"]},{"id":"hsk3-00003","h":"爸爸","t":"爸爸","p":"bàba","e":"father; dad","ez":"我爸爸在医院工作。","ep":"Wǒ bàba zài yīyuàn gōngzuò.","ee":"My dad works in a hospital.","ec":"我＿＿在医院工作。","pos":"noun","tiles":["我","爸爸","在","医院","工作"]},{"id":"hsk3-00004","h":"吧","t":"吧","p":"ba","e":"particle marking a suggestion or soft question","ez":"我们去超市买东西吧。","ep":"Wǒmen qù chāoshì mǎi dōngxi ba.","ee":"Let's go shopping at the supermarket.","ec":"我们去超市买东西＿＿。","pos":"particle","tiles":["我们","去","超市","买","东西","吧"]},{"id":"hsk3-00005","h":"白天","t":"白天","p":"báitiān","e":"daytime","ez":"白天很热，晚上很冷。","ep":"Báitiān hěn rè, wǎnshang hěn lěng.","ee":"It is hot in the daytime and cold at night.","ec":"＿＿很热，晚上很冷。","pos":"noun","tiles":["白天","很","热","晚上","很","冷"]},{"id":"hsk3-00006","h":"百","t":"百","p":"bǎi","e":"hundred","ez":"一百个学生在这里上课。","ep":"Yìbǎi gè xuéshēng zài zhèlǐ shàngkè.","ee":"One hundred students have class here.","ec":"一＿＿个学生在这里上课。","pos":"numeral","tiles":["一","百","个","学生","在","这里","上课"]},{"id":"hsk3-00007","h":"半","t":"半","p":"bàn","e":"half; half past (the hour)","ez":"现在十二点半。","ep":"Xiànzài shí'èr diǎn bàn.","ee":"It is half past twelve now.","ec":"现在十二点＿＿。","pos":"numeral","tiles":["现在","十","二","点","半"]},{"id":"hsk3-00008","h":"包子","t":"包子","p":"bāozi","e":"steamed stuffed bun","ez":"我早上吃了三个包子。","ep":"Wǒ zǎoshang chīle sān ge bāozi.","ee":"I ate three steamed buns in the morning.","ec":"我早上吃了三个＿＿。","pos":"noun","tiles":["我","早上","吃","了","三","个","包子"]},{"id":"hsk3-00009","h":"杯子","t":"杯子","p":"bēizi","e":"cup; glass","ez":"桌子上有一个杯子。","ep":"Zhuōzi shàng yǒu yì ge bēizi.","ee":"There is a cup on the table.","ec":"桌子上有一个＿＿。","pos":"noun","tiles":["桌子","上","有","一","个","杯子"]},{"id":"hsk3-00010","h":"本","t":"本","p":"běn","e":"measure word for books and notebooks","ez":"我买了两本书。","ep":"Wǒ mǎile liǎng běn shū.","ee":"I bought two books.","ec":"我买了两＿＿书。","pos":"classifier","tiles":["我","买","了","两","本","书"]},{"id":"hsk3-00011","h":"边","t":"邊","p":"biān","e":"side; edge; suffix -side (上边 'on top')","ez":"杯子在桌子上边。","ep":"Bēizi zài zhuōzi shàngbian.","ee":"The cup is on top of the table.","ec":"杯子在桌子上＿＿。","pos":"noun","tiles":["杯子","在","桌子","上","边"]},{"id":"hsk3-00012","h":"病","t":"病","p":"bìng","e":"illness; to fall ill; to be ill","ez":"他生病了，不能来上课。","ep":"Tā shēngbìng le, bù néng lái shàngkè.","ee":"He is ill and cannot come to class.","ec":"他生＿＿了，不能来上课。","pos":"noun","tiles":["他","生病","了","不","能","来","上课"]},{"id":"hsk3-00013","h":"不","t":"不","p":"bù","e":"not (negation)","ez":"我不是学生，我是老师。","ep":"Wǒ bú shì xuéshēng, wǒ shì lǎoshī.","ee":"I am not a student, I am a teacher.","ec":"我＿＿是学生，我是老师。","pos":"adverb","tiles":["我","不","是","学生","我","是","老师"]},{"id":"hsk3-00014","h":"不客气","t":"不客氣","p":"bú kèqi","e":"you're welcome; not polite","ez":"不客气，你多吃一点儿。","ep":"Bú kèqi, nǐ duō chī yìdiǎnr.","ee":"You're welcome, please eat a little more.","ec":"＿＿，你多吃一点儿。","pos":"","tiles":["不客气","你","多","吃","一点儿"]},{"id":"hsk3-00015","h":"不要","t":"不要","p":"búyào","e":"do not (ask somebody to not do something)","ez":"上课的时候不要打电话。","ep":"Shàngkè de shíhou búyào dǎ diànhuà.","ee":"Do not make phone calls during class.","ec":"上课的时候＿＿打电话。","pos":"adverb","tiles":["上课","的","时候","不要","打电话"]},{"id":"hsk3-00016","h":"菜","t":"菜","p":"cài","e":"dish; vegetable","ez":"这个菜很好吃。","ep":"Zhège cài hěn hǎochī.","ee":"This dish is very tasty.","ec":"这个＿＿很好吃。","pos":"noun","tiles":["这个","菜","很","好吃"]},{"id":"hsk3-00017","h":"茶","t":"茶","p":"chá","e":"tea","ez":"你喜欢喝茶吗？","ep":"Nǐ xǐhuan hē chá ma?","ee":"Do you like drinking tea?","ec":"你喜欢喝＿＿吗？","pos":"noun","tiles":["你","喜欢","喝","茶","吗"]},{"id":"hsk3-00018","h":"唱","t":"唱","p":"chàng","e":"to sing","ez":"他喜欢唱中国歌。","ep":"Tā xǐhuan chàng Zhōngguó gē.","ee":"He likes to sing Chinese songs.","ec":"他喜欢＿＿中国歌。","pos":"verb","tiles":["他","喜欢","唱","中国","歌"]},{"id":"hsk3-00019","h":"超市","t":"超市","p":"chāoshì","e":"supermarket","ez":"超市里的东西很便宜。","ep":"Chāoshì lǐ de dōngxi hěn piányi.","ee":"Things in the supermarket are very cheap.","ec":"＿＿里的东西很便宜。","pos":"noun","tiles":["超市","里","的","东西","很","便宜"]},{"id":"hsk3-00020","h":"车","t":"車","p":"chē","e":"vehicle; car","ez":"我星期六坐车去上学。","ep":"Wǒ xīngqīliù zuò chē qù shàngxué.","ee":"I take a vehicle to school on Saturdays.","ec":"我星期六坐＿＿去上学。","pos":"noun","tiles":["我","星期","六","坐","车","去","上学"]},{"id":"hsk3-00021","h":"吃","t":"喫","p":"chī","e":"to eat","ez":"我们都爱吃中国菜。","ep":"Wǒmen dōu ài chī Zhōngguó cài.","ee":"We all love to eat Chinese food.","ec":"我们都爱＿＿中国菜。","pos":"verb","tiles":["我们","都","爱","吃","中国","菜"]},{"id":"hsk3-00022","h":"出租车","t":"出租車","p":"chūzūchē","e":"taxi","ez":"我们坐出租车去电影院。","ep":"Wǒmen zuò chūzūchē qù diànyǐngyuàn.","ee":"We take a taxi to the cinema.","ec":"我们坐＿＿去电影院。","pos":"noun","tiles":["我们","坐","出租车","去","电影院"]},{"id":"hsk3-00023","h":"穿","t":"穿","p":"chuān","e":"to wear; to put on","ez":"今天很冷，我穿了三件衣服。","ep":"Jīntiān hěn lěng, wǒ chuānle sān jiàn yīfu.","ee":"It is cold today, so I put on three pieces of clothing.","ec":"今天很冷，我＿＿了三件衣服。","pos":"verb","tiles":["今天","很","冷","我","穿","了","三","件","衣服"]},{"id":"hsk3-00024","h":"打电话","t":"打電話","p":"dǎ diànhuà","e":"to make a phone call","ez":"我给妈妈打电话。","ep":"Wǒ gěi māma dǎ diànhuà.","ee":"I am making a phone call to Mom.","ec":"我给妈妈＿＿。","pos":"","tiles":["我","给","妈妈","打电话"]},{"id":"hsk3-00025","h":"大","t":"大","p":"dà","e":"big; large; old (in age)","ez":"这个学校很大。","ep":"Zhège xuéxiào hěn dà.","ee":"This school is very big.","ec":"这个学校很＿＿。","pos":"adjective","tiles":["这个","学校","很","大"]},{"id":"hsk3-00026","h":"大家","t":"大家","p":"dàjiā","e":"everybody","ez":"大家好，我是新学生。","ep":"Dàjiā hǎo, wǒ shì xīn xuéshēng.","ee":"Hello everyone, I am a new student.","ec":"＿＿好，我是新学生。","pos":"pronoun","tiles":["大家","好","我","是","新","学生"]},{"id":"hsk3-00027","h":"大学","t":"大學","p":"dàxué","e":"university","ez":"我在大学学习汉语。","ep":"Wǒ zài dàxué xuéxí Hànyǔ.","ee":"I study Chinese at a university.","ec":"我在＿＿学习汉语。","pos":"noun","tiles":["我","在","大学","学习","汉语"]},{"id":"hsk3-00028","h":"大学生","t":"大學生","p":"dàxuéshēng","e":"university student","ez":"我儿子是大学生。","ep":"Wǒ érzi shì dàxuéshēng.","ee":"My son is a university student.","ec":"我儿子是＿＿。","pos":"noun","tiles":["我","儿子","是","大学生"]},{"id":"hsk3-00029","h":"到","t":"到","p":"dào","e":"to arrive; to reach","ez":"他几点到学校？","ep":"Tā jǐ diǎn dào xuéxiào?","ee":"What time does he get to school?","ec":"他几点＿＿学校？","pos":"verb","tiles":["他","几","点","到","学校"]},{"id":"hsk3-00030","h":"的","t":"的","p":"de","e":"particle marking possession or attributes","ez":"这个杯子是我的。","ep":"Zhège bēizi shì wǒ de.","ee":"This cup is mine.","ec":"这个杯子是我＿＿。","pos":"particle","tiles":["这个","杯子","是","我","的"]},{"id":"hsk3-00031","h":"弟弟","t":"弟弟","p":"dìdi","e":"younger brother","ez":"我弟弟今年八岁。","ep":"Wǒ dìdi jīnnián bā suì.","ee":"My younger brother is eight years old this year.","ec":"我＿＿今年八岁。","pos":"noun","tiles":["我","弟弟","今年","八","岁"]},{"id":"hsk3-00032","h":"第","t":"第","p":"dì","e":"prefix forming ordinal numbers (第一 'first')","ez":"我是第一个到学校的。","ep":"Wǒ shì dì yī ge dào xuéxiào de.","ee":"I was the first one to get to school.","ec":"我是＿＿一个到学校的。","pos":"prefix","tiles":["我","是","第","一","个","到","学校","的"]},{"id":"hsk3-00033","h":"点","t":"點","p":"diǎn","e":"o'clock (hour); measure for time","ez":"现在五点了，我们回家吧。","ep":"Xiànzài wǔ diǎn le, wǒmen huí jiā ba.","ee":"It is five o'clock now; let's go home.","ec":"现在五＿＿了，我们回家吧。","pos":"classifier","tiles":["现在","五","点","了","我们","回","家","吧"]},{"id":"hsk3-00034","h":"电话","t":"電話","p":"diànhuà","e":"telephone; phone call","ez":"妈妈的电话在桌子上。","ep":"Māma de diànhuà zài zhuōzi shàng.","ee":"Mom's phone is on the table.","ec":"妈妈的＿＿在桌子上。","pos":"noun","tiles":["妈妈","的","电话","在","桌子","上"]},{"id":"hsk3-00035","h":"电脑","t":"電腦","p":"diànnǎo","e":"computer","ez":"我的电脑很新。","ep":"Wǒ de diànnǎo hěn xīn.","ee":"My computer is very new.","ec":"我的＿＿很新。","pos":"noun","tiles":["我","的","电脑","很","新"]},{"id":"hsk3-00036","h":"电视","t":"電視","p":"diànshì","e":"television; TV","ez":"他晚上在家看电视。","ep":"Tā wǎnshang zài jiā kàn diànshì.","ee":"He watches TV at home in the evening.","ec":"他晚上在家看＿＿。","pos":"noun","tiles":["他","晚上","在","家","看","电视"]},{"id":"hsk3-00037","h":"电影","t":"電影","p":"diànyǐng","e":"movie; film","ez":"我喜欢看中国电影。","ep":"Wǒ xǐhuan kàn Zhōngguó diànyǐng.","ee":"I like watching Chinese movies.","ec":"我喜欢看中国＿＿。","pos":"noun","tiles":["我","喜欢","看","中国","电影"]},{"id":"hsk3-00038","h":"电影院","t":"電影院","p":"diànyǐngyuàn","e":"cinema","ez":"电影院里有很多人。","ep":"Diànyǐngyuàn lǐ yǒu hěn duō rén.","ee":"There are many people in the cinema.","ec":"＿＿里有很多人。","pos":"noun","tiles":["电影院","里","有","很","多","人"]},{"id":"hsk3-00039","h":"店","t":"店","p":"diàn","e":"shop; store","ez":"这家店卖的衣服很贵。","ep":"Zhè jiā diàn mài de yīfu hěn guì.","ee":"The clothes sold in this shop are very expensive.","ec":"这家＿＿卖的衣服很贵。","pos":"noun","tiles":["这","家","店","卖","的","衣服","很","贵"]},{"id":"hsk3-00040","h":"东西","t":"東西","p":"dōngxi","e":"thing; stuff","ez":"超市的东西很便宜。","ep":"Chāoshì de dōngxi hěn piányi.","ee":"Things in the supermarket are cheap.","ec":"超市的＿＿很便宜。","pos":"noun","tiles":["超市","的","东西","很","便宜"]},{"id":"hsk3-00041","h":"都","t":"都","p":"dōu","e":"all; both","ez":"我们都是他的学生。","ep":"Wǒmen dōu shì tā de xuéshēng.","ee":"We are all his students.","ec":"我们＿＿是他的学生。","pos":"adverb","tiles":["我们","都","是","他","的","学生"]},{"id":"hsk3-00042","h":"读","t":"讀","p":"dú","e":"to read; to study (at school)","ez":"我会读一点儿汉字。","ep":"Wǒ huì dú yìdiǎnr Hànzì.","ee":"I can read a little Chinese.","ec":"我会＿＿一点儿汉字。","pos":"verb","tiles":["我","会","读","一点儿","汉字"]},{"id":"hsk3-00043","h":"读书","t":"讀書","p":"dúshū","e":"to read (a book); to attend school","ez":"我女儿天天在家读书。","ep":"Wǒ nǚ'ér tiāntiān zài jiā dúshū.","ee":"My daughter reads at home every day.","ec":"我女儿天天在家＿＿。","pos":"verb","tiles":["我","女儿","天","天","在","家","读书"]},{"id":"hsk3-00044","h":"对","t":"對","p":"duì","e":"right; correct; toward","ez":"对，他是我哥哥。","ep":"Duì, tā shì wǒ gēge.","ee":"Right, he is my older brother.","ec":"＿＿，他是我哥哥。","pos":"adjective","tiles":["对","他","是","我","哥哥"]},{"id":"hsk3-00045","h":"对不起","t":"對不起","p":"duìbuqǐ","e":"sorry; excuse me","ez":"对不起，我来晚了。","ep":"Duìbùqǐ, wǒ lái wǎn le.","ee":"Sorry, I came late.","ec":"＿＿，我来晚了。","pos":"verb","tiles":["对不起","我","来","晚","了"]},{"id":"hsk3-00046","h":"多","t":"多","p":"duō","e":"many; much; more","ez":"学校里的人很多。","ep":"Xuéxiào lǐ de rén hěn duō.","ee":"There are many people in the school.","ec":"学校里的人很＿＿。","pos":"adjective","tiles":["学校","里","的","人","很","多"]},{"id":"hsk3-00047","h":"多少","t":"多少","p":"duōshao","e":"how many; how much","ez":"这件衣服多少钱？","ep":"Zhè jiàn yīfu duōshao qián?","ee":"How much is this piece of clothing?","ec":"这件衣服＿＿钱？","pos":"pronoun","tiles":["这","件","衣服","多少","钱"]},{"id":"hsk3-00048","h":"儿子","t":"兒子","p":"érzi","e":"son","ez":"我儿子会开车。","ep":"Wǒ érzi huì kāichē.","ee":"My son can drive.","ec":"我＿＿会开车。","pos":"noun","tiles":["我","儿子","会","开车"]},{"id":"hsk3-00049","h":"二","t":"二","p":"èr","e":"two","ez":"今年二月我来中国。","ep":"Jīnnián èr yuè wǒ lái Zhōngguó.","ee":"This February I am coming to China.","ec":"今年＿＿月我来中国。","pos":"numeral","tiles":["今年","二","月","我","来","中国"]},{"id":"hsk3-00050","h":"饭","t":"飯","p":"fàn","e":"cooked rice; meal","ez":"我们中午十二点吃午饭。","ep":"Wǒmen zhōngwǔ shí'èr diǎn chī wǔfàn.","ee":"We eat lunch at twelve o'clock at noon.","ec":"我们中午十二点吃午＿＿。","pos":"noun","tiles":["我们","中午","十","二","点","吃","午饭"]},{"id":"hsk3-00051","h":"饭店","t":"飯店","p":"fàndiàn","e":"restaurant; hotel","ez":"饭店的菜很好吃。","ep":"Fàndiàn de cài hěn hǎochī.","ee":"The food in the restaurant is very tasty.","ec":"＿＿的菜很好吃。","pos":"noun","tiles":["饭店","的","菜","很","好吃"]},{"id":"hsk3-00052","h":"房间","t":"房間","p":"fángjiān","e":"room","ez":"我的房间很小，桌子很大。","ep":"Wǒ de fángjiān hěn xiǎo, zhuōzi hěn dà.","ee":"My room is very small, but the table is very big.","ec":"我的＿＿很小，桌子很大。","pos":"noun","tiles":["我","的","房间","很","小","桌子","很","大"]},{"id":"hsk3-00053","h":"飞机","t":"飛機","p":"fēijī","e":"airplane","ez":"我坐飞机去看我妈妈。","ep":"Wǒ zuò fēijī qù kàn wǒ māma.","ee":"I take a plane to see my mom.","ec":"我坐＿＿去看我妈妈。","pos":"noun","tiles":["我","坐","飞机","去","看","我","妈妈"]},{"id":"hsk3-00054","h":"非常","t":"非常","p":"fēicháng","e":"very; extremely","ez":"今天的天气非常好。","ep":"Jīntiān de tiānqì fēicháng hǎo.","ee":"The weather today is extremely good.","ec":"今天的天气＿＿好。","pos":"adverb","tiles":["今天","的","天气","非常","好"]},{"id":"hsk3-00055","h":"分","t":"分","p":"fēn","e":"minute (of the hour); to divide; mark","ez":"现在八点十分。","ep":"Xiànzài bā diǎn shí fēn.","ee":"It is ten past eight now.","ec":"现在八点十＿＿。","pos":"classifier","tiles":["现在","八","点","十","分"]},{"id":"hsk3-00056","h":"分钟","t":"分鐘","p":"fēnzhōng","e":"minute (unit of time)","ez":"上课四十分钟。","ep":"Shàngkè sìshí fēnzhōng.","ee":"The class lasts forty minutes.","ec":"上课四十＿＿。","pos":"classifier","tiles":["上课","四","十","分钟"]},{"id":"hsk3-00057","h":"高兴","t":"高興","p":"gāoxìng","e":"happy; glad","ez":"我非常高兴见到你。","ep":"Wǒ fēicháng gāoxìng jiàndào nǐ.","ee":"I am very happy to meet you.","ec":"我非常＿＿见到你。","pos":"adjective","tiles":["我","非常","高兴","见","到","你"]},{"id":"hsk3-00058","h":"哥哥","t":"哥哥","p":"gēge","e":"older brother","ez":"我哥哥在超市工作。","ep":"Wǒ gēge zài chāoshì gōngzuò.","ee":"My older brother works in a supermarket.","ec":"我＿＿在超市工作。","pos":"noun","tiles":["我","哥哥","在","超市","工作"]},{"id":"hsk3-00059","h":"歌","t":"歌","p":"gē","e":"song","ez":"我喜欢唱中国歌。","ep":"Wǒ xǐhuan chàng Zhōngguó gē.","ee":"I like to sing Chinese songs.","ec":"我喜欢唱中国＿＿。","pos":"noun","tiles":["我","喜欢","唱","中国","歌"]},{"id":"hsk3-00060","h":"个","t":"個","p":"gè","e":"general measure word","ez":"我买了个大苹果。","ep":"Wǒ mǎile ge dà píngguǒ.","ee":"I bought a big apple.","ec":"我买了＿＿大苹果。","pos":"classifier","tiles":["我","买","了","个","大","苹果"]},{"id":"hsk3-00061","h":"给","t":"給","p":"gěi","e":"to give; to; for","ez":"妈妈给我买了一本书。","ep":"Māma gěi wǒ mǎile yì běn shū.","ee":"Mom bought a book for me.","ec":"妈妈＿＿我买了一本书。","pos":"verb","tiles":["妈妈","给","我","买","了","一","本","书"]},{"id":"hsk3-00062","h":"工作","t":"工作","p":"gōngzuò","e":"work; job; to work","ez":"我爸爸的工作很忙。","ep":"Wǒ bàba de gōngzuò hěn máng.","ee":"My dad's work is very busy.","ec":"我爸爸的＿＿很忙。","pos":"verb","tiles":["我","爸爸","的","工作","很","忙"]},{"id":"hsk3-00063","h":"公司","t":"公司","p":"gōngsī","e":"company; firm","ez":"我爸爸在一家公司上班。","ep":"Wǒ bàba zài yì jiā gōngsī shàngbān.","ee":"My dad works at a company.","ec":"我爸爸在一家＿＿上班。","pos":"noun","tiles":["我","爸爸","在","一","家","公司","上班"]},{"id":"hsk3-00064","h":"狗","t":"狗","p":"gǒu","e":"dog","ez":"这只狗是我家的。","ep":"Zhè zhī gǒu shì wǒ jiā de.","ee":"This dog is from my family.","ec":"这只＿＿是我家的。","pos":"noun","tiles":["这","只","狗","是","我","家","的"]},{"id":"hsk3-00065","h":"贵","t":"貴","p":"guì","e":"expensive; noble","ez":"这个杯子太贵了。","ep":"Zhège bēizi tài guì le.","ee":"This cup is too expensive.","ec":"这个杯子太＿＿了。","pos":"adjective","tiles":["这个","杯子","太","贵","了"]},{"id":"hsk3-00066","h":"国","t":"國","p":"guó","e":"country; nation","ez":"我们国家很大。","ep":"Wǒmen guójiā hěn dà.","ee":"Our country is very big.","ec":"我们＿＿家很大。","pos":"noun","tiles":["我们","国","家","很","大"]},{"id":"hsk3-00067","h":"还","t":"還","p":"hái","e":"still; also; yet","ez":"他还在学校学习。","ep":"Tā hái zài xuéxiào xuéxí.","ee":"He is still studying at school.","ec":"他＿＿在学校学习。","pos":"adverb","tiles":["他","还","在","学校","学习"]},{"id":"hsk3-00068","h":"孩子","t":"孩子","p":"háizi","e":"child; children","ez":"我的孩子在学校上学。","ep":"Wǒ de háizi zài xuéxiào shàngxué.","ee":"My child goes to school.","ec":"我的＿＿在学校上学。","pos":"noun","tiles":["我","的","孩子","在","学校","上学"]},{"id":"hsk3-00069","h":"汉语","t":"漢語","p":"Hànyǔ","e":"Chinese (the language)","ez":"他的汉语很好。","ep":"Tā de Hànyǔ hěn hǎo.","ee":"His Chinese is very good.","ec":"他的＿＿很好。","pos":"noun","tiles":["他","的","汉语","很","好"]},{"id":"hsk3-00070","h":"汉字","t":"漢字","p":"Hànzì","e":"Chinese character","ez":"我会写一百个汉字。","ep":"Wǒ huì xiě yìbǎi gè Hànzì.","ee":"I can write one hundred Chinese characters.","ec":"我会写一百个＿＿。","pos":"noun","tiles":["我","会","写","一","百","个","汉字"]},{"id":"hsk3-00071","h":"好","t":"好","p":"hǎo","e":"good; fine; okay","ez":"他写的字很好。","ep":"Tā xiě de zì hěn hǎo.","ee":"The characters he writes are very good.","ec":"他写的字很＿＿。","pos":"adjective","tiles":["他","写","的","字","很","好"]},{"id":"hsk3-00072","h":"好吃","t":"好喫","p":"hǎochī","e":"tasty; delicious","ez":"妈妈做的饭真好吃。","ep":"Māma zuò de fàn zhēn hǎochī.","ee":"The food Mom makes is really tasty.","ec":"妈妈做的饭真＿＿。","pos":"adjective","tiles":["妈妈","做","的","饭","真","好吃"]},{"id":"hsk3-00073","h":"好看","t":"好看","p":"hǎokàn","e":"good-looking; attractive","ez":"这件衣服很好看。","ep":"Zhè jiàn yīfu hěn hǎokàn.","ee":"This piece of clothing looks very nice.","ec":"这件衣服很＿＿。","pos":"adjective","tiles":["这","件","衣服","很","好看"]},{"id":"hsk3-00074","h":"好听","t":"好聽","p":"hǎotīng","e":"pleasant to hear; nice-sounding","ez":"她唱的歌很好听。","ep":"Tā chàng de gē hěn hǎotīng.","ee":"The songs she sings sound very nice.","ec":"她唱的歌很＿＿。","pos":"adjective","tiles":["她","唱","的","歌","很","好听"]},{"id":"hsk3-00075","h":"好玩儿","t":"好玩兒","p":"hǎowánr","e":"fun; amusing","ez":"小猫很好玩儿。","ep":"Xiǎo māo hěn hǎowánr.","ee":"The little cat is great fun.","ec":"小猫很＿＿。","pos":"adjective","tiles":["小","猫","很","好玩儿"]},{"id":"hsk3-00076","h":"号","t":"號","p":"hào","e":"date (day of month); number; size","ez":"明天是八月八号。","ep":"Míngtiān shì bā yuè bā hào.","ee":"Tomorrow is August 8th.","ec":"明天是八月八＿＿。","pos":"noun","tiles":["明天","是","八","月","八","号"]},{"id":"hsk3-00077","h":"喝","t":"喝","p":"hē","e":"to drink","ez":"他喝了很多水。","ep":"Tā hēle hěn duō shuǐ.","ee":"He drank a lot of water.","ec":"他＿＿了很多水。","pos":"verb","tiles":["他","喝","了","很","多","水"]},{"id":"hsk3-00078","h":"和","t":"和","p":"hé","e":"and; with","ez":"我和爸爸在家看电视。","ep":"Wǒ hé bàba zài jiā kàn diànshì.","ee":"Dad and I are watching TV at home.","ec":"我＿＿爸爸在家看电视。","pos":"preposition","tiles":["我","和","爸爸","在","家","看","电视"]},{"id":"hsk3-00079","h":"很","t":"很","p":"hěn","e":"very; quite","ez":"他妹妹很高兴。","ep":"Tā mèimei hěn gāoxìng.","ee":"His younger sister is very happy.","ec":"他妹妹＿＿高兴。","pos":"adverb","tiles":["他","妹妹","很","高兴"]},{"id":"hsk3-00080","h":"后","t":"後","p":"hòu","e":"after; behind; back","ez":"晚饭后我们去超市。","ep":"Wǎnfàn hòu wǒmen qù chāoshì.","ee":"After dinner we go to the supermarket.","ec":"晚饭＿＿我们去超市。","pos":"noun","tiles":["晚饭","后","我们","去","超市"]},{"id":"hsk3-00081","h":"回","t":"回","p":"huí","e":"to return; to go back; measure for times","ez":"我十月回家看妈妈。","ep":"Wǒ shí yuè huí jiā kàn māma.","ee":"I go home in October to see my mom.","ec":"我十月＿＿家看妈妈。","pos":"verb","tiles":["我","十","月","回","家","看","妈妈"]},{"id":"hsk3-00082","h":"会","t":"會","p":"huì","e":"can; to know how to; to be likely to","ez":"他会说一点儿汉语。","ep":"Tā huì shuō yìdiǎnr Hànyǔ.","ee":"He can speak a little Chinese.","ec":"他＿＿说一点儿汉语。","pos":"verb","tiles":["他","会","说","一点儿","汉语"]},{"id":"hsk3-00083","h":"火车","t":"火車","p":"huǒchē","e":"train","ez":"我坐火车去学校。","ep":"Wǒ zuò huǒchē qù xuéxiào.","ee":"I go to school by train.","ec":"我坐＿＿去学校。","pos":"noun","tiles":["我","坐","火车","去","学校"]},{"id":"hsk3-00084","h":"鸡蛋","t":"雞蛋","p":"jīdàn","e":"egg","ez":"我早上吃了一个鸡蛋。","ep":"Wǒ zǎoshang chīle yí gè jīdàn.","ee":"I ate an egg in the morning.","ec":"我早上吃了一个＿＿。","pos":"noun","tiles":["我","早上","吃","了","一","个","鸡蛋"]},{"id":"hsk3-00085","h":"几","t":"幾","p":"jǐ","e":"how many; a few","ez":"你家有几口人？","ep":"Nǐ jiā yǒu jǐ kǒu rén?","ee":"How many people are in your family?","ec":"你家有＿＿口人？","pos":"pronoun","tiles":["你","家","有","几","口","人"]},{"id":"hsk3-00086","h":"家","t":"家","p":"jiā","e":"home; family; measure for businesses","ez":"我下午四点回家。","ep":"Wǒ xiàwǔ sì diǎn huí jiā.","ee":"I go home at four in the afternoon.","ec":"我下午四点回＿＿。","pos":"noun","tiles":["我","下午","四","点","回","家"]},{"id":"hsk3-00087","h":"家人","t":"家人","p":"jiārén","e":"family members","ez":"我和家人在饭店吃饭。","ep":"Wǒ hé jiārén zài fàndiàn chīfàn.","ee":"I eat at the restaurant with my family.","ec":"我和＿＿在饭店吃饭。","pos":"noun","tiles":["我","和","家人","在","饭店","吃","饭"]},{"id":"hsk3-00088","h":"见","t":"見","p":"jiàn","e":"to see; to meet","ez":"很高兴见到你。","ep":"Hěn gāoxìng jiàndào nǐ.","ee":"I am very happy to meet you.","ec":"很高兴＿＿到你。","pos":"verb","tiles":["很","高兴","见","到","你"]},{"id":"hsk3-00089","h":"件","t":"件","p":"jiàn","e":"measure for clothes and matters","ez":"他买了两件新衣服。","ep":"Tā mǎile liǎng jiàn xīn yīfu.","ee":"He bought two new pieces of clothing.","ec":"他买了两＿＿新衣服。","pos":"classifier","tiles":["他","买","了","两","件","新","衣服"]},{"id":"hsk3-00090","h":"饺子","t":"餃子","p":"jiǎozi","e":"dumpling (jiǎozi)","ez":"我们晚上吃饺子。","ep":"Wǒmen wǎnshang chī jiǎozi.","ee":"We eat dumplings in the evening.","ec":"我们晚上吃＿＿。","pos":"noun","tiles":["我们","晚上","吃","饺子"]},{"id":"hsk3-00091","h":"叫","t":"叫","p":"jiào","e":"to be called; to call; to order","ez":"我打电话叫出租车。","ep":"Wǒ dǎ diànhuà jiào chūzūchē.","ee":"I phone for a taxi.","ec":"我打电话＿＿出租车。","pos":"verb","tiles":["我","打电话","叫","出租车"]},{"id":"hsk3-00092","h":"姐姐","t":"姐姐","p":"jiějie","e":"older sister","ez":"我姐姐今年二十岁。","ep":"Wǒ jiějie jīnnián èrshí suì.","ee":"My older sister is twenty years old this year.","ec":"我＿＿今年二十岁。","pos":"noun","tiles":["我","姐姐","今年","二","十","岁"]},{"id":"hsk3-00093","h":"今年","t":"今年","p":"jīnnián","e":"this year","ez":"今年他二十岁了。","ep":"Jīnnián tā èrshí suì le.","ee":"He is twenty years old this year.","ec":"＿＿他二十岁了。","pos":"noun","tiles":["今年","他","二","十","岁","了"]},{"id":"hsk3-00094","h":"今天","t":"今天","p":"jīntiān","e":"today","ez":"今天是星期日。","ep":"Jīntiān shì xīngqīrì.","ee":"Today is Sunday.","ec":"＿＿是星期日。","pos":"noun","tiles":["今天","是","星期日"]},{"id":"hsk3-00095","h":"九","t":"九","p":"jiǔ","e":"nine","ez":"现在九点多了。","ep":"Xiànzài jiǔ diǎn duō le.","ee":"It is now a bit past nine.","ec":"现在＿＿点多了。","pos":"numeral","tiles":["现在","九","点","多","了"]},{"id":"hsk3-00096","h":"觉得","t":"覺得","p":"juéde","e":"to think; to feel","ez":"我觉得这个菜很好吃。","ep":"Wǒ juéde zhège cài hěn hǎochī.","ee":"I think this dish is very tasty.","ec":"我＿＿这个菜很好吃。","pos":"verb","tiles":["我","觉得","这个","菜","很","好吃"]},{"id":"hsk3-00097","h":"开","t":"開","p":"kāi","e":"to open; to drive; to hold (a meeting)","ez":"我爸爸会开出租车。","ep":"Wǒ bàba huì kāi chūzūchē.","ee":"My dad can drive a taxi.","ec":"我爸爸会＿＿出租车。","pos":"verb","tiles":["我","爸爸","会","开","出租车"]},{"id":"hsk3-00098","h":"开车","t":"開車","p":"kāichē","e":"to drive a car","ez":"我爸爸开车去上班。","ep":"Wǒ bàba kāichē qù shàngbān.","ee":"My dad drives to work.","ec":"我爸爸＿＿去上班。","pos":"verb","tiles":["我","爸爸","开车","去","上班"]},{"id":"hsk3-00099","h":"看","t":"看","p":"kàn","e":"to look at; to watch; to read","ez":"我喜欢在晚上看书。","ep":"Wǒ xǐhuan zài wǎnshang kàn shū.","ee":"I like reading in the evening.","ec":"我喜欢在晚上＿＿书。","pos":"verb","tiles":["我","喜欢","在","晚上","看","书"]},{"id":"hsk3-00100","h":"看病","t":"看病","p":"kànbìng","e":"to see a doctor","ez":"他病了，要去医院看病。","ep":"Tā bìng le, yào qù yīyuàn kànbìng.","ee":"He is ill and has to go to the hospital to see a doctor.","ec":"他病了，要去医院＿＿。","pos":"verb","tiles":["他","病","了","要","去","医院","看病"]},{"id":"hsk3-00101","h":"看见","t":"看見","p":"kànjiàn","e":"to see; to catch sight of","ez":"我看见了一只小猫。","ep":"Wǒ kànjiànle yì zhī xiǎo māo.","ee":"I saw a little cat.","ec":"我＿＿了一只小猫。","pos":"verb","tiles":["我","看见","了","一","只","小","猫"]},{"id":"hsk3-00102","h":"可以","t":"可以","p":"kěyǐ","e":"can; may; okay; passable","ez":"我可以坐在这儿吗？","ep":"Wǒ kěyǐ zuò zài zhèr ma?","ee":"May I sit here?","ec":"我＿＿坐在这儿吗？","pos":"verb","tiles":["我","可以","坐","在","这儿","吗"]},{"id":"hsk3-00103","h":"课","t":"課","p":"kè","e":"class; lesson","ez":"今天下午没有课。","ep":"Jīntiān xiàwǔ méiyǒu kè.","ee":"There are no classes this afternoon.","ec":"今天下午没有＿＿。","pos":"noun","tiles":["今天","下午","没有","课"]},{"id":"hsk3-00104","h":"口","t":"口","p":"kǒu","e":"measure for family members; mouth","ez":"我们家有三口人。","ep":"Wǒmen jiā yǒu sān kǒu rén.","ee":"There are three people in my family.","ec":"我们家有三＿＿人。","pos":"noun","tiles":["我们","家","有","三","口","人"]},{"id":"hsk3-00105","h":"块","t":"塊","p":"kuài","e":"yuan (colloquial money unit); lump; piece","ez":"这个包子三块钱。","ep":"Zhège bāozi sān kuài qián.","ee":"This steamed bun costs three yuan.","ec":"这个包子三＿＿钱。","pos":"classifier","tiles":["这个","包子","三","块","钱"]},{"id":"hsk3-00106","h":"来","t":"來","p":"lái","e":"to come; to arrive","ez":"你来我家吃饭吧。","ep":"Nǐ lái wǒ jiā chīfàn ba.","ee":"Come to my home and eat.","ec":"你＿＿我家吃饭吧。","pos":"verb","tiles":["你","来","我","家","吃","饭","吧"]},{"id":"hsk3-00107","h":"老师","t":"老師","p":"lǎoshī","e":"teacher","ez":"我的老师会说汉语。","ep":"Wǒ de lǎoshī huì shuō Hànyǔ.","ee":"My teacher can speak Chinese.","ec":"我的＿＿会说汉语。","pos":"noun","tiles":["我","的","老师","会","说","汉语"]},{"id":"hsk3-00108","h":"了","t":"了","p":"le","e":"particle marking completion or a new situation","ez":"妈妈的病好了。","ep":"Māma de bìng hǎo le.","ee":"Mom's illness is better now.","ec":"妈妈的病好＿＿。","pos":"particle","tiles":["妈妈","的","病","好","了"]},{"id":"hsk3-00109","h":"冷","t":"冷","p":"lěng","e":"cold","ez":"今天真冷，要多穿衣服。","ep":"Jīntiān zhēn lěng, yào duō chuān yīfu.","ee":"It is really cold today; wear more clothes.","ec":"今天真＿＿，要多穿衣服。","pos":"adjective","tiles":["今天","真","冷","要","多","穿","衣服"]},{"id":"hsk3-00110","h":"里","t":"裏","p":"lǐ","e":"in; inside","ez":"学校里有三百个学生。","ep":"Xuéxiào lǐ yǒu sānbǎi gè xuéshēng.","ee":"There are three hundred students in the school.","ec":"学校＿＿有三百个学生。","pos":"noun","tiles":["学校","里","有","三","百","个","学生"]},{"id":"hsk3-00111","h":"两","t":"兩","p":"liǎng","e":"two (for quantities)","ez":"我有两个孩子。","ep":"Wǒ yǒu liǎng gè háizi.","ee":"I have two children.","ec":"我有＿＿个孩子。","pos":"numeral","tiles":["我","有","两","个","孩子"]},{"id":"hsk3-00112","h":"零","t":"零","p":"líng","e":"zero","ez":"现在十二点零五分。","ep":"Xiànzài shí'èr diǎn líng wǔ fēn.","ee":"It is now five past twelve.","ec":"现在十二点＿＿五分。","pos":"numeral","tiles":["现在","十","二","点","零","五","分"]},{"id":"hsk3-00113","h":"六","t":"六","p":"liù","e":"six","ez":"我早上六点起床。","ep":"Wǒ zǎoshang liù diǎn qǐchuáng.","ee":"I get up at six in the morning.","ec":"我早上＿＿点起床。","pos":"numeral","tiles":["我","早上","六","点","起床"]},{"id":"hsk3-00114","h":"妈妈","t":"媽媽","p":"māma","e":"mother; mom","ez":"我妈妈做的饭很好吃。","ep":"Wǒ māma zuò de fàn hěn hǎochī.","ee":"The food my mom makes is very tasty.","ec":"我＿＿做的饭很好吃。","pos":"noun","tiles":["我","妈妈","做","的","饭","很","好吃"]},{"id":"hsk3-00115","h":"吗","t":"嗎","p":"ma","e":"question particle","ez":"他是你的同学吗？","ep":"Tā shì nǐ de tóngxué ma?","ee":"Is he your classmate?","ec":"他是你的同学＿＿？","pos":"particle","tiles":["他","是","你","的","同学","吗"]},{"id":"hsk3-00116","h":"买","t":"買","p":"mǎi","e":"to buy","ez":"妈妈去买水果。","ep":"Māma qù mǎi shuǐguǒ.","ee":"Mom goes to buy fruit.","ec":"妈妈去＿＿水果。","pos":"verb","tiles":["妈妈","去","买","水果"]},{"id":"hsk3-00117","h":"卖","t":"賣","p":"mài","e":"to sell","ez":"超市卖水果和牛奶。","ep":"Chāoshì mài shuǐguǒ hé niúnǎi.","ee":"The supermarket sells fruit and milk.","ec":"超市＿＿水果和牛奶。","pos":"verb","tiles":["超市","卖","水果","和","牛奶"]},{"id":"hsk3-00118","h":"忙","t":"忙","p":"máng","e":"busy","ez":"这星期我很忙。","ep":"Zhè xīngqī wǒ hěn máng.","ee":"I am very busy this week.","ec":"这星期我很＿＿。","pos":"adjective","tiles":["这","星期","我","很","忙"]},{"id":"hsk3-00119","h":"猫","t":"貓","p":"māo","e":"cat","ez":"小猫在椅子上睡觉。","ep":"Xiǎo māo zài yǐzi shàng shuìjiào.","ee":"The little cat is sleeping on the chair.","ec":"小＿＿在椅子上睡觉。","pos":"noun","tiles":["小","猫","在","椅子","上","睡觉"]},{"id":"hsk3-00120","h":"没关系","t":"沒關係","p":"méi guānxi","e":"it doesn't matter; never mind","ez":"没关系，明天再说。","ep":"Méi guānxi, míngtiān zài shuō.","ee":"It doesn't matter; let's talk about it tomorrow.","ec":"＿＿，明天再说。","pos":"","tiles":["没关系","明天","再","说"]},{"id":"hsk3-00121","h":"没事","t":"沒事","p":"méishì","e":"it's nothing; to have nothing to do","ez":"没事，我的手机还在。","ep":"Méishì, wǒ de shǒujī hái zài.","ee":"It's fine; my phone is still here.","ec":"＿＿，我的手机还在。","pos":"verb","tiles":["没事","我","的","手机","还","在"]},{"id":"hsk3-00122","h":"没有","t":"沒有","p":"méiyǒu","e":"to not have; did not; not","ez":"学校里没有书店。","ep":"Xuéxiào lǐ méiyǒu shūdiàn.","ee":"There is no bookstore in the school.","ec":"学校里＿＿书店。","pos":"verb","tiles":["学校","里","没有","书店"]},{"id":"hsk3-00123","h":"妹妹","t":"妹妹","p":"mèimei","e":"younger sister","ez":"我妹妹今年五岁了。","ep":"Wǒ mèimei jīnnián wǔ suì le.","ee":"My younger sister is five years old this year.","ec":"我＿＿今年五岁了。","pos":"noun","tiles":["我","妹妹","今年","五","岁","了"]},{"id":"hsk3-00124","h":"们","t":"們","p":"men","e":"plural suffix for people","ez":"孩子们都很好。","ep":"Háizimen dōu hěn hǎo.","ee":"The children are all well.","ec":"孩子＿＿都很好。","pos":"suffix","tiles":["孩子","们","都","很","好"]},{"id":"hsk3-00125","h":"米饭","t":"米飯","p":"mǐfàn","e":"cooked rice","ez":"米饭和面包都很好吃。","ep":"Mǐfàn hé miànbāo dōu hěn hǎochī.","ee":"Both rice and bread are very tasty.","ec":"＿＿和面包都很好吃。","pos":"noun","tiles":["米饭","和","面包","都","很","好吃"]},{"id":"hsk3-00126","h":"面包","t":"麪包","p":"miànbāo","e":"bread","ez":"早饭我吃面包和鸡蛋。","ep":"Zǎofàn wǒ chī miànbāo hé jīdàn.","ee":"For breakfast I eat bread and eggs.","ec":"早饭我吃＿＿和鸡蛋。","pos":"noun","tiles":["早饭","我","吃","面包","和","鸡蛋"]},{"id":"hsk3-00127","h":"面条儿","t":"麪條兒","p":"miàntiáor","e":"noodles","ez":"我喜欢吃面条儿。","ep":"Wǒ xǐhuan chī miàntiáor.","ee":"I like eating noodles.","ec":"我喜欢吃＿＿。","pos":"noun","tiles":["我","喜欢","吃","面条儿"]},{"id":"hsk3-00128","h":"名字","t":"名字","p":"míngzi","e":"name","ez":"我妹妹的名字很好听。","ep":"Wǒ mèimei de míngzi hěn hǎotīng.","ee":"My younger sister's name sounds very nice.","ec":"我妹妹的＿＿很好听。","pos":"noun","tiles":["我","妹妹","的","名字","很","好听"]},{"id":"hsk3-00129","h":"明年","t":"明年","p":"míngnián","e":"next year","ez":"明年我要去中国学习。","ep":"Míngnián wǒ yào qù Zhōngguó xuéxí.","ee":"Next year I am going to China to study.","ec":"＿＿我要去中国学习。","pos":"noun","tiles":["明年","我","要","去","中国","学习"]},{"id":"hsk3-00130","h":"明天","t":"明天","p":"míngtiān","e":"tomorrow","ez":"明天我要去书店。","ep":"Míngtiān wǒ yào qù shūdiàn.","ee":"Tomorrow I am going to the bookstore.","ec":"＿＿我要去书店。","pos":"noun","tiles":["明天","我","要","去","书店"]},{"id":"hsk3-00131","h":"哪","t":"哪","p":"nǎ","e":"which; what","ez":"你要买哪个杯子？","ep":"Nǐ yào mǎi nǎge bēizi?","ee":"Which cup do you want to buy?","ec":"你要买＿＿个杯子？","pos":"pronoun","tiles":["你","要","买","哪个","杯子"]},{"id":"hsk3-00132","h":"哪个","t":"哪個","p":"nǎge","e":"which one","ez":"哪个杯子是你的？","ep":"Nǎge bēizi shì nǐ de?","ee":"Which cup is yours?","ec":"＿＿杯子是你的？","pos":"pronoun","tiles":["哪个","杯子","是","你","的"]},{"id":"hsk3-00133","h":"哪里","t":"哪裏","p":"nǎlǐ","e":"where (formal); you're too kind","ez":"你要去哪里吃饭？","ep":"Nǐ yào qù nǎlǐ chīfàn?","ee":"Where are you going to eat?","ec":"你要去＿＿吃饭？","pos":"pronoun","tiles":["你","要","去","哪里","吃","饭"]},{"id":"hsk3-00134","h":"哪儿","t":"哪兒","p":"nǎr","e":"where (colloquial)","ez":"你的手机在哪儿？","ep":"Nǐ de shǒujī zài nǎr?","ee":"Where is your mobile phone?","ec":"你的手机在＿＿？","pos":"pronoun","tiles":["你","的","手机","在","哪儿"]},{"id":"hsk3-00135","h":"哪些","t":"哪些","p":"nǎxiē","e":"which ones","ez":"哪些书是你的？","ep":"Nǎxiē shū shì nǐ de?","ee":"Which books are yours?","ec":"＿＿书是你的？","pos":"pronoun","tiles":["哪些","书","是","你","的"]},{"id":"hsk3-00136","h":"那","t":"那","p":"nà","e":"that; then","ez":"那本书是我弟弟的。","ep":"Nà běn shū shì wǒ dìdi de.","ee":"That book belongs to my younger brother.","ec":"＿＿本书是我弟弟的。","pos":"pronoun","tiles":["那","本","书","是","我","弟弟","的"]},{"id":"hsk3-00137","h":"那边","t":"那邊","p":"nàbiān","e":"over there","ez":"我的学校在那边。","ep":"Wǒ de xuéxiào zài nàbiān.","ee":"My school is over there.","ec":"我的学校在＿＿。","pos":"pronoun","tiles":["我","的","学校","在","那边"]},{"id":"hsk3-00138","h":"那个","t":"那個","p":"nàge","e":"that one","ez":"那个苹果是我的。","ep":"Nàge píngguǒ shì wǒ de.","ee":"That apple is mine.","ec":"＿＿苹果是我的。","pos":"pronoun","tiles":["那个","苹果","是","我","的"]},{"id":"hsk3-00139","h":"那里","t":"那裏","p":"nàlǐ","e":"there (formal)","ez":"那里有很多人。","ep":"Nàlǐ yǒu hěn duō rén.","ee":"There are many people there.","ec":"＿＿有很多人。","pos":"pronoun","tiles":["那里","有","很","多","人"]},{"id":"hsk3-00140","h":"那儿","t":"那兒","p":"nàr","e":"there (colloquial)","ez":"你的电脑在那儿。","ep":"Nǐ de diànnǎo zài nàr.","ee":"Your computer is over there.","ec":"你的电脑在＿＿。","pos":"pronoun","tiles":["你","的","电脑","在","那儿"]},{"id":"hsk3-00141","h":"那些","t":"那些","p":"nàxiē","e":"those","ez":"那些孩子是我的学生。","ep":"Nàxiē háizi shì wǒ de xuéshēng.","ee":"Those children are my students.","ec":"＿＿孩子是我的学生。","pos":"pronoun","tiles":["那些","孩子","是","我","的","学生"]},{"id":"hsk3-00142","h":"男","t":"男","p":"nán","e":"male; man","ez":"这个男学生是我的弟弟。","ep":"Zhège nán xuéshēng shì wǒ de dìdi.","ee":"This male student is my younger brother.","ec":"这个＿＿学生是我的弟弟。","pos":"adjective","tiles":["这个","男","学生","是","我","的","弟弟"]},{"id":"hsk3-00143","h":"男朋友","t":"男朋友","p":"nánpéngyou","e":"boyfriend","ez":"她的男朋友会开车。","ep":"Tā de nánpéngyou huì kāichē.","ee":"Her boyfriend can drive.","ec":"她的＿＿会开车。","pos":"noun","tiles":["她","的","男朋友","会","开车"]},{"id":"hsk3-00144","h":"呢","t":"呢","p":"ne","e":"particle for elliptical questions or ongoing action","ez":"你去超市，妈妈呢？","ep":"Nǐ qù chāoshì, māma ne?","ee":"You are going to the supermarket; what about Mom?","ec":"你去超市，妈妈＿＿？","pos":"particle","tiles":["你","去","超市","妈妈","呢"]},{"id":"hsk3-00145","h":"能","t":"能","p":"néng","e":"can; to be able to","ez":"今天我不能来上课。","ep":"Jīntiān wǒ bù néng lái shàngkè.","ee":"I cannot come to class today.","ec":"今天我不＿＿来上课。","pos":"verb","tiles":["今天","我","不","能","来","上课"]},{"id":"hsk3-00146","h":"你","t":"你","p":"nǐ","e":"you","ez":"你好，我们去看电影。","ep":"Nǐ hǎo, wǒmen qù kàn diànyǐng.","ee":"Hello, let's go to the movies.","ec":"＿＿好，我们去看电影。","pos":"pronoun","tiles":["你好","我们","去","看","电影"]},{"id":"hsk3-00147","h":"你好","t":"你好","p":"nǐ hǎo","e":"hello","ez":"你好！很高兴认识你。","ep":"Nǐ hǎo! Hěn gāoxìng rènshi nǐ.","ee":"Hello! I am very glad to meet you.","ec":"＿＿！很高兴认识你。","pos":"","tiles":["你好","很","高兴","认识","你"]},{"id":"hsk3-00148","h":"你们","t":"你們","p":"nǐmen","e":"you (plural)","ez":"你们明天几点来？","ep":"Nǐmen míngtiān jǐ diǎn lái?","ee":"What time are you all coming tomorrow?","ec":"＿＿明天几点来？","pos":"pronoun","tiles":["你们","明天","几","点","来"]},{"id":"hsk3-00149","h":"年","t":"年","p":"nián","e":"year; measure for age","ez":"我学汉语学了三年。","ep":"Wǒ xué Hànyǔ xuéle sān nián.","ee":"I have studied Chinese for three years.","ec":"我学汉语学了三＿＿。","pos":"noun","tiles":["我","学","汉语","学","了","三","年"]},{"id":"hsk3-00150","h":"您","t":"您","p":"nín","e":"you (polite)","ez":"请问，您要买什么？","ep":"Qǐngwèn, nín yào mǎi shénme?","ee":"Excuse me, what would you like to buy?","ec":"请问，＿＿要买什么？","pos":"pronoun","tiles":["请问","您","要","买","什么"]},{"id":"hsk3-00151","h":"牛奶","t":"牛奶","p":"niúnǎi","e":"milk","ez":"我早上喝牛奶，晚上喝茶。","ep":"Wǒ zǎoshang hē niúnǎi, wǎnshang hē chá.","ee":"I drink milk in the morning and tea in the evening.","ec":"我早上喝＿＿，晚上喝茶。","pos":"noun","tiles":["我","早上","喝","牛奶","晚上","喝","茶"]},{"id":"hsk3-00152","h":"女","t":"女","p":"nǚ","e":"female; woman","ez":"这个女学生是我的妹妹。","ep":"Zhège nǚ xuéshēng shì wǒ de mèimei.","ee":"This female student is my younger sister.","ec":"这个＿＿学生是我的妹妹。","pos":"adjective","tiles":["这个","女","学生","是","我","的","妹妹"]},{"id":"hsk3-00153","h":"女儿","t":"女兒","p":"nǚ’ér","e":"daughter","ez":"我的女儿很喜欢唱歌。","ep":"Wǒ de nǚ'ér hěn xǐhuan chàng gē.","ee":"My daughter loves singing.","ec":"我的＿＿很喜欢唱歌。","pos":"noun","tiles":["我","的","女儿","很","喜欢","唱","歌"]},{"id":"hsk3-00154","h":"女朋友","t":"女朋友","p":"nǚpéngyou","e":"girlfriend","ez":"他的女朋友会做饭。","ep":"Tā de nǚpéngyou huì zuòfàn.","ee":"His girlfriend can cook.","ec":"他的＿＿会做饭。","pos":"noun","tiles":["他","的","女朋友","会","做饭"]},{"id":"hsk3-00155","h":"女士","t":"女士","p":"nǚshì","e":"lady; madam","ez":"女士，请问您要买什么？","ep":"Nǚshì, qǐngwèn nín yào mǎi shénme?","ee":"Madam, may I ask what you would like to buy?","ec":"＿＿，请问您要买什么？","pos":"noun","tiles":["女士","请问","您","要","买","什么"]},{"id":"hsk3-00156","h":"朋友","t":"朋友","p":"péngyou","e":"friend","ez":"他是我在中国认识的朋友。","ep":"Tā shì wǒ zài Zhōngguó rènshi de péngyou.","ee":"He is a friend I made in China.","ec":"他是我在中国认识的＿＿。","pos":"noun","tiles":["他","是","我","在","中国","认识","的","朋友"]},{"id":"hsk3-00157","h":"便宜","t":"便宜","p":"piányi","e":"cheap; inexpensive","ez":"这里的苹果很便宜。","ep":"Zhèlǐ de píngguǒ hěn piányi.","ee":"The apples here are very cheap.","ec":"这里的苹果很＿＿。","pos":"adjective","tiles":["这里","的","苹果","很","便宜"]},{"id":"hsk3-00158","h":"漂亮","t":"漂亮","p":"piàoliang","e":"pretty; beautiful","ez":"她穿的这件衣服真漂亮。","ep":"Tā chuān de zhè jiàn yīfu zhēn piàoliang.","ee":"The clothes she is wearing are really pretty.","ec":"她穿的这件衣服真＿＿。","pos":"adjective","tiles":["她","穿","的","这","件","衣服","真","漂亮"]},{"id":"hsk3-00159","h":"苹果","t":"蘋果","p":"píngguǒ","e":"apple","ez":"我买了五个苹果。","ep":"Wǒ mǎile wǔ gè píngguǒ.","ee":"I bought five apples.","ec":"我买了五个＿＿。","pos":"noun","tiles":["我","买","了","五","个","苹果"]},{"id":"hsk3-00160","h":"七","t":"七","p":"qī","e":"seven","ez":"他的儿子今年七岁了。","ep":"Tā de érzi jīnnián qī suì le.","ee":"His son is seven years old this year.","ec":"他的儿子今年＿＿岁了。","pos":"numeral","tiles":["他","的","儿子","今年","七","岁","了"]},{"id":"hsk3-00161","h":"起床","t":"起牀","p":"qǐchuáng","e":"to get up; to get out of bed","ez":"我明天六点要起床。","ep":"Wǒ míngtiān liù diǎn yào qǐchuáng.","ee":"I have to get up at six tomorrow.","ec":"我明天六点要＿＿。","pos":"verb","tiles":["我","明天","六","点","要","起床"]},{"id":"hsk3-00162","h":"千","t":"千","p":"qiān","e":"thousand","ez":"这本书有两千个汉字。","ep":"Zhè běn shū yǒu liǎng qiān gè Hànzì.","ee":"This book has two thousand Chinese characters.","ec":"这本书有两＿＿个汉字。","pos":"numeral","tiles":["这","本","书","有","两","千","个","汉字"]},{"id":"hsk3-00163","h":"前","t":"前","p":"qián","e":"before; in front; ago","ez":"椅子在桌子前。","ep":"Yǐzi zài zhuōzi qián.","ee":"The chair is in front of the table.","ec":"椅子在桌子＿＿。","pos":"noun","tiles":["椅子","在","桌子","前"]},{"id":"hsk3-00164","h":"钱","t":"錢","p":"qián","e":"money","ez":"买这本书要多少钱？","ep":"Mǎi zhè běn shū yào duōshao qián?","ee":"How much does this book cost?","ec":"买这本书要多少＿＿？","pos":"noun","tiles":["买","这","本","书","要","多少","钱"]},{"id":"hsk3-00165","h":"请","t":"請","p":"qǐng","e":"please; to invite; to request","ez":"请他来我家吃饭。","ep":"Qǐng tā lái wǒ jiā chīfàn.","ee":"Invite him to my home for dinner.","ec":"＿＿他来我家吃饭。","pos":"verb","tiles":["请","他","来","我","家","吃","饭"]},{"id":"hsk3-00166","h":"请问","t":"請問","p":"qǐngwèn","e":"excuse me, may I ask","ez":"请问，学校在哪里？","ep":"Qǐngwèn, xuéxiào zài nǎlǐ?","ee":"Excuse me, where is the school?","ec":"＿＿，学校在哪里？","pos":"verb","tiles":["请问","学校","在","哪里"]},{"id":"hsk3-00167","h":"去","t":"去","p":"qù","e":"to go","ez":"我下午去书店买书。","ep":"Wǒ xiàwǔ qù shūdiàn mǎi shū.","ee":"In the afternoon I go to the bookstore to buy books.","ec":"我下午＿＿书店买书。","pos":"verb","tiles":["我","下午","去","书店","买","书"]},{"id":"hsk3-00168","h":"去年","t":"去年","p":"qùnián","e":"last year","ez":"去年我来中国学习汉语。","ep":"Qùnián wǒ lái Zhōngguó xuéxí Hànyǔ.","ee":"Last year I came to China to study Chinese.","ec":"＿＿我来中国学习汉语。","pos":"noun","tiles":["去年","我","来","中国","学习","汉语"]},{"id":"hsk3-00169","h":"热","t":"熱","p":"rè","e":"hot; warm","ez":"茶很热，我很喜欢。","ep":"Chá hěn rè, wǒ hěn xǐhuan.","ee":"The tea is very hot; I like it a lot.","ec":"茶很＿＿，我很喜欢。","pos":"adjective","tiles":["茶","很","热","我","很","喜欢"]},{"id":"hsk3-00170","h":"人","t":"人","p":"rén","e":"person; people","ez":"超市里有很多人。","ep":"Chāoshì lǐ yǒu hěn duō rén.","ee":"There are many people in the supermarket.","ec":"超市里有很多＿＿。","pos":"noun","tiles":["超市","里","有","很","多","人"]},{"id":"hsk3-00171","h":"认识","t":"認識","p":"rènshi","e":"to know (a person); to recognize","ez":"你认识我的老师吗？","ep":"Nǐ rènshi wǒ de lǎoshī ma?","ee":"Do you know my teacher?","ec":"你＿＿我的老师吗？","pos":"verb","tiles":["你","认识","我","的","老师","吗"]},{"id":"hsk3-00172","h":"日","t":"日","p":"rì","e":"day; Japan","ez":"今天是十月一日。","ep":"Jīntiān shì shí yuè yí rì.","ee":"Today is October 1st.","ec":"今天是十月一＿＿。","pos":"classifier","tiles":["今天","是","十","月","一","日"]},{"id":"hsk3-00173","h":"三","t":"三","p":"sān","e":"three","ez":"我有三个好朋友。","ep":"Wǒ yǒu sān gè hǎo péngyou.","ee":"I have three good friends.","ec":"我有＿＿个好朋友。","pos":"numeral","tiles":["我","有","三","个","好","朋友"]},{"id":"hsk3-00174","h":"商店","t":"商店","p":"shāngdiàn","e":"shop; store","ez":"我去商店买牛奶。","ep":"Wǒ qù shāngdiàn mǎi niúnǎi.","ee":"I go to the shop to buy milk.","ec":"我去＿＿买牛奶。","pos":"noun","tiles":["我","去","商店","买","牛奶"]},{"id":"hsk3-00175","h":"上","t":"上","p":"shàng","e":"on; up; previous; to go to","ez":"我的杯子在桌子上。","ep":"Wǒ de bēizi zài zhuōzi shàng.","ee":"My cup is on the table.","ec":"我的杯子在桌子＿＿。","pos":"noun","tiles":["我","的","杯子","在","桌子","上"]},{"id":"hsk3-00176","h":"上班","t":"上班","p":"shàngbān","e":"to go to work; to be on duty","ez":"他八点开车去上班。","ep":"Tā bā diǎn kāichē qù shàngbān.","ee":"He drives to work at eight.","ec":"他八点开车去＿＿。","pos":"verb","tiles":["他","八","点","开车","去","上班"]},{"id":"hsk3-00177","h":"上课","t":"上課","p":"shàngkè","e":"to have class; to attend class","ez":"我们八点半上课。","ep":"Wǒmen bā diǎn bàn shàngkè.","ee":"We start class at half past eight.","ec":"我们八点半＿＿。","pos":"verb","tiles":["我们","八","点","半","上课"]},{"id":"hsk3-00178","h":"上午","t":"上午","p":"shàngwǔ","e":"morning (before noon)","ez":"上午我在家看书。","ep":"Shàngwǔ wǒ zài jiā kàn shū.","ee":"In the morning I read at home.","ec":"＿＿我在家看书。","pos":"noun","tiles":["上午","我","在","家","看","书"]},{"id":"hsk3-00179","h":"上学","t":"上學","p":"shàngxué","e":"to go to school; to attend school","ez":"孩子们早上八点上学。","ep":"Háizimen zǎoshang bā diǎn shàngxué.","ee":"The children go to school at eight in the morning.","ec":"孩子们早上八点＿＿。","pos":"verb","tiles":["孩子","们","早上","八","点","上学"]},{"id":"hsk3-00180","h":"少","t":"少","p":"shǎo","e":"few; little; to lack","ez":"今天来上课的人很少。","ep":"Jīntiān lái shàngkè de rén hěn shǎo.","ee":"Few people came to class today.","ec":"今天来上课的人很＿＿。","pos":"adjective","tiles":["今天","来","上课","的","人","很","少"]},{"id":"hsk3-00181","h":"谁","t":"誰","p":"shéi/shuí","e":"who; whom","ez":"谁的杯子在桌子上？","ep":"Shéi de bēizi zài zhuōzi shàng?","ee":"Whose cup is on the table?","ec":"＿＿的杯子在桌子上？","pos":"pronoun","tiles":["谁","的","杯子","在","桌子","上"]},{"id":"hsk3-00182","h":"什么","t":"什麼","p":"shénme","e":"what","ez":"你晚饭想吃什么？","ep":"Nǐ wǎnfàn xiǎng chī shénme?","ee":"What do you want to eat for dinner?","ec":"你晚饭想吃＿＿？","pos":"pronoun","tiles":["你","晚饭","想","吃","什么"]},{"id":"hsk3-00183","h":"生病","t":"生病","p":"shēngbìng","e":"to fall ill; to be ill","ez":"他生病了，今天不能上课。","ep":"Tā shēngbìng le, jīntiān bù néng shàngkè.","ee":"He is ill and cannot have class today.","ec":"他＿＿了，今天不能上课。","pos":"verb","tiles":["他","生病","了","今天","不","能","上课"]},{"id":"hsk3-00184","h":"十","t":"十","p":"shí","e":"ten","ez":"我买了十件衣服。","ep":"Wǒ mǎile shí jiàn yīfu.","ee":"I bought ten pieces of clothing.","ec":"我买了＿＿件衣服。","pos":"numeral","tiles":["我","买","了","十","件","衣服"]},{"id":"hsk3-00185","h":"时候","t":"時候","p":"shíhou","e":"time; moment; when","ez":"上课的时候不能吃东西。","ep":"Shàngkè de shíhou bù néng chī dōngxi.","ee":"You cannot eat during class.","ec":"上课的＿＿不能吃东西。","pos":"noun","tiles":["上课","的","时候","不","能","吃","东西"]},{"id":"hsk3-00186","h":"时间","t":"時間","p":"shíjiān","e":"time; period","ez":"我没有时间看电视。","ep":"Wǒ méiyǒu shíjiān kàn diànshì.","ee":"I have no time to watch TV.","ec":"我没有＿＿看电视。","pos":"noun","tiles":["我","没有","时间","看","电视"]},{"id":"hsk3-00187","h":"事","t":"事","p":"shì","e":"matter; affair; thing","ez":"我有事，不能来。","ep":"Wǒ yǒu shì, bù néng lái.","ee":"I have something on and cannot come.","ec":"我有＿＿，不能来。","pos":"noun","tiles":["我","有","事","不","能","来"]},{"id":"hsk3-00188","h":"是","t":"是","p":"shì","e":"to be; yes","ez":"我的老师是中国人。","ep":"Wǒ de lǎoshī shì Zhōngguó rén.","ee":"My teacher is Chinese.","ec":"我的老师＿＿中国人。","pos":"verb","tiles":["我","的","老师","是","中国","人"]},{"id":"hsk3-00189","h":"手机","t":"手機","p":"shǒujī","e":"mobile phone","ez":"我的手机不见了。","ep":"Wǒ de shǒujī bú jiànle.","ee":"My mobile phone is missing.","ec":"我的＿＿不见了。","pos":"noun","tiles":["我","的","手机","不","见","了"]},{"id":"hsk3-00190","h":"书","t":"書","p":"shū","e":"book","ez":"我想买这本汉语书。","ep":"Wǒ xiǎng mǎi zhè běn Hànyǔ shū.","ee":"I want to buy this Chinese textbook.","ec":"我想买这本汉语＿＿。","pos":"noun","tiles":["我","想","买","这","本","汉语","书"]},{"id":"hsk3-00191","h":"书店","t":"書店","p":"shūdiàn","e":"bookstore","ez":"我想去书店买汉语书。","ep":"Wǒ xiǎng qù shūdiàn mǎi Hànyǔ shū.","ee":"I want to go to the bookstore to buy a Chinese book.","ec":"我想去＿＿买汉语书。","pos":"noun","tiles":["我","想","去","书店","买","汉语","书"]},{"id":"hsk3-00192","h":"水","t":"水","p":"shuǐ","e":"water","ez":"没有水，我们不能做饭。","ep":"Méiyǒu shuǐ, wǒmen bù néng zuòfàn.","ee":"Without water we cannot cook.","ec":"没有＿＿，我们不能做饭。","pos":"noun","tiles":["没有","水","我们","不","能","做饭"]},{"id":"hsk3-00193","h":"水果","t":"水果","p":"shuǐguǒ","e":"fruit","ez":"妈妈买了很多水果。","ep":"Māma mǎile hěn duō shuǐguǒ.","ee":"Mom bought a lot of fruit.","ec":"妈妈买了很多＿＿。","pos":"noun","tiles":["妈妈","买","了","很","多","水果"]},{"id":"hsk3-00194","h":"睡","t":"睡","p":"shuì","e":"to sleep","ez":"孩子睡了八个小时。","ep":"Háizi shuìle bā gè xiǎoshí.","ee":"The child slept for eight hours.","ec":"孩子＿＿了八个小时。","pos":"verb","tiles":["孩子","睡","了","八","个","小时"]},{"id":"hsk3-00195","h":"睡觉","t":"睡覺","p":"shuìjiào","e":"to sleep; to go to bed","ez":"我晚上十点睡觉。","ep":"Wǒ wǎnshang shí diǎn shuìjiào.","ee":"I go to bed at ten in the evening.","ec":"我晚上十点＿＿。","pos":"verb","tiles":["我","晚上","十","点","睡觉"]},{"id":"hsk3-00196","h":"说","t":"說","p":"shuō","e":"to say; to speak","ez":"他说的汉语很好听。","ep":"Tā shuō de Hànyǔ hěn hǎotīng.","ee":"The Chinese he speaks sounds very nice.","ec":"他＿＿的汉语很好听。","pos":"verb","tiles":["他","说","的","汉语","很","好听"]},{"id":"hsk3-00197","h":"说话","t":"說話","p":"shuōhuà","e":"to speak; to talk","ez":"上课的时候不要说话。","ep":"Shàngkè de shíhou búyào shuōhuà.","ee":"Do not talk during class.","ec":"上课的时候不要＿＿。","pos":"verb","tiles":["上课","的","时候","不要","说话"]},{"id":"hsk3-00198","h":"四","t":"四","p":"sì","e":"four","ez":"桌子上有四个苹果。","ep":"Zhuōzi shàng yǒu sì gè píngguǒ.","ee":"There are four apples on the table.","ec":"桌子上有＿＿个苹果。","pos":"numeral","tiles":["桌子","上","有","四","个","苹果"]},{"id":"hsk3-00199","h":"岁","t":"歲","p":"suì","e":"year (of age)","ez":"我今年二十岁了。","ep":"Wǒ jīnnián èrshí suì le.","ee":"I am twenty years old this year.","ec":"我今年二十＿＿了。","pos":"classifier","tiles":["我","今年","二","十","岁","了"]},{"id":"hsk3-00200","h":"他","t":"他","p":"tā","e":"he; him","ez":"他是我的汉语老师。","ep":"Tā shì wǒ de Hànyǔ lǎoshī.","ee":"He is my Chinese teacher.","ec":"＿＿是我的汉语老师。","pos":"pronoun","tiles":["他","是","我","的","汉语","老师"]},{"id":"hsk3-00201","h":"他们","t":"他們","p":"tāmen","e":"they; them","ez":"他们都是我的同学。","ep":"Tāmen dōu shì wǒ de tóngxué.","ee":"They are all my classmates.","ec":"＿＿都是我的同学。","pos":"pronoun","tiles":["他们","都","是","我","的","同学"]},{"id":"hsk3-00202","h":"它","t":"它","p":"tā","e":"it (for things and animals)","ez":"那只狗是我的，它很小。","ep":"Nà zhī gǒu shì wǒ de, tā hěn xiǎo.","ee":"That dog is mine; it is very small.","ec":"那只狗是我的，＿＿很小。","pos":"pronoun","tiles":["那","只","狗","是","我","的","它","很","小"]},{"id":"hsk3-00203","h":"它们","t":"它們","p":"tāmen","e":"they (for things and animals)","ez":"这些苹果很大，它们很便宜。","ep":"Zhèxiē píngguǒ hěn dà, tāmen hěn piányi.","ee":"These apples are big; they are very cheap.","ec":"这些苹果很大，＿＿很便宜。","pos":"pronoun","tiles":["这些","苹果","很","大","它们","很","便宜"]},{"id":"hsk3-00204","h":"她","t":"她","p":"tā","e":"she; her","ez":"她是我的妹妹。","ep":"Tā shì wǒ de mèimei.","ee":"She is my younger sister.","ec":"＿＿是我的妹妹。","pos":"pronoun","tiles":["她","是","我","的","妹妹"]},{"id":"hsk3-00205","h":"她们","t":"她們","p":"tāmen","e":"they (for women)","ez":"她们是我的姐姐和妹妹。","ep":"Tāmen shì wǒ de jiějie hé mèimei.","ee":"They are my older sister and younger sister.","ec":"＿＿是我的姐姐和妹妹。","pos":"pronoun","tiles":["她们","是","我","的","姐姐","和","妹妹"]},{"id":"hsk3-00206","h":"太","t":"太","p":"tài","e":"too; excessively; extremely","ez":"这个苹果太贵了。","ep":"Zhège píngguǒ tài guì le.","ee":"This apple is too expensive.","ec":"这个苹果＿＿贵了。","pos":"adverb","tiles":["这个","苹果","太","贵","了"]},{"id":"hsk3-00207","h":"天","t":"天","p":"tiān","e":"day; sky; heaven","ez":"他在中国住了三天。","ep":"Tā zài Zhōngguó zhùle sān tiān.","ee":"He stayed in China for three days.","ec":"他在中国住了三＿＿。","pos":"noun","tiles":["他","在","中国","住","了","三","天"]},{"id":"hsk3-00208","h":"天气","t":"天氣","p":"tiānqì","e":"weather","ez":"今天天气不冷不热。","ep":"Jīntiān tiānqì bù lěng bú rè.","ee":"The weather today is neither cold nor hot.","ec":"今天＿＿不冷不热。","pos":"noun","tiles":["今天","天气","不","冷","不","热"]},{"id":"hsk3-00209","h":"听","t":"聽","p":"tīng","e":"to listen; to hear","ez":"我喜欢听汉语歌。","ep":"Wǒ xǐhuan tīng Hànyǔ gē.","ee":"I like listening to Chinese songs.","ec":"我喜欢＿＿汉语歌。","pos":"verb","tiles":["我","喜欢","听","汉语","歌"]},{"id":"hsk3-00210","h":"听见","t":"聽見","p":"tīngjiàn","e":"to hear","ez":"我听见他在唱歌。","ep":"Wǒ tīngjiàn tā zài chàng gē.","ee":"I heard him singing.","ec":"我＿＿他在唱歌。","pos":"verb","tiles":["我","听见","他","在","唱","歌"]},{"id":"hsk3-00211","h":"同学","t":"同學","p":"tóngxué","e":"classmate","ez":"我的同学都很会唱歌。","ep":"Wǒ de tóngxué dōu hěn huì chàng gē.","ee":"All my classmates sing very well.","ec":"我的＿＿都很会唱歌。","pos":"noun","tiles":["我","的","同学","都","很","会","唱","歌"]},{"id":"hsk3-00212","h":"外","t":"外","p":"wài","e":"outside; external","ez":"他们都是外国人。","ep":"Tāmen dōu shì wàiguórén.","ee":"They are all foreigners.","ec":"他们都是＿＿国人。","pos":"noun","tiles":["他们","都","是","外","国","人"]},{"id":"hsk3-00213","h":"外边","t":"外邊","p":"wàibian","e":"outside","ez":"外边下雪了，很冷。","ep":"Wàibian xiàxuě le, hěn lěng.","ee":"It is snowing outside; it's very cold.","ec":"＿＿下雪了，很冷。","pos":"noun","tiles":["外边","下","雪","了","很","冷"]},{"id":"hsk3-00214","h":"玩","t":"玩","p":"wán","e":"to play; to have fun","ez":"孩子们喜欢玩。","ep":"Háizimen xǐhuan wán.","ee":"The children like to play.","ec":"孩子们喜欢＿＿。","pos":"verb","tiles":["孩子","们","喜欢","玩"]},{"id":"hsk3-00215","h":"晚","t":"晚","p":"wǎn","e":"late; evening","ez":"他今天来晚了。","ep":"Tā jīntiān lái wǎn le.","ee":"He came late today.","ec":"他今天来＿＿了。","pos":"adjective","tiles":["他","今天","来","晚","了"]},{"id":"hsk3-00216","h":"晚饭","t":"晚飯","p":"wǎnfàn","e":"dinner; supper","ez":"晚饭我们吃米饭和鸡蛋。","ep":"Wǎnfàn wǒmen chī mǐfàn hé jīdàn.","ee":"For dinner we eat rice and eggs.","ec":"＿＿我们吃米饭和鸡蛋。","pos":"noun","tiles":["晚饭","我们","吃","米饭","和","鸡蛋"]},{"id":"hsk3-00217","h":"晚上","t":"晚上","p":"wǎnshang","e":"evening; night","ez":"晚上我和妈妈喝茶。","ep":"Wǎnshang wǒ hé māma hē chá.","ee":"In the evening I drink tea with my mom.","ec":"＿＿我和妈妈喝茶。","pos":"noun","tiles":["晚上","我","和","妈妈","喝","茶"]},{"id":"hsk3-00218","h":"喂","t":"喂","p":"wèi","e":"hello (on the phone); to feed","ez":"喂，你妈妈在家吗？","ep":"Wèi, nǐ māma zài jiā ma?","ee":"Hello, is your mom at home?","ec":"＿＿，你妈妈在家吗？","pos":"interjection","tiles":["喂","你","妈妈","在","家","吗"]},{"id":"hsk3-00219","h":"问","t":"問","p":"wèn","e":"to ask","ez":"我去问我的老师。","ep":"Wǒ qù wèn wǒ de lǎoshī.","ee":"I go to ask my teacher.","ec":"我去＿＿我的老师。","pos":"verb","tiles":["我","去","问","我","的","老师"]},{"id":"hsk3-00220","h":"问题","t":"問題","p":"wèntí","e":"question; problem","ez":"这个问题很好。","ep":"Zhège wèntí hěn hǎo.","ee":"This is a very good question.","ec":"这个＿＿很好。","pos":"noun","tiles":["这个","问题","很","好"]},{"id":"hsk3-00221","h":"我","t":"我","p":"wǒ","e":"I; me","ez":"我很喜欢学汉语。","ep":"Wǒ hěn xǐhuan xué Hànyǔ.","ee":"I really like learning Chinese.","ec":"＿＿很喜欢学汉语。","pos":"pronoun","tiles":["我","很","喜欢","学","汉语"]},{"id":"hsk3-00222","h":"我们","t":"我們","p":"wǒmen","e":"we; us","ez":"我们星期日去看电影。","ep":"Wǒmen xīngqīrì qù kàn diànyǐng.","ee":"We go to the movies on Sundays.","ec":"＿＿星期日去看电影。","pos":"pronoun","tiles":["我们","星期日","去","看","电影"]},{"id":"hsk3-00223","h":"五","t":"五","p":"wǔ","e":"five","ez":"我有五本汉语书。","ep":"Wǒ yǒu wǔ běn Hànyǔ shū.","ee":"I have five Chinese books.","ec":"我有＿＿本汉语书。","pos":"numeral","tiles":["我","有","五","本","汉语","书"]},{"id":"hsk3-00224","h":"午饭","t":"午飯","p":"wǔfàn","e":"lunch","ez":"中午我和爸爸吃午饭。","ep":"Zhōngwǔ wǒ hé bàba chī wǔfàn.","ee":"At noon I have lunch with my dad.","ec":"中午我和爸爸吃＿＿。","pos":"noun","tiles":["中午","我","和","爸爸","吃","午饭"]},{"id":"hsk3-00225","h":"喜欢","t":"喜歡","p":"xǐhuan","e":"to like; to be fond of","ez":"孩子们都很喜欢猫。","ep":"Háizimen dōu hěn xǐhuan māo.","ee":"The children all like cats very much.","ec":"孩子们都很＿＿猫。","pos":"verb","tiles":["孩子","们","都","很","喜欢","猫"]},{"id":"hsk3-00226","h":"下","t":"下","p":"xià","e":"down; below; next; to fall (rain)","ez":"桌子下有一只猫。","ep":"Zhuōzi xià yǒu yì zhī māo.","ee":"There is a cat under the table.","ec":"桌子＿＿有一只猫。","pos":"noun","tiles":["桌子","下","有","一","只","猫"]},{"id":"hsk3-00227","h":"下班","t":"下班","p":"xiàbān","e":"to finish work; to get off work","ez":"我爸爸六点下班回家。","ep":"Wǒ bàba liù diǎn xiàbān huí jiā.","ee":"My dad gets off work and comes home at six.","ec":"我爸爸六点＿＿回家。","pos":"verb","tiles":["我","爸爸","六","点","下班","回","家"]},{"id":"hsk3-00228","h":"下课","t":"下課","p":"xiàkè","e":"to finish class; class is over","ez":"下课了，我们去吃饭吧。","ep":"Xiàkè le, wǒmen qù chīfàn ba.","ee":"Class is over; let's go eat.","ec":"＿＿了，我们去吃饭吧。","pos":"verb","tiles":["下课","了","我们","去","吃","饭","吧"]},{"id":"hsk3-00229","h":"下午","t":"下午","p":"xiàwǔ","e":"afternoon","ez":"下午三点我去超市。","ep":"Xiàwǔ sān diǎn wǒ qù chāoshì.","ee":"I go to the supermarket at three in the afternoon.","ec":"＿＿三点我去超市。","pos":"noun","tiles":["下午","三","点","我","去","超市"]},{"id":"hsk3-00230","h":"下雨","t":"下雨","p":"xià yǔ","e":"to rain","ez":"今天下午会下雨吗？","ep":"Jīntiān xiàwǔ huì xià yǔ ma?","ee":"Will it rain this afternoon?","ec":"今天下午会＿＿吗？","pos":"","tiles":["今天","下午","会","下雨","吗"]},{"id":"hsk3-00231","h":"先生","t":"先生","p":"xiānsheng","e":"mister; sir; gentleman","ez":"先生，你要买什么？","ep":"Xiānsheng, nǐ yào mǎi shénme?","ee":"Sir, what would you like to buy?","ec":"＿＿，你要买什么？","pos":"noun","tiles":["先生","你","要","买","什么"]},{"id":"hsk3-00232","h":"现在","t":"現在","p":"xiànzài","e":"now; at present","ez":"现在是上课时间。","ep":"Xiànzài shì shàngkè shíjiān.","ee":"It is class time now.","ec":"＿＿是上课时间。","pos":"noun","tiles":["现在","是","上课","时间"]},{"id":"hsk3-00233","h":"想","t":"想","p":"xiǎng","e":"to want; to think; to miss","ez":"我很想我的家人。","ep":"Wǒ hěn xiǎng wǒ de jiārén.","ee":"I really miss my family.","ec":"我很＿＿我的家人。","pos":"verb","tiles":["我","很","想","我","的","家人"]},{"id":"hsk3-00234","h":"小","t":"小","p":"xiǎo","e":"small; little; young","ez":"这个房间太小了。","ep":"Zhège fángjiān tài xiǎo le.","ee":"This room is too small.","ec":"这个房间太＿＿了。","pos":"adjective","tiles":["这个","房间","太","小","了"]},{"id":"hsk3-00235","h":"小朋友","t":"小朋友","p":"xiǎopéngyǒu","e":"child (form of address); little friend","ez":"小朋友们在唱歌。","ep":"Xiǎopéngyǒumen zài chàng gē.","ee":"The children are singing.","ec":"＿＿们在唱歌。","pos":"noun","tiles":["小朋友","们","在","唱","歌"]},{"id":"hsk3-00236","h":"小时","t":"小時","p":"xiǎoshí","e":"hour","ez":"课有两个小时。","ep":"Kè yǒu liǎng gè xiǎoshí.","ee":"The class lasts two hours.","ec":"课有两个＿＿。","pos":"noun","tiles":["课","有","两","个","小时"]},{"id":"hsk3-00237","h":"小学","t":"小學","p":"xiǎoxué","e":"primary school; elementary school","ez":"我的孩子在小学上学。","ep":"Wǒ de háizi zài xiǎoxué shàngxué.","ee":"My child goes to primary school.","ec":"我的孩子在＿＿上学。","pos":"noun","tiles":["我","的","孩子","在","小学","上学"]},{"id":"hsk3-00238","h":"小学生","t":"小學生","p":"xiǎoxuéshēng","e":"primary school student","ez":"小学生们都在学校。","ep":"Xiǎoxuéshēngmen dōu zài xuéxiào.","ee":"The primary school students are all at school.","ec":"＿＿们都在学校。","pos":"noun","tiles":["小学生","们","都","在","学校"]},{"id":"hsk3-00239","h":"些","t":"些","p":"xiē","e":"some; a few (measure)","ez":"我想买一些水果。","ep":"Wǒ xiǎng mǎi yìxiē shuǐguǒ.","ee":"I want to buy some fruit.","ec":"我想买一＿＿水果。","pos":"classifier","tiles":["我","想","买","一些","水果"]},{"id":"hsk3-00240","h":"写","t":"寫","p":"xiě","e":"to write","ez":"请写你的名字。","ep":"Qǐng xiě nǐ de míngzi.","ee":"Please write your name.","ec":"请＿＿你的名字。","pos":"verb","tiles":["请","写","你","的","名字"]},{"id":"hsk3-00241","h":"谢谢","t":"謝謝","p":"xièxie","e":"thank you; thanks","ez":"谢谢你的苹果。","ep":"Xièxie nǐ de píngguǒ.","ee":"Thank you for the apple.","ec":"＿＿你的苹果。","pos":"verb","tiles":["谢谢","你","的","苹果"]},{"id":"hsk3-00242","h":"新","t":"新","p":"xīn","e":"new","ez":"这是一本新汉语书。","ep":"Zhè shì yì běn xīn Hànyǔ shū.","ee":"This is a new Chinese textbook.","ec":"这是一本＿＿汉语书。","pos":"adjective","tiles":["这","是","一","本","新","汉语","书"]},{"id":"hsk3-00243","h":"星期","t":"星期","p":"xīngqī","e":"week","ez":"这个星期我很忙。","ep":"Zhège xīngqī wǒ hěn máng.","ee":"I am very busy this week.","ec":"这个＿＿我很忙。","pos":"noun","tiles":["这个","星期","我","很","忙"]},{"id":"hsk3-00244","h":"星期日","t":"星期日","p":"xīngqīrì","e":"Sunday","ez":"星期日我不去学校。","ep":"Xīngqīrì wǒ bú qù xuéxiào.","ee":"On Sundays I do not go to school.","ec":"＿＿我不去学校。","pos":"noun","tiles":["星期日","我","不","去","学校"]},{"id":"hsk3-00245","h":"星期天","t":"星期天","p":"xīngqītiān","e":"Sunday (colloquial)","ez":"星期天我们不去上班。","ep":"Xīngqītiān wǒmen búqù shàngbān.","ee":"We do not go to work on Sundays.","ec":"＿＿我们不去上班。","pos":"noun","tiles":["星期天","我们","不","去","上班"]},{"id":"hsk3-00246","h":"休息","t":"休息","p":"xiūxi","e":"to rest; to take a break","ez":"工作两个小时，休息十分钟。","ep":"Gōngzuò liǎng gè xiǎoshí, xiūxi shí fēnzhōng.","ee":"Work for two hours, then rest for ten minutes.","ec":"工作两个小时，＿＿十分钟。","pos":"verb","tiles":["工作","两","个","小时","休息","十","分钟"]},{"id":"hsk3-00247","h":"学","t":"學","p":"xué","e":"to learn; to study","ez":"我想学做中国菜。","ep":"Wǒ xiǎng xué zuò Zhōngguó cài.","ee":"I want to learn to cook Chinese food.","ec":"我想＿＿做中国菜。","pos":"verb","tiles":["我","想","学","做","中国","菜"]},{"id":"hsk3-00248","h":"学生","t":"學生","p":"xuéshēng","e":"student","ez":"我们学校有五百个学生。","ep":"Wǒmen xuéxiào yǒu wǔbǎi gè xuéshēng.","ee":"Our school has five hundred students.","ec":"我们学校有五百个＿＿。","pos":"noun","tiles":["我们","学校","有","五","百","个","学生"]},{"id":"hsk3-00249","h":"学习","t":"學習","p":"xuéxí","e":"to study; to learn","ez":"我们学习汉语。","ep":"Wǒmen xuéxí Hànyǔ.","ee":"We study Chinese.","ec":"我们＿＿汉语。","pos":"verb","tiles":["我们","学习","汉语"]},{"id":"hsk3-00250","h":"学校","t":"學校","p":"xuéxiào","e":"school","ez":"我们的学校很大很漂亮。","ep":"Wǒmen de xuéxiào hěn dà hěn piàoliang.","ee":"Our school is big and beautiful.","ec":"我们的＿＿很大很漂亮。","pos":"noun","tiles":["我们","的","学校","很","大","很","漂亮"]},{"id":"hsk3-00251","h":"雪","t":"雪","p":"xuě","e":"snow","ez":"外边的雪很大。","ep":"Wàibian de xuě hěn dà.","ee":"The snow outside is very heavy.","ec":"外边的＿＿很大。","pos":"noun","tiles":["外边","的","雪","很","大"]},{"id":"hsk3-00252","h":"要","t":"要","p":"yào","e":"to want; to be going to; need","ez":"明天我要去买水果。","ep":"Míngtiān wǒ yào qù mǎi shuǐguǒ.","ee":"Tomorrow I am going to buy fruit.","ec":"明天我＿＿去买水果。","pos":"verb","tiles":["明天","我","要","去","买","水果"]},{"id":"hsk3-00253","h":"也","t":"也","p":"yě","e":"also; too","ez":"他也喜欢看中国电影。","ep":"Tā yě xǐhuan kàn Zhōngguó diànyǐng.","ee":"He also likes watching Chinese movies.","ec":"他＿＿喜欢看中国电影。","pos":"adverb","tiles":["他","也","喜欢","看","中国","电影"]},{"id":"hsk3-00254","h":"一","t":"一","p":"yī","e":"one","ez":"他有一个中国朋友。","ep":"Tā yǒu yí gè Zhōngguó péngyou.","ee":"He has a Chinese friend.","ec":"他有＿＿个中国朋友。","pos":"numeral","tiles":["他","有","一","个","中国","朋友"]},{"id":"hsk3-00255","h":"一半","t":"一半","p":"yíbàn","e":"half (of something)","ez":"我吃了一半米饭。","ep":"Wǒ chīle yíbàn mǐfàn.","ee":"I ate half of the rice.","ec":"我吃了＿＿米饭。","pos":"numeral","tiles":["我","吃","了","一半","米饭"]},{"id":"hsk3-00256","h":"一点儿","t":"一點兒","p":"yìdiǎnr","e":"a little; a bit","ez":"请再给我一点儿米饭。","ep":"Qǐng zài gěi wǒ yìdiǎnr mǐfàn.","ee":"Please give me a little more rice.","ec":"请再给我＿＿米饭。","pos":"numeral-classifier","tiles":["请","再","给","我","一点儿","米饭"]},{"id":"hsk3-00257","h":"一下","t":"一下","p":"yíxià","e":"once; briefly","ez":"我看一下你的手机。","ep":"Wǒ kàn yíxià nǐ de shǒujī.","ee":"Let me take a quick look at your phone.","ec":"我看＿＿你的手机。","pos":"numeral-classifier","tiles":["我","看","一下","你","的","手机"]},{"id":"hsk3-00258","h":"一些","t":"一些","p":"yìxiē","e":"some; a few","ez":"我想问一些问题。","ep":"Wǒ xiǎng wèn yìxiē wèntí.","ee":"I want to ask some questions.","ec":"我想问＿＿问题。","pos":"numeral-classifier","tiles":["我","想","问","一些","问题"]},{"id":"hsk3-00259","h":"衣服","t":"衣服","p":"yīfu","e":"clothes; clothing","ez":"天冷了，要多穿衣服。","ep":"Tiān lěng le, yào duō chuān yīfu.","ee":"It's getting cold; wear more clothes.","ec":"天冷了，要多穿＿＿。","pos":"noun","tiles":["天","冷","了","要","多","穿","衣服"]},{"id":"hsk3-00260","h":"医生","t":"醫生","p":"yīshēng","e":"doctor","ez":"他想去医院看医生。","ep":"Tā xiǎng qù yīyuàn kàn yīshēng.","ee":"He wants to go to the hospital to see a doctor.","ec":"他想去医院看＿＿。","pos":"noun","tiles":["他","想","去","医院","看","医生"]},{"id":"hsk3-00261","h":"医院","t":"醫院","p":"yīyuàn","e":"hospital","ez":"医院里人很多。","ep":"Yīyuàn lǐ rén hěn duō.","ee":"There are many people in the hospital.","ec":"＿＿里人很多。","pos":"noun","tiles":["医院","里","人","很","多"]},{"id":"hsk3-00262","h":"椅子","t":"椅子","p":"yǐzi","e":"chair","ez":"椅子上有我的衣服。","ep":"Yǐzi shàng yǒu wǒ de yīfu.","ee":"My clothes are on the chair.","ec":"＿＿上有我的衣服。","pos":"noun","tiles":["椅子","上","有","我","的","衣服"]},{"id":"hsk3-00263","h":"有","t":"有","p":"yǒu","e":"to have; there is/are","ez":"我有一个问题。","ep":"Wǒ yǒu yí gè wèntí.","ee":"I have a question.","ec":"我＿＿一个问题。","pos":"verb","tiles":["我","有","一","个","问题"]},{"id":"hsk3-00264","h":"有的","t":"有的","p":"yǒude","e":"some (people or things)","ez":"有的人喜欢喝茶。","ep":"Yǒude rén xǐhuan hē chá.","ee":"Some people like drinking tea.","ec":"＿＿人喜欢喝茶。","pos":"pronoun","tiles":["有的","人","喜欢","喝","茶"]},{"id":"hsk3-00265","h":"有点儿","t":"有點兒","p":"yǒudiǎnr","e":"a bit; somewhat (usually for negatives)","ez":"今天有点儿冷。","ep":"Jīntiān yǒudiǎnr lěng.","ee":"It is a bit cold today.","ec":"今天＿＿冷。","pos":"adverb","tiles":["今天","有点儿","冷"]},{"id":"hsk3-00266","h":"有些","t":"有些","p":"yǒuxiē","e":"some; somewhat","ez":"有些人不喜欢下雨天。","ep":"Yǒuxiē rén bù xǐhuan xià yǔ tiān.","ee":"Some people do not like rainy days.","ec":"＿＿人不喜欢下雨天。","pos":"pronoun","tiles":["有些","人","不","喜欢","下雨","天"]},{"id":"hsk3-00267","h":"雨","t":"雨","p":"yǔ","e":"rain","ez":"下雨了，我不能去学校。","ep":"Xià yǔ le, wǒ bù néng qù xuéxiào.","ee":"It is raining; I cannot go to school.","ec":"下＿＿了，我不能去学校。","pos":"noun","tiles":["下雨","了","我","不","能","去","学校"]},{"id":"hsk3-00268","h":"元","t":"元","p":"yuán","e":"yuan (Chinese currency unit)","ez":"这个杯子二十元。","ep":"Zhège bēizi èrshí yuán.","ee":"This cup costs twenty yuan.","ec":"这个杯子二十＿＿。","pos":"classifier","tiles":["这个","杯子","二","十","元"]},{"id":"hsk3-00269","h":"月","t":"月","p":"yuè","e":"month; moon","ez":"十月我去中国学习。","ep":"Shí yuè wǒ qù Zhōngguó xuéxí.","ee":"In October I go to China to study.","ec":"十＿＿我去中国学习。","pos":"noun","tiles":["十","月","我","去","中国","学习"]},{"id":"hsk3-00270","h":"再","t":"再","p":"zài","e":"again; once more","ez":"这个问题明天再说。","ep":"Zhège wèntí míngtiān zài shuō.","ee":"Let's talk about this question tomorrow.","ec":"这个问题明天＿＿说。","pos":"adverb","tiles":["这个","问题","明天","再","说"]},{"id":"hsk3-00271","h":"再见","t":"再見","p":"zàijiàn","e":"goodbye; see you again","ez":"时间不早了，再见！","ep":"Shíjiān bù zǎo le, zàijiàn!","ee":"It's getting late; goodbye!","ec":"时间不早了，＿＿！","pos":"verb","tiles":["时间","不","早","了","再见"]},{"id":"hsk3-00272","h":"在","t":"在","p":"zài","e":"at; in; to be at; in the process of","ez":"他在医院工作。","ep":"Tā zài yīyuàn gōngzuò.","ee":"He works in a hospital.","ec":"他＿＿医院工作。","pos":"verb","tiles":["他","在","医院","工作"]},{"id":"hsk3-00273","h":"早","t":"早","p":"zǎo","e":"early; morning","ez":"今天他很早起床。","ep":"Jīntiān tā hěn zǎo qǐchuáng.","ee":"He gets up very early today.","ec":"今天他很＿＿起床。","pos":"adjective","tiles":["今天","他","很","早","起床"]},{"id":"hsk3-00274","h":"早饭","t":"早飯","p":"zǎofàn","e":"breakfast","ez":"早饭我吃了两个包子。","ep":"Zǎofàn wǒ chīle liǎng gè bāozi.","ee":"I ate two steamed buns for breakfast.","ec":"＿＿我吃了两个包子。","pos":"noun","tiles":["早饭","我","吃","了","两","个","包子"]},{"id":"hsk3-00275","h":"早上","t":"早上","p":"zǎoshang","e":"early morning","ez":"早上我七点起床。","ep":"Zǎoshang wǒ qī diǎn qǐchuáng.","ee":"I get up at seven in the morning.","ec":"＿＿我七点起床。","pos":"noun","tiles":["早上","我","七","点","起床"]},{"id":"hsk3-00276","h":"怎么","t":"怎麼","p":"zěnme","e":"how; why","ez":"你的名字怎么写？","ep":"Nǐ de míngzi zěnme xiě?","ee":"How do you write your name?","ec":"你的名字＿＿写？","pos":"pronoun","tiles":["你","的","名字","怎么","写"]},{"id":"hsk3-00277","h":"怎么样","t":"怎麼樣","p":"zěnmeyàng","e":"how is it; how about","ez":"你的汉语怎么样？","ep":"Nǐ de Hànyǔ zěnmeyàng?","ee":"How is your Chinese?","ec":"你的汉语＿＿？","pos":"pronoun","tiles":["你","的","汉语","怎么样"]},{"id":"hsk3-00278","h":"找","t":"找","p":"zhǎo","e":"to look for; to seek","ez":"我在找我的手机。","ep":"Wǒ zài zhǎo wǒ de shǒujī.","ee":"I am looking for my mobile phone.","ec":"我在＿＿我的手机。","pos":"verb","tiles":["我","在","找","我","的","手机"]},{"id":"hsk3-00279","h":"这","t":"這","p":"zhè","e":"this","ez":"这是我妈妈的杯子。","ep":"Zhè shì wǒ māma de bēizi.","ee":"This is my mom's cup.","ec":"＿＿是我妈妈的杯子。","pos":"pronoun","tiles":["这","是","我","妈妈","的","杯子"]},{"id":"hsk3-00280","h":"这边","t":"這邊","p":"zhèbiān","e":"here; this side","ez":"我的杯子在这边。","ep":"Wǒ de bēizi zài zhèbiān.","ee":"My cup is over here.","ec":"我的杯子在＿＿。","pos":"pronoun","tiles":["我","的","杯子","在","这边"]},{"id":"hsk3-00281","h":"这个","t":"這個","p":"zhège","e":"this one","ez":"这个字我不认识。","ep":"Zhège zì wǒ bú rènshi.","ee":"I don't recognize this character.","ec":"＿＿字我不认识。","pos":"pronoun","tiles":["这个","字","我","不","认识"]},{"id":"hsk3-00282","h":"这里","t":"這裏","p":"zhèlǐ","e":"here","ez":"这里的衣服很便宜。","ep":"Zhèlǐ de yīfu hěn piányi.","ee":"The clothes here are very cheap.","ec":"＿＿的衣服很便宜。","pos":"pronoun","tiles":["这里","的","衣服","很","便宜"]},{"id":"hsk3-00283","h":"这儿","t":"這兒","p":"zhèr","e":"here (colloquial)","ez":"你坐在这儿吧。","ep":"Nǐ zuò zài zhèr ba.","ee":"Please sit here.","ec":"你坐在＿＿吧。","pos":"pronoun","tiles":["你","坐","在","这儿","吧"]},{"id":"hsk3-00284","h":"这些","t":"這些","p":"zhèxiē","e":"these","ez":"这些都是我买的菜。","ep":"Zhèxiē dōu shì wǒ mǎi de cài.","ee":"All of these are the vegetables I bought.","ec":"＿＿都是我买的菜。","pos":"pronoun","tiles":["这些","都","是","我","买","的","菜"]},{"id":"hsk3-00285","h":"真","t":"真","p":"zhēn","e":"really; truly","ez":"这个电影真好看。","ep":"Zhège diànyǐng zhēn hǎokàn.","ee":"This movie is really good to watch.","ec":"这个电影＿＿好看。","pos":"adverb","tiles":["这个","电影","真","好看"]},{"id":"hsk3-00286","h":"正在","t":"正在","p":"zhèngzài","e":"in the middle of (doing something)","ez":"他正在打电话。","ep":"Tā zhèngzài dǎ diànhuà.","ee":"He is making a phone call right now.","ec":"他＿＿打电话。","pos":"adverb","tiles":["他","正在","打电话"]},{"id":"hsk3-00287","h":"只","t":"只","p":"zhī","e":"measure for animals and one of a pair","ez":"我家有一只小猫。","ep":"Wǒ jiā yǒu yì zhī xiǎo māo.","ee":"There is a little cat at my home.","ec":"我家有一＿＿小猫。","pos":"classifier","tiles":["我","家","有","一","只","小","猫"]},{"id":"hsk3-00288","h":"知道","t":"知道","p":"zhīdào","e":"to know; to be aware of","ez":"我知道他在哪里工作。","ep":"Wǒ zhīdào tā zài nǎlǐ gōngzuò.","ee":"I know where he works.","ec":"我＿＿他在哪里工作。","pos":"verb","tiles":["我","知道","他","在","哪里","工作"]},{"id":"hsk3-00289","h":"中国","t":"中國","p":"Zhōngguó","e":"China","ez":"中国有很多好吃的东西。","ep":"Zhōngguó yǒu hěn duō hǎochī de dōngxi.","ee":"China has many tasty things.","ec":"＿＿有很多好吃的东西。","pos":"noun","tiles":["中国","有","很","多","好吃","的","东西"]},{"id":"hsk3-00290","h":"中文","t":"中文","p":"Zhōngwén","e":"Chinese (the language, written)","ez":"我爸爸会说中文。","ep":"Wǒ bàba huì shuō Zhōngwén.","ee":"My dad can speak Chinese.","ec":"我爸爸会说＿＿。","pos":"noun","tiles":["我","爸爸","会","说","中文"]},{"id":"hsk3-00291","h":"中午","t":"中午","p":"zhōngwǔ","e":"noon; midday","ez":"中午我们吃什么？","ep":"Zhōngwǔ wǒmen chī shénme?","ee":"What shall we eat at noon?","ec":"＿＿我们吃什么？","pos":"noun","tiles":["中午","我们","吃","什么"]},{"id":"hsk3-00292","h":"中学","t":"中學","p":"zhōngxué","e":"middle school; secondary school","ez":"我的姐姐在中学上学。","ep":"Wǒ de jiějie zài zhōngxué shàngxué.","ee":"My older sister goes to middle school.","ec":"我的姐姐在＿＿上学。","pos":"noun","tiles":["我","的","姐姐","在","中学","上学"]},{"id":"hsk3-00293","h":"中学生","t":"中學生","p":"zhōngxuéshēng","e":"middle school student","ez":"我的弟弟是中学生。","ep":"Wǒ de dìdi shì zhōngxuéshēng.","ee":"My younger brother is a middle school student.","ec":"我的弟弟是＿＿。","pos":"noun","tiles":["我","的","弟弟","是","中学生"]},{"id":"hsk3-00294","h":"住","t":"住","p":"zhù","e":"to live; to reside; to stay","ez":"我们住在学校里。","ep":"Wǒmen zhù zài xuéxiào lǐ.","ee":"We live on the school campus.","ec":"我们＿＿在学校里。","pos":"verb","tiles":["我们","住","在","学校","里"]},{"id":"hsk3-00295","h":"桌子","t":"桌子","p":"zhuōzi","e":"table; desk","ez":"桌子上有两个苹果。","ep":"Zhuōzi shàng yǒu liǎng gè píngguǒ.","ee":"There are two apples on the table.","ec":"＿＿上有两个苹果。","pos":"noun","tiles":["桌子","上","有","两","个","苹果"]},{"id":"hsk3-00296","h":"字","t":"字","p":"zì","e":"character; word","ez":"这个字很好写。","ep":"Zhège zì hěn hǎo xiě.","ee":"This character is easy to write.","ec":"这个＿＿很好写。","pos":"noun","tiles":["这个","字","很","好","写"]},{"id":"hsk3-00297","h":"昨天","t":"昨天","p":"zuótiān","e":"yesterday","ez":"昨天我看了中国电影。","ep":"Zuótiān wǒ kànle Zhōngguó diànyǐng.","ee":"Yesterday I watched a Chinese movie.","ec":"＿＿我看了中国电影。","pos":"noun","tiles":["昨天","我","看","了","中国","电影"]},{"id":"hsk3-00298","h":"坐","t":"坐","p":"zuò","e":"to sit; to take (a bus)","ez":"你坐在这儿喝茶吧。","ep":"Nǐ zuò zài zhèr hē chá ba.","ee":"Please sit here and have some tea.","ec":"你＿＿在这儿喝茶吧。","pos":"verb","tiles":["你","坐","在","这儿","喝","茶","吧"]},{"id":"hsk3-00299","h":"做","t":"做","p":"zuò","e":"to do; to make; to be","ez":"你昨天在做什么？","ep":"Nǐ zuótiān zài zuò shénme?","ee":"What were you doing yesterday?","ec":"你昨天在＿＿什么？","pos":"verb","tiles":["你","昨天","在","做","什么"]},{"id":"hsk3-00300","h":"做饭","t":"做飯","p":"zuò fàn","e":"to cook; to prepare a meal","ez":"今天晚上我来做饭。","ep":"Jīntiān wǎnshang wǒ lái zuòfàn.","ee":"I will cook dinner tonight.","ec":"今天晚上我来＿＿。","pos":"","tiles":["今天","晚上","我","来","做饭"]}];
+const SX = null;   // Siwei's Chinese Essentials (null in the public build)
 const KEY = "hsk1_review_v1";
 const D = 86400000, MIN = 60000;
 const TYPES = ["flip", "mc", "cloze", "order"];
@@ -166,13 +200,16 @@ let store = load();
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(KEY));
-    if(s && s.srs) return s;
+    if(s && s.srs){
+      if(s.settings && s.settings.newLimit === 10) s.settings.newLimit = 20; // v2: pace doubled
+      return s;
+    }
   }catch(e){}
-  return {srs:{}, seen:{}, settings:{newLimit:10}, newDay:{}, streak:{day:null, n:0}, session:null};
+  return {srs:{}, seen:{}, settings:{newLimit:20}, newDay:{}, streak:{day:null, n:0}, session:null};
 }
 function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
 function todayKey(){ return new Date().toISOString().slice(0,10); }
-function gloss(w){ return w.e.split(";")[0].trim(); }
+function gloss(w){ return (w.e || w.en || "").split(";")[0].trim(); }
 
 /* ---------- SRS (SM-2 variant: Again / Hard / Good) ---------- */
 function schedule(id, grade){
@@ -193,7 +230,7 @@ function schedule(id, grade){
     s.d = now + s.i*D;
   }
   store.srs[id] = s;
-  if(first){ store.seen[id] = true; bumpNew(); }
+  if(first){ store.seen[id] = true; if(!id.startsWith("sx-")) bumpNew(); }
   bumpStreak();
   save();
 }
@@ -222,40 +259,72 @@ function shuffle(a){
   for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return a;
 }
-function buildSession(){
+function buildSession(mode){
   const due = shuffle(DECK.filter(w => isDue(w.id)));
-  const room = Math.max(0, store.settings.newLimit - newUsedToday());
-  const fresh = DECK.filter(w => !store.seen[w.id]).slice(0, room);
-  // interleave new cards evenly among reviews
-  const queue = [];
-  const gap = fresh.length ? Math.max(1, Math.floor(due.length / fresh.length)) : Infinity;
-  let fi = 0;
-  due.forEach((w, idx) => {
-    queue.push(mkItem(w, false));
-    if(fi < fresh.length && ((idx+1) % gap === 0)){ queue.push(mkItem(fresh[fi++], true)); }
-  });
-  while(fi < fresh.length) queue.push(mkItem(fresh[fi++], true));
-  return queue;
+  const itemFor = w => ({id:w.id,
+    type: mode === "mixed" ? TYPES[Math.floor(Math.random()*TYPES.length)] : mode,
+    isNew:false, tries:0});
+  let items = due.map(itemFor);
+  if(mode === "flashcards"){
+    // new words live only in this session: 20/day, learned via flip
+    const room = Math.max(0, store.settings.newLimit - newUsedToday());
+    const fresh = DECK.filter(w => !store.seen[w.id]).slice(0, room);
+    const out = [];
+    const gap = fresh.length ? Math.max(1, Math.floor(items.length / fresh.length)) : Infinity;
+    let fi = 0;
+    items.forEach((it, idx) => {
+      out.push(it);
+      if(fi < fresh.length && ((idx+1) % gap === 0)){ out.push(mkItem(fresh[fi++], true)); }
+    });
+    while(fi < fresh.length) out.push(mkItem(fresh[fi++], true));
+    items = out;
+  }
+  if(!items.length){
+    // nothing due: drill already-seen words instead — never blocked from studying
+    const pool = shuffle(DECK.filter(w => store.seen[w.id]));
+    items = pool.slice(0, 20).map(itemFor);
+  }
+  return items;
 }
 function mkItem(w, isNew){
   // new cards learn via flip first; reviews get a random exercise
   const type = isNew ? "flip" : TYPES[Math.floor(Math.random()*TYPES.length)];
   return {id:w.id, type, isNew, tries:0};
 }
+/* extra practice round: seen words only, any exercise type, no new words */
+function buildPractice(){
+  const pool = shuffle(DECK.filter(w => store.seen[w.id]));
+  return pool.slice(0, 20).map(w => mkItem(w, false));
+}
 
 /* ---------- app state ---------- */
 let queue = [], qi = 0, done = 0, revealed = false, graded = false;
+let sessionKind = "hsk";   // hsk | sxdeck | sxtab
 let sessionStats = {again:0, hard:0, good:0, started:0};
 
-function startSession(){
-  queue = store.session && queueValid(store.session) ? store.session : buildSession();
-  if(!queue.length){ queue = buildSession(); }
-  qi = 0; done = 0; sessionStats = {again:0, hard:0, good:0, started:queue.length};
+function startMode(mode){
+  const items = buildSession(mode);
+  if(!items.length){ return; }          // nothing due for this mode — stay home
+  queue = items;
+  qi = 0; done = 0; sessionKind = "hsk";
+  sessionStats = {again:0, hard:0, good:0, started:queue.length};
   saveSession();
   render();
 }
-function queueValid(q){ return Array.isArray(q) && q.length && q.every(it => DECK.some(w => w.id === it.id)); }
-function saveSession(){ store.session = queue.slice(qi); save(); }
+function resumeSession(){
+  if(!store.session || !store.session.length) return;
+  queue = store.session; qi = 0; done = 0;
+  sessionKind = store.sk || "hsk";
+  sessionStats = {again:0, hard:0, good:0, started:queue.length};
+  saveSession();
+  render();
+}
+function goHome(){
+  queue = []; qi = 0; sessionKind = "hsk";
+  store.session = []; save();
+  renderHome();
+}
+function saveSession(){ store.session = queue.slice(qi); store.sk = sessionKind; save(); }
 function card(id){ return DECK.find(w => w.id === id); }
 
 /* ---------- rendering ---------- */
@@ -275,13 +344,84 @@ function renderProgress(){
   progressEl.style.width = Math.min(100, Math.round(done/total*100)) + "%";
 }
 
+/* ---- home: pick a practice mode ---- */
+function renderHome(){
+  renderStats();
+  progressEl.style.width = "0%";
+  document.getElementById("grade-area").innerHTML = "";
+  const due = dueCount();
+  const room = Math.max(0, store.settings.newLimit - newUsedToday());
+  const resume = store.session && store.session.length;
+  const dueLbl = n => n === 1 ? "1 due" : `${n} due`;
+  const seenN = Object.keys(store.seen).filter(k => !k.startsWith("sx-")).length;
+  const prac = seenN ? `practice · ${Math.min(20, seenN)} words` : "";
+  const modes = [
+    ["flashcards", "Flashcards",
+      due && room ? `${dueLbl(due)} · ${room} new`
+      : room ? `${room} new`
+      : due ? dueLbl(due)
+      : prac || "nothing to study",
+      due + room + (due || room ? 0 : seenN ? 1 : 0)],
+    ["mc", "Choose meaning", due ? dueLbl(due) : prac || "learn some words first", due || seenN],
+    ["cloze", "Fill-in-the-blank", due ? dueLbl(due) : prac || "learn some words first", due || seenN],
+    ["order", "Sentence order", due ? dueLbl(due) : prac || "learn some words first", due || seenN],
+    ["mixed", "Mixed review", due ? dueLbl(due) : prac || "learn some words first", due || seenN],
+  ];
+  let sxHtml = "";
+  if(SX){
+    const dDue = sxDeckDue(), dFresh = sxDeckFresh();
+    sxHtml = `
+      <div class="sect">Chinese Essentials · 思维</div>
+      <div class="modes">
+        <button class="mode-btn" data-sxdeck="1" ${dDue + dFresh ? "" : "disabled"}>
+          <span>Flashcard deck</span>
+          <small>${dDue ? dDue + " due · " : ""}${dFresh} new · ${SX.cards.length} total</small>
+        </button>
+        ${SX.order.map(k => {
+          const n = tabItemCount(k);
+          return `<button class="mode-btn" data-sxtab="${k}">
+            <span>${SX.data[k].label}</span>
+            <small>${n ? n + " drills" : "📖 guide"}</small>
+          </button>`;
+        }).join("")}
+      </div>`;
+  }
+  shell(`
+    <div class="prompt">what do you want to practice?</div>
+    ${resume ? `<button class="btn" id="resume-btn" style="width:100%">▶ Resume session · ${store.session.length} left</button>` : ""}
+    <div class="sect">HSK 1 · 新版一级</div>
+    <div class="modes">
+      ${modes.map(([id,label,sub,count]) => `
+        <button class="mode-btn" data-mode="${id}" ${count ? "" : "disabled"}>
+          <span>${label}</span><small>${count ? sub : "nothing to study"}</small>
+        </button>`).join("")}
+    </div>
+    ${sxHtml}
+    ${(!due && !room && !seenN && !SX) ? `<div class="home-sub">start with Flashcards to learn your first words 🔥</div>` : ""}
+  `);
+  const rb = document.getElementById("resume-btn");
+  if(rb) rb.onclick = resumeSession;
+  document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.onclick = () => startMode(b.dataset.mode));
+  const sxd = document.querySelector("[data-sxdeck]");
+  if(sxd) sxd.onclick = startSxDeck;
+  document.querySelectorAll("[data-sxtab]").forEach(b => b.onclick = () => {
+    const k = b.dataset.sxtab;
+    if(SX.data[k].sections.length) startSxTab(k); else showGuide(k);
+  });
+}
+
 function render(){
   renderStats(); renderProgress();
   document.getElementById("grade-area").innerHTML = "";
-  if(qi >= queue.length){ return renderDone(); }
+  if(qi >= queue.length){
+    if(sessionKind === "sxtab") return renderSxTabDone();
+    if(sessionKind === "sxdeck") return renderSxDone();
+    return renderDone();
+  }
   const item = queue[qi];
-  const w = card(item.id);
   revealed = false; graded = false;
+  if(item.sx && item.sx !== "deck") return renderDrill(item);
+  const w = item.sx === "deck" ? sxCard(item.id) : card(item.id);
   if(item.type === "flip")     renderFlip(w, item);
   else if(item.type === "mc")  renderMC(w, item);
   else if(item.type === "cloze") renderCloze(w, item);
@@ -296,7 +436,7 @@ function shell(inner){
 /* ---- 1. flip card ---- */
 function renderFlip(w, item){
   shell(`
-    <div class="prompt">${item.isNew ? "new word · learn it" : "what does this mean?"}</div>
+    ${item.isNew ? "" : `<div class="prompt">what does this mean?</div>`}
     <div class="hanzi" id="flip-front">${w.h}</div>
     <div class="hint-tap" id="flip-hint">tap to reveal <span class="kbd">[space]</span></div>
     <div id="flip-back" style="display:none; width:100%"></div>
@@ -315,11 +455,11 @@ function renderFlip(w, item){
       <div class="pinyin">${w.p}</div>
       ${w.pos ? `<div class="pos">${w.pos}</div>` : ""}
       <div class="meaning">${w.e}</div>
-      <div class="example">
+      ${w.ez ? `<div class="example">
         <div class="zh">${w.ez}</div>
         <div class="py">${w.ep}</div>
         <div class="en">${w.ee}</div>
-      </div>`;
+      </div>` : ""}`;
     showGrades(item);
   }
 }
@@ -327,7 +467,8 @@ function renderFlip(w, item){
 /* ---- 2. choose the meaning ---- */
 function renderMC(w, item){
   const correct = gloss(w);
-  const others = shuffle(DECK.filter(x => x.id !== w.id))
+  const src = w._src || DECK;
+  const others = shuffle(src.filter(x => w._raw ? x !== w._raw : x.id !== w.id))
     .map(x => gloss(x)).filter((g, i, arr) => g !== correct && arr.indexOf(g) === i)
     .slice(0, 3);
   const opts = shuffle([correct, ...others]);
@@ -506,12 +647,327 @@ function grade(item, g){
   render();
 }
 
+/* ================= Siwei's Chinese Essentials ================= */
+function sxCard(id){
+  const c = SX.cards[+id.slice("sx-deck-".length)];
+  return {id, h:c.zh, p:c.py, e:c.en, _src:SX.cards, _raw:c};
+}
+function sxDeckDue(){
+  if(!SX) return 0;
+  const now = Date.now(); let n = 0;
+  SX.cards.forEach((c, i) => { const s = store.srs["sx-deck-"+i]; if(s && s.d <= now) n++; });
+  return n;
+}
+function sxDeckFresh(){
+  if(!SX) return 0;
+  let n = 0;
+  SX.cards.forEach((c, i) => { if(!store.srs["sx-deck-"+i]) n++; });
+  return n;
+}
+function tabItemCount(k){ return SX.data[k].sections.reduce((a, s) => a + s.items.length, 0); }
+
+function startSxDeck(){
+  const now = Date.now();
+  const due = [], fresh = [];
+  SX.cards.forEach((c, i) => {
+    const id = "sx-deck-" + i, s = store.srs[id];
+    if(s && s.d <= now) due.push(i);
+    else if(!s) fresh.push(i);
+  });
+  const dueItems = shuffle(due).map(i => ({id:"sx-deck-"+i, sx:"deck",
+    type:TYPES[Math.floor(Math.random()*TYPES.length)], isNew:false, tries:0}));
+  const freshItems = shuffle(fresh).slice(0, 20).map(i =>
+    ({id:"sx-deck-"+i, sx:"deck", type:"flip", isNew:true, tries:0}));
+  const items = [];
+  const gap = freshItems.length ? Math.max(1, Math.floor(dueItems.length / freshItems.length)) : Infinity;
+  let fi = 0;
+  dueItems.forEach((it, idx) => {
+    items.push(it);
+    if(fi < freshItems.length && ((idx+1) % gap === 0)) items.push(freshItems[fi++]);
+  });
+  while(fi < freshItems.length) items.push(freshItems[fi++]);
+  if(!items.length) return;
+  queue = items; qi = 0; done = 0; sessionKind = "sxdeck";
+  sessionStats = {again:0, hard:0, good:0, started:queue.length};
+  saveSession(); render();
+}
+
+function startSxTab(key){
+  const t = SX.data[key];
+  const items = [];
+  t.sections.forEach(sec => sec.items.forEach((it, idx) => items.push({
+    sx:key, sec:sec.id, secTitle:sec.title, secInstr:sec.instr || "",
+    type:sec.type, bank:sec.bank, it, i:idx, n:sec.items.length
+  })));
+  if(!items.length) return;
+  queue = items; qi = 0; done = 0; sessionKind = "sxtab";
+  sessionStats = {correct:0, wrong:0, started:queue.length};
+  saveSession(); render();
+}
+
+function showGuide(key){
+  shell(`
+    <div class="prompt">${SX.data[key].title}</div>
+    <div class="guide-view">${SX.data[key].guide_html}</div>
+    <div class="home-actions"><button class="btn" id="guide-back">← Home</button></div>
+  `);
+  document.getElementById("guide-back").onclick = goHome;
+}
+
+/* ---- drill engine: answer → feedback → Next (no SRS for drills) ---- */
+function showNext(ok){
+  const area = document.getElementById("grade-area");
+  area.innerHTML = `<button class="btn" id="next-btn" style="width:100%">${qi+1 >= queue.length ? "Finish" : "Next"} →</button>`;
+  document.getElementById("next-btn").onclick = () => {
+    if(ok === true) sessionStats.correct++;
+    else if(ok === false) sessionStats.wrong++;
+    qi++; done++; saveSession(); render();
+  };
+}
+function drillHead(item){
+  return `<div class="prompt">${item.secTitle}</div>
+    <div class="sec-meta">${item.i+1} / ${item.n}${item.i === 0 && item.secInstr ? " · " + item.secInstr : ""}</div>`;
+}
+function pyHint(pyText, id){
+  return `<button class="link" id="${id}">show pinyin</button>
+    <div class="pinyin" id="${id}-v" style="display:none; font-size:16px">${pyText}</div>`;
+}
+function bindHint(id){
+  document.getElementById(id).onclick = () => {
+    document.getElementById(id + "-v").style.display = "block";
+    document.getElementById(id).style.display = "none";
+  };
+}
+const sxNorm = s => (s || "").replace(/[，。？！、,.?!;；:："'“”‘’\s]/g, "");
+
+function renderDrill(item){
+  const it = item.it, head = drillHead(item);
+  if(item.type === "choice")     return sxChoice(head, item);
+  if(item.type === "order")      return sxOrder(head, item);
+  if(item.type === "fill")       return sxFill(head, item);
+  if(item.type === "sentence")   return sxSentence(head, item);
+  if(item.type === "hanzi")      return sxHanzi(head, item);
+}
+
+function sxChoice(head, item){
+  const it = item.it;
+  shell(`
+    ${head}
+    <div class="meaning" style="font-size:19px">${it.q}</div>
+    ${it.qpy ? `<div class="pinyin" style="font-size:15px">${it.qpy}</div>` : ""}
+    ${it.en ? `<div class="pos">${it.en}</div>` : ""}
+    <div class="choices" id="sx-opts">
+      ${it.opts.map((o, i) => `<button data-i="${i}">${o}${
+        it.opts_py && it.opts_py[i] ? `<small>${it.opts_py[i]}</small>` : ""}</button>`).join("")}
+    </div>
+    <div class="fb" id="sx-fb"></div>
+    <div class="why" id="sx-why"></div>
+  `);
+  const btns = [...document.querySelectorAll("#sx-opts button")];
+  let answered = false;
+  btns.forEach(b => b.onclick = () => {
+    if(answered) return; answered = true;
+    const pick = +b.dataset.i, ok = pick === it.ans;
+    btns.forEach((bb, i) => {
+      bb.disabled = true;
+      if(i === it.ans) bb.classList.add("right");
+      else if(bb === b) bb.classList.add("wrong");
+    });
+    const fb = document.getElementById("sx-fb");
+    fb.textContent = ok ? "✓ correct" : "✗ " + it.opts[it.ans];
+    fb.className = "fb " + (ok ? "ok" : "no");
+    if(it.why) document.getElementById("sx-why").textContent = it.why;
+    showNext(ok);
+  });
+}
+
+function sxOrder(head, item){
+  const it = item.it;
+  const tiles = it.tokens.map(sxNorm).filter(Boolean);
+  const target = sxNorm(it.ans);
+  shell(`
+    ${head}
+    <div class="meaning" style="font-size:18px">${it.en}</div>
+    ${pyHint(it.py, "sx-py")}
+    <div class="order-zone" id="sx-zone"></div>
+    <div class="bank" id="sx-bank">
+      ${shuffle(tiles.map((t, i) => ({t, i}))).map(b => `<div class="tile" data-i="${b.i}">${b.t}</div>`).join("")}
+    </div>
+    <div class="fb" id="sx-fb"></div>
+    <div class="order-actions" id="sx-actions">
+      <button class="btn ghost" id="sx-clear">Clear</button>
+      <button class="btn" id="sx-check">Check</button>
+    </div>
+  `);
+  bindHint("sx-py");
+  const zone = document.getElementById("sx-zone"), bankEl = document.getElementById("sx-bank");
+  let answer = [];
+  const draw = () => {
+    zone.innerHTML = answer.map(i => `<div class="tile" data-a="${i}">${tiles[i]}</div>`).join("");
+    zone.classList.toggle("filled", answer.length > 0);
+    [...zone.children].forEach(el => el.onclick = () => {
+      answer = answer.filter(x => x !== +el.dataset.a); draw();
+    });
+    [...bankEl.children].forEach(el => {
+      const i = +el.dataset.i;
+      el.classList.toggle("used", answer.includes(i));
+      el.onclick = () => { if(!answer.includes(i)){ answer.push(i); draw(); } };
+    });
+  };
+  draw();
+  document.getElementById("sx-clear").onclick = () => { answer = []; draw(); };
+  document.getElementById("sx-check").onclick = () => {
+    if(!answer.length) return;
+    const ok = answer.map(i => tiles[i]).join("") === target;
+    const fb = document.getElementById("sx-fb");
+    fb.textContent = ok ? "✓ correct" : "✗ " + it.ans;
+    fb.className = "fb " + (ok ? "ok" : "no");
+    document.getElementById("sx-actions").style.display = "none";
+    [...bankEl.children, ...zone.children].forEach(el => el.onclick = null);
+    showNext(ok);
+  };
+}
+
+function sxFill(head, item){
+  const it = item.it;
+  const okSet = [it.ans, ...(it.alts || [])];
+  shell(`
+    ${head}
+    <div class="fill-zh">${it.s.replace("___", "<u id=\"sx-blank\">&nbsp;&nbsp;&nbsp;</u>")}</div>
+    <div class="example" style="border:none; padding-top:0"><div class="en">“${it.en}”</div></div>
+    ${pyHint(it.s_py, "sx-py")}
+    <div class="chips" id="sx-chips">
+      ${shuffle(it ? (item.bank || []).slice() : []).map(c => `<div class="chip">${c}</div>`).join("")}
+    </div>
+    <div class="fb" id="sx-fb"></div>
+  `);
+  bindHint("sx-py");
+  let answered = false;
+  [...document.querySelectorAll("#sx-chips .chip")].forEach(ch => ch.onclick = () => {
+    if(answered) return; answered = true;
+    const ok = okSet.includes(ch.textContent);
+    ch.classList.add(ok ? "right" : "wrong");
+    document.getElementById("sx-blank").innerHTML = "&nbsp;" + ch.textContent + "&nbsp;";
+    const fb = document.getElementById("sx-fb");
+    fb.textContent = ok ? "✓ correct" : "✗ " + it.ans;
+    fb.className = "fb " + (ok ? "ok" : "no");
+    showNext(ok);
+  });
+}
+
+function sxSentence(head, item){
+  const it = item.it;
+  shell(`
+    ${head}
+    <div class="meaning" style="font-size:18px">${it.en}</div>
+    ${pyHint(it.py, "sx-py")}
+    <div class="answer-row">
+      <input id="sx-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="type the sentence in 汉字" lang="zh">
+      <button class="btn" id="sx-check">Check</button>
+    </div>
+    <div class="fb" id="sx-fb"></div>
+    <div id="sx-reveal" style="width:100%"></div>
+  `);
+  bindHint("sx-py");
+  const input = document.getElementById("sx-in");
+  input.focus();
+  let answered = false;
+  const check = () => {
+    if(answered || !input.value.trim()) return; answered = true;
+    const norm = sxNorm(input.value);
+    const ok = norm === sxNorm(it.ans) || (it.alts || []).some(a => norm === sxNorm(a));
+    input.disabled = true;
+    document.getElementById("sx-check").disabled = true;
+    const fb = document.getElementById("sx-fb");
+    fb.textContent = ok ? "✓ correct" : "✗ " + it.ans;
+    fb.className = "fb " + (ok ? "ok" : "no");
+    document.getElementById("sx-reveal").innerHTML =
+      `<div class="pinyin" style="font-size:15px">${it.py}</div>`;
+    input.blur();
+    showNext(ok);
+  };
+  document.getElementById("sx-check").onclick = check;
+  input.onkeydown = e => { if(e.key === "Enter") check(); };
+}
+
+function sxHanzi(head, item){
+  const it = item.it;
+  shell(`
+    ${head}
+    <div class="pinyin" style="font-size:26px">${it.py}</div>
+    <div class="meaning" style="font-size:17px">${it.en}</div>
+    <div class="answer-row">
+      <input id="sx-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="type the 汉字" lang="zh">
+      <button class="btn" id="sx-check">Check</button>
+    </div>
+    <div class="fb" id="sx-fb"></div>
+  `);
+  const input = document.getElementById("sx-in");
+  input.focus();
+  let answered = false;
+  const check = () => {
+    if(answered || !input.value.trim()) return; answered = true;
+    const ok = sxNorm(input.value) === sxNorm(it.zh);
+    input.disabled = true;
+    document.getElementById("sx-check").disabled = true;
+    const fb = document.getElementById("sx-fb");
+    fb.textContent = ok ? "✓ correct" : "✗ " + it.zh;
+    fb.className = "fb " + (ok ? "ok" : "no");
+    input.blur();
+    showNext(ok);
+  };
+  document.getElementById("sx-check").onclick = check;
+  input.onkeydown = e => { if(e.key === "Enter") check(); };
+}
+
+/* ---- Essentials done screens ---- */
+function renderSxTabDone(){
+  progressEl.style.width = "100%";
+  const c = sessionStats.correct || 0, w = sessionStats.wrong || 0, total = c + w;
+  const key = queue.length ? queue[0].sx : null;
+  shell(`
+    <div class="home-hero">${w ? "✅" : "🎉"}</div>
+    <div class="meaning">tab complete</div>
+    <div class="done-num">${c}/${total}</div>
+    <div class="home-sub">${w ? w + " missed — worth a replay" : "clean sweep!"}<br>
+      🔥 ${store.streak.n}-day streak</div>
+    <div class="home-actions">
+      <button class="btn ghost" id="replay-btn">Replay this tab</button>
+      <button class="btn" id="sx-home">← Home</button>
+    </div>
+  `);
+  if(key) document.getElementById("replay-btn").onclick = () => startSxTab(key);
+  document.getElementById("sx-home").onclick = goHome;
+}
+function renderSxDone(){
+  progressEl.style.width = "100%";
+  const s = sessionStats;
+  const total = s.again + s.hard + s.good;
+  shell(`
+    <div class="home-hero">🎉</div>
+    <div class="meaning">deck session complete</div>
+    <div class="done-num">${total}</div>
+    <div class="home-sub">${s.good} good · ${s.hard} hard · ${s.again} again<br>
+      ${sxDeckDue()} due later · ${sxDeckFresh()} cards not yet seen<br>
+      🔥 ${store.streak.n}-day streak</div>
+    <div class="home-actions">
+      <button class="btn ghost" id="more-deck">More deck cards</button>
+      <button class="btn" id="sx-home">← Home</button>
+    </div>
+  `);
+  document.getElementById("more-deck").onclick = startSxDeck;
+  document.getElementById("sx-home").onclick = goHome;
+}
+
 /* ---- done screen ---- */
 function renderDone(){
   progressEl.style.width = "100%";
   const remaining = dueCount();
   const s = sessionStats;
   const total = s.again + s.hard + s.good;
+  const extra = Math.min(20, Object.keys(store.seen).length);
   shell(`
     <div class="home-hero">🎉</div>
     <div class="meaning">session complete</div>
@@ -522,10 +978,19 @@ function renderDone(){
       🔥 ${store.streak.n}-day streak · ${learnedCount()} words learned
     </div>
     <div class="home-actions">
-      <button class="btn" id="again-btn">Study more</button>
+      ${extra > 0 ? `<button class="btn ghost" id="practice-btn">Keep reviewing — ${extra} more word${extra>1?"s":""}</button>` : ""}
+      <button class="btn" id="home-btn">← Home</button>
     </div>
   `);
-  document.getElementById("again-btn").onclick = startSession;
+  const pb = document.getElementById("practice-btn");
+  if(pb) pb.onclick = () => {
+    queue = buildPractice();
+    qi = 0; done = 0;
+    sessionStats = {again:0, hard:0, good:0, started:queue.length};
+    saveSession();
+    render();
+  };
+  document.getElementById("home-btn").onclick = goHome;
 }
 
 /* ---- keyboard (desktop) ---- */
@@ -573,7 +1038,7 @@ document.getElementById("btn-reset").onclick = () => {
 
 /* ---- boot ---- */
 renderStats();
-startSession();
+renderHome();
 
 /* ---- PWA: register service worker (http(s) only) ---- */
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
