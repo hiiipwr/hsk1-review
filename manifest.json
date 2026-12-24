@@ -1,6 +1,6 @@
 {
-  "name": "HSK 1 Review · 新版HSK一级",
-  "short_name": "HSK 1",
+  "name": "中文 Review · HSK 1",
+  "short_name": "中文 Review",
   "description": "Personal HSK 3.0 Level 1 flashcard review with spaced repetition",
   "id": "./",
   "start_url": "./index.html",
