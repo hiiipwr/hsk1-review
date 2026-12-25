@@ -276,7 +276,8 @@ function shuffle(a){
 function buildSession(mode){
   const due = shuffle(DECK.filter(w => isDue(w.id)));
   const itemFor = w => ({id:w.id,
-    type: mode === "mixed" ? TYPES[Math.floor(Math.random()*TYPES.length)] : mode,
+    type: mode === "mixed" ? TYPES[Math.floor(Math.random()*TYPES.length)]
+        : mode === "flashcards" ? "flip" : mode,
     isNew:false, tries:0});
   let items = due.map(itemFor);
   if(mode === "flashcards"){
