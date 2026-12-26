@@ -280,32 +280,30 @@ function shuffle(a){
   return a;
 }
 function buildSession(mode){
+  const CAP = 20;
   const due = shuffle(DECK.filter(w => isDue(w.id)));
   const itemFor = w => ({id:w.id,
     type: mode === "mixed" ? TYPES[Math.floor(Math.random()*TYPES.length)]
         : mode === "flashcards" ? "flip" : mode,
     isNew:false, tries:0});
-  let items = due.map(itemFor);
+  const duePart = due.slice(0, CAP).map(itemFor);   // batch = at most 20 words
   if(mode === "flashcards"){
-    // new words live only in this session: 20/day, learned via flip
+    // new words (20/day) fill the rest of the batch, interleaved
     const room = Math.max(0, store.settings.newLimit - newUsedToday());
-    const fresh = DECK.filter(w => !store.seen[w.id]).slice(0, room);
+    const fresh = DECK.filter(w => !store.seen[w.id])
+                      .slice(0, Math.min(room, CAP - duePart.length));
     const out = [];
-    const gap = fresh.length ? Math.max(1, Math.floor(items.length / fresh.length)) : Infinity;
+    const gap = fresh.length ? Math.max(1, Math.floor(duePart.length / fresh.length)) : Infinity;
     let fi = 0;
-    items.forEach((it, idx) => {
+    duePart.forEach((it, idx) => {
       out.push(it);
-      if(fi < fresh.length && ((idx+1) % gap === 0)){ out.push(mkItem(fresh[fi++], true)); }
+      if(fi < fresh.length && ((idx+1) % gap === 0)) out.push(mkItem(fresh[fi++], true));
     });
     while(fi < fresh.length) out.push(mkItem(fresh[fi++], true));
-    items = out;
+    return out;
   }
-  if(!items.length){
-    // nothing due: drill already-seen words instead — never blocked from studying
-    const pool = shuffle(DECK.filter(w => store.seen[w.id]));
-    items = pool.slice(0, 20).map(itemFor);
-  }
-  return items;
+  // mc / cloze / order / mixed: due words only — never a word inside its timer
+  return duePart;
 }
 function mkItem(w, isNew){
   // new cards learn via flip first; reviews get a random exercise
@@ -314,7 +312,8 @@ function mkItem(w, isNew){
 }
 /* extra practice round: seen words only, any exercise type, no new words */
 function buildPractice(){
-  const pool = shuffle(DECK.filter(w => store.seen[w.id]));
+  // only words whose timer has actually expired
+  const pool = shuffle(DECK.filter(w => isDue(w.id)));
   return pool.slice(0, 20).map(w => mkItem(w, false));
 }
 
@@ -325,7 +324,7 @@ let sessionStats = {again:0, hard:0, good:0, easy:0, started:0};
 
 function startMode(mode){
   const items = buildSession(mode);
-  if(!items.length){ return; }          // nothing due for this mode — stay home
+  if(!items.length){ return renderHome(nextDueNote()); }   // nothing due — say when next words arrive
   queue = items;
   qi = 0; done = 0; sessionKind = "hsk";
   sessionStats = {again:0, hard:0, good:0, easy:0, started:queue.length};
@@ -371,7 +370,7 @@ function renderProgress(){
 }
 
 /* ---- home: pick a practice mode ---- */
-function renderHome(){
+function renderHome(note){
   renderStats();
   progressEl.style.width = "0%";
   document.getElementById("grade-area").innerHTML = "";
@@ -380,19 +379,18 @@ function renderHome(){
   const room = Math.max(0, store.settings.newLimit - newUsedToday());
   const resume = store.session && store.session.length;
   const dueLbl = n => n === 1 ? "1 due" : `${n} due`;
-  const seenN = Object.keys(store.seen).filter(k => !k.startsWith("sx-")).length;
-  const prac = seenN ? `practice · ${Math.min(20, seenN)} words` : "";
+  const none = nextDueNote();
   const modes = [
     ["flashcards", "Flashcards",
       due && room ? `${dueLbl(due)} · ${room} new`
       : room ? `${room} new`
       : due ? dueLbl(due)
-      : prac || "nothing to study",
-      due + room + (due || room ? 0 : seenN ? 1 : 0)],
-    ["mc", "Choose meaning", due ? dueLbl(due) : prac || "learn some words first", due || seenN],
-    ["cloze", "Fill-in-the-blank", due ? dueLbl(due) : prac || "learn some words first", due || seenN],
-    ["order", "Sentence order", due ? dueLbl(due) : prac || "learn some words first", due || seenN],
-    ["mixed", "Mixed review", due ? dueLbl(due) : prac || "learn some words first", due || seenN],
+      : none,
+      due + room],
+    ["mc", "Choose meaning", due ? dueLbl(due) : none, due],
+    ["cloze", "Fill-in-the-blank", due ? dueLbl(due) : none, due],
+    ["order", "Sentence order", due ? dueLbl(due) : none, due],
+    ["mixed", "Mixed review", due ? dueLbl(due) : none, due],
   ];
   let sxHtml = "";
   if(SX){
@@ -415,16 +413,16 @@ function renderHome(){
   }
   shell(`
     <div class="prompt">what do you want to practice?</div>
+    ${note ? `<div style="text-align:center; color:var(--muted); font-size:14px; margin:-2px 0 12px">${note}</div>` : ""}
     ${resume ? `<button class="btn" id="resume-btn" style="width:100%">▶ Resume session · ${store.session.length} left</button>` : ""}
     <div class="sect">HSK 1 · 新版一级</div>
     <div class="modes">
       ${modes.map(([id,label,sub,count]) => `
         <button class="mode-btn" data-mode="${id}" ${count ? "" : "disabled"}>
-          <span>${label}</span><small>${count ? sub : "nothing to study"}</small>
+          <span>${label}</span><small>${sub}</small>
         </button>`).join("")}
     </div>
     ${sxHtml}
-    ${(!due && !room && !seenN && !SX) ? `<div class="home-sub">start with Flashcards to learn your first words 🔥</div>` : ""}
   `);
   const rb = document.getElementById("resume-btn");
   if(rb) rb.onclick = resumeSession;
@@ -663,6 +661,18 @@ function fmtIv(d){
   if(d < 1) return Math.round(d*24) + " h";
   if(d < 30) return Math.round(d) + " d";
   return (d/30).toFixed(1) + " mo";
+}
+function nextDueNote(){
+  let min = Infinity, any = false;
+  for(const w of DECK){
+    const s = store.srs[w.id];
+    if(!s) continue;
+    any = true;
+    if(s.d > Date.now() && s.d < min) min = s.d;
+  }
+  if(!any) return "learn some words first";
+  if(min === Infinity) return "nothing scheduled";
+  return "next words in " + fmtIv((min - Date.now())/D);
 }
 function grade(item, g){
   if(item._graded) return; item._graded = true;
@@ -1001,7 +1011,7 @@ function renderDone(){
   const remaining = dueCount();
   const s = sessionStats;
   const total = s.again + s.hard + s.good + (s.easy || 0);
-  const extra = Math.min(20, Object.keys(store.seen).length);
+  const extra = dueCount();   // words still due but not in this batch
   shell(`
     <div class="home-hero">🎉</div>
     <div class="meaning">session complete</div>
