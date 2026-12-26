@@ -209,6 +209,9 @@ const SX = null;   // Siwei's Chinese Essentials (null in the public build)
 const KEY = "hsk1_review_v1";
 const D = 86400000, MIN = 60000;
 const TYPES = ["flip", "mc", "cloze", "order"];
+const MODES = ["flashcards", "mc", "cloze", "order", "mixed"];
+const MODE_NAMES = {flashcards:"Flashcards", mc:"Choose meaning", cloze:"Fill-in-the-blank",
+                    order:"Sentence order", mixed:"Mixed review"};
 
 /* ---------- persistent store ---------- */
 let store = load();
@@ -217,10 +220,18 @@ function load(){
     const s = JSON.parse(localStorage.getItem(KEY));
     if(s && s.srs){
       if(s.settings && s.settings.newLimit === 10) s.settings.newLimit = 20; // v2: pace doubled
+      if(!s.mseen){ // v3: per-exercise counters — seed with pre-existing progress
+        s.mseen = {};
+        MODES.forEach(m => s.mseen[m] = {});
+        Object.keys(s.seen || {}).forEach(id => {
+          if(!id.startsWith("sx-")) MODES.forEach(m => s.mseen[m][id] = true);
+        });
+      }
       return s;
     }
   }catch(e){}
-  return {srs:{}, seen:{}, settings:{newLimit:20}, newDay:{}, streak:{day:null, n:0}, session:null};
+  const mseen = {}; MODES.forEach(m => mseen[m] = {});
+  return {srs:{}, seen:{}, mseen, settings:{newLimit:20}, newDay:{}, streak:{day:null, n:0}, session:null};
 }
 function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
 function todayKey(){ return new Date().toISOString().slice(0,10); }
@@ -281,14 +292,15 @@ function shuffle(a){
 }
 function buildSession(mode){
   const CAP = 20;
+  const mseen = store.mseen[mode] || {};
   const due = shuffle(DECK.filter(w => isDue(w.id)));
   const itemFor = (w, isNew) => ({id:w.id,
     type: mode === "mixed" ? TYPES[Math.floor(Math.random()*TYPES.length)]
         : mode === "flashcards" ? "flip" : mode,
     isNew: !!isNew, tries:0});
   const duePart = due.slice(0, CAP).map(w => itemFor(w, false));   // batch = at most 20 words
-  // unseen words fill the rest of the batch — every mode keeps flowing, no lockout
-  const fresh = DECK.filter(w => !store.seen[w.id])
+  // this exercise's own new words: not yet done in THIS mode, and never scheduled anywhere
+  const fresh = DECK.filter(w => !mseen[w.id] && !store.srs[w.id])
                     .slice(0, CAP - duePart.length)
                     .map(w => itemFor(w, true));
   if(mode === "flashcards"){
@@ -320,6 +332,7 @@ function buildPractice(){
 /* ---------- app state ---------- */
 let queue = [], qi = 0, done = 0, revealed = false, graded = false;
 let sessionKind = "hsk";   // hsk | sxdeck | sxtab
+let sessionMode = "flashcards";  // which HSK exercise this session belongs to
 let sessionStats = {again:0, hard:0, good:0, easy:0, started:0};
 
 function startMode(mode){
@@ -327,6 +340,7 @@ function startMode(mode){
   if(!items.length){ return renderHome(nextDueNote()); }   // nothing due — say when next words arrive
   queue = items;
   qi = 0; done = 0; sessionKind = "hsk";
+  sessionMode = mode; store.sm = mode;
   sessionStats = {again:0, hard:0, good:0, easy:0, started:queue.length};
   saveSession();
   render();
@@ -335,6 +349,7 @@ function resumeSession(){
   if(!store.session || !store.session.length) return;
   queue = store.session; qi = 0; done = 0;
   sessionKind = store.sk || "hsk";
+  sessionMode = store.sm || "flashcards";
   sessionStats = {again:0, hard:0, good:0, easy:0, started:queue.length};
   saveSession();
   render();
@@ -376,21 +391,16 @@ function renderHome(note){
   document.getElementById("grade-area").innerHTML = "";
   document.getElementById("btn-back").style.display = "none";
   const due = dueCount();
-  const unseen = DECK.filter(w => !store.seen[w.id]).length;
   const resume = store.session && store.session.length;
   const dueLbl = n => n === 1 ? "1 due" : `${n} due`;
   const none = nextDueNote();
-  const pool = due && unseen ? `${dueLbl(due)} · ${unseen} new`
-             : unseen ? `${unseen} new`
-             : due ? dueLbl(due)
-             : none;
-  const modes = [
-    ["flashcards", "Flashcards", pool, due + unseen],
-    ["mc", "Choose meaning", pool, due + unseen],
-    ["cloze", "Fill-in-the-blank", pool, due + unseen],
-    ["order", "Sentence order", pool, due + unseen],
-    ["mixed", "Mixed review", pool, due + unseen],
-  ];
+  const newOf = m => DECK.filter(w => !(store.mseen[m] || {})[w.id]).length;
+  const poolOf = m => { const n = newOf(m);
+    return due && n ? `${dueLbl(due)} · ${n} new`
+         : n ? `${n} new`
+         : due ? dueLbl(due)
+         : none; };
+  const modes = MODES.map(m => [m, MODE_NAMES[m], poolOf(m), due + newOf(m)]);
   let sxHtml = "";
   if(SX){
     const dDue = sxDeckDue(), dFresh = sxDeckFresh();
@@ -676,6 +686,10 @@ function nextDueNote(){
 function grade(item, g){
   if(item._graded) return; item._graded = true;
   schedule(item.id, g);
+  // per-exercise counter: only the exercise you're doing advances
+  if(sessionKind === "hsk" && store.mseen && store.mseen[sessionMode]){
+    store.mseen[sessionMode][item.id] = true;
+  }
   sessionStats[g]++;
   if(g === "again" && item.tries < 3){
     item.tries++;
