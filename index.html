@@ -288,10 +288,9 @@ function buildSession(mode){
     isNew:false, tries:0});
   const duePart = due.slice(0, CAP).map(itemFor);   // batch = at most 20 words
   if(mode === "flashcards"){
-    // new words (20/day) fill the rest of the batch, interleaved
-    const room = Math.max(0, store.settings.newLimit - newUsedToday());
+    // new words fill the rest of the 20-card batch — no daily cap, keep going as long as you like
     const fresh = DECK.filter(w => !store.seen[w.id])
-                      .slice(0, Math.min(room, CAP - duePart.length));
+                      .slice(0, CAP - duePart.length);
     const out = [];
     const gap = fresh.length ? Math.max(1, Math.floor(duePart.length / fresh.length)) : Infinity;
     let fi = 0;
@@ -360,7 +359,7 @@ const statsEl = document.getElementById("stats");
 function renderStats(){
   statsEl.innerHTML =
     `<span><b>${dueCount()}</b>due</span>` +
-    `<span><b>${Math.max(0, store.settings.newLimit - newUsedToday())}</b>new</span>` +
+    `<span><b>${DECK.filter(w => !store.seen[w.id]).length}</b>new</span>` +
     `<span><b>${learnedCount()}</b>learned</span>` +
     `<span><b>${store.streak.n||0}</b>🔥streak</span>`;
 }
@@ -376,17 +375,17 @@ function renderHome(note){
   document.getElementById("grade-area").innerHTML = "";
   document.getElementById("btn-back").style.display = "none";
   const due = dueCount();
-  const room = Math.max(0, store.settings.newLimit - newUsedToday());
+  const unseen = DECK.filter(w => !store.seen[w.id]).length;
   const resume = store.session && store.session.length;
   const dueLbl = n => n === 1 ? "1 due" : `${n} due`;
   const none = nextDueNote();
   const modes = [
     ["flashcards", "Flashcards",
-      due && room ? `${dueLbl(due)} · ${room} new`
-      : room ? `${room} new`
+      due && unseen ? `${dueLbl(due)} · ${unseen} new`
+      : unseen ? `${unseen} new`
       : due ? dueLbl(due)
       : none,
-      due + room],
+      due + unseen],
     ["mc", "Choose meaning", due ? dueLbl(due) : none, due],
     ["cloze", "Fill-in-the-blank", due ? dueLbl(due) : none, due],
     ["order", "Sentence order", due ? dueLbl(due) : none, due],
