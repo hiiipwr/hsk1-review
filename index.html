@@ -282,27 +282,28 @@ function shuffle(a){
 function buildSession(mode){
   const CAP = 20;
   const due = shuffle(DECK.filter(w => isDue(w.id)));
-  const itemFor = w => ({id:w.id,
+  const itemFor = (w, isNew) => ({id:w.id,
     type: mode === "mixed" ? TYPES[Math.floor(Math.random()*TYPES.length)]
         : mode === "flashcards" ? "flip" : mode,
-    isNew:false, tries:0});
-  const duePart = due.slice(0, CAP).map(itemFor);   // batch = at most 20 words
+    isNew: !!isNew, tries:0});
+  const duePart = due.slice(0, CAP).map(w => itemFor(w, false));   // batch = at most 20 words
+  // unseen words fill the rest of the batch — every mode keeps flowing, no lockout
+  const fresh = DECK.filter(w => !store.seen[w.id])
+                    .slice(0, CAP - duePart.length)
+                    .map(w => itemFor(w, true));
   if(mode === "flashcards"){
-    // new words fill the rest of the 20-card batch — no daily cap, keep going as long as you like
-    const fresh = DECK.filter(w => !store.seen[w.id])
-                      .slice(0, CAP - duePart.length);
     const out = [];
     const gap = fresh.length ? Math.max(1, Math.floor(duePart.length / fresh.length)) : Infinity;
     let fi = 0;
     duePart.forEach((it, idx) => {
       out.push(it);
-      if(fi < fresh.length && ((idx+1) % gap === 0)) out.push(mkItem(fresh[fi++], true));
+      if(fi < fresh.length && ((idx+1) % gap === 0)) out.push(fresh[fi++]);
     });
-    while(fi < fresh.length) out.push(mkItem(fresh[fi++], true));
+    while(fi < fresh.length) out.push(fresh[fi++]);
     return out;
   }
-  // mc / cloze / order / mixed: due words only — never a word inside its timer
-  return duePart;
+  // other modes: due reviews first, then new words — never a word inside its timer
+  return duePart.concat(fresh);
 }
 function mkItem(w, isNew){
   // new cards learn via flip first; reviews get a random exercise
@@ -379,17 +380,16 @@ function renderHome(note){
   const resume = store.session && store.session.length;
   const dueLbl = n => n === 1 ? "1 due" : `${n} due`;
   const none = nextDueNote();
+  const pool = due && unseen ? `${dueLbl(due)} · ${unseen} new`
+             : unseen ? `${unseen} new`
+             : due ? dueLbl(due)
+             : none;
   const modes = [
-    ["flashcards", "Flashcards",
-      due && unseen ? `${dueLbl(due)} · ${unseen} new`
-      : unseen ? `${unseen} new`
-      : due ? dueLbl(due)
-      : none,
-      due + unseen],
-    ["mc", "Choose meaning", due ? dueLbl(due) : none, due],
-    ["cloze", "Fill-in-the-blank", due ? dueLbl(due) : none, due],
-    ["order", "Sentence order", due ? dueLbl(due) : none, due],
-    ["mixed", "Mixed review", due ? dueLbl(due) : none, due],
+    ["flashcards", "Flashcards", pool, due + unseen],
+    ["mc", "Choose meaning", pool, due + unseen],
+    ["cloze", "Fill-in-the-blank", pool, due + unseen],
+    ["order", "Sentence order", pool, due + unseen],
+    ["mixed", "Mixed review", pool, due + unseen],
   ];
   let sxHtml = "";
   if(SX){
