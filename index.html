@@ -49,6 +49,9 @@
   .back-btn{background:var(--card); border:1px solid var(--line); color:var(--ink);
     border-radius:10px; padding:7px 13px; font-size:14px; cursor:pointer; font-family:inherit; order:-1}
   .back-btn:active{transform:scale(.96)}
+  .sec-select{width:100%; padding:12px 14px; margin-bottom:14px; border-radius:10px;
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    font-family:inherit; font-size:15px; font-weight:600; cursor:pointer}
   h1{font-size:20px; margin:0; letter-spacing:.3px}
   h1 small{color:var(--muted); font-weight:400; font-size:12px; margin-left:6px}
   @media (max-width:480px){
@@ -407,6 +410,8 @@ function renderHome(note){
   progressEl.style.width = "0%";
   document.getElementById("grade-area").innerHTML = "";
   document.getElementById("btn-back").style.display = "none";
+  let uiSec = store.uiSec || "hsk1";
+  if(uiSec === "ess" && !SX) uiSec = "hsk1";
   const resume = store.session && store.session.length;
   const dueLbl = n => n === 1 ? "1 due" : `${n} due`;
   const newOf = (m, deck) => deck.filter(w => !(store.mseen[m] || {})[w.id]).length;
@@ -417,8 +422,7 @@ function renderHome(note){
            : n ? `${n} new`
            : due ? dueLbl(due)
            : none; };
-    return `<div class="sect">${sec.label}</div>
-      <div class="modes">
+    return `<div class="modes">
         ${MODES.map(m => `
           <button class="mode-btn" data-mode="${m}" data-sec="${sec.key}" ${due + newOf(m, deck) ? "" : "disabled"}>
             <span>${MODE_NAMES[m]}</span><small>${poolOf(m)}</small>
@@ -429,7 +433,6 @@ function renderHome(note){
   if(SX){
     const dDue = sxDeckDue(), dFresh = sxDeckFresh();
     sxHtml = `
-      <div class="sect">Chinese Essentials · 思维</div>
       <div class="modes">
         <button class="mode-btn" data-sxdeck="1" ${dDue + dFresh ? "" : "disabled"}>
           <span>Flashcard deck</span>
@@ -448,11 +451,16 @@ function renderHome(note){
     <div class="prompt">what do you want to practice?</div>
     ${note ? `<div style="text-align:center; color:var(--muted); font-size:14px; margin:-2px 0 12px">${note}</div>` : ""}
     ${resume ? `<button class="btn" id="resume-btn" style="width:100%">▶ Resume session · ${store.session.length} left</button>` : ""}
-    ${SECTIONS.map(secBlock).join("")}
-    ${sxHtml}
+    <select id="sec-select" class="sec-select" aria-label="Choose section">
+      ${SECTIONS.map(s => `<option value="${s.key}" ${uiSec === s.key ? "selected" : ""}>${s.label}</option>`).join("")}
+      ${SX ? `<option value="ess" ${uiSec === "ess" ? "selected" : ""}>Chinese Essentials · 思维</option>` : ""}
+    </select>
+    ${uiSec === "ess" ? sxHtml : secBlock(SECTIONS.find(s => s.key === uiSec) || SECTIONS[0])}
   `);
   const rb = document.getElementById("resume-btn");
   if(rb) rb.onclick = resumeSession;
+  const sel = document.getElementById("sec-select");
+  if(sel) sel.onchange = () => { store.uiSec = sel.value; save(); renderHome(); };
   document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.onclick = () => startMode(b.dataset.mode, b.dataset.sec));
   const sxd = document.querySelector("[data-sxdeck]");
   if(sxd) sxd.onclick = startSxDeck;
