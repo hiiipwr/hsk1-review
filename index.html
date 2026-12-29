@@ -49,12 +49,13 @@
   .back-btn{background:var(--card); border:1px solid var(--line); color:var(--ink);
     border-radius:10px; padding:7px 13px; font-size:14px; cursor:pointer; font-family:inherit; order:-1}
   .back-btn:active{transform:scale(.96)}
-  .sec-tabs{display:flex; gap:8px; margin-bottom:14px}
-  .sec-tab{flex:1; padding:11px 6px; border-radius:10px; border:1px solid var(--line);
-    background:var(--card); color:var(--muted); font-family:inherit; font-size:14px;
-    font-weight:600; cursor:pointer}
-  .sec-tab.on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
-  .sec-tab:active{transform:scale(.97)}
+  .sec-head{width:100%; display:flex; justify-content:space-between; align-items:center;
+    gap:8px; padding:13px 14px; margin-bottom:10px; border-radius:10px;
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; text-align:left}
+  .sec-head.on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .sec-head:active{transform:scale(.99)}
+  .sec-head + .modes{margin-bottom:16px}
   h1{font-size:20px; margin:0; letter-spacing:.3px}
   h1 small{color:var(--muted); font-weight:400; font-size:12px; margin-left:6px}
   @media (max-width:480px){
@@ -413,7 +414,7 @@ function renderHome(note){
   progressEl.style.width = "0%";
   document.getElementById("grade-area").innerHTML = "";
   document.getElementById("btn-back").style.display = "none";
-  let uiSec = store.uiSec || "hsk1";
+  let uiSec = store.uiSec === undefined ? "hsk1" : store.uiSec;
   if(uiSec === "ess" && !SX) uiSec = "hsk1";
   const resume = store.session && store.session.length;
   const dueLbl = n => n === 1 ? "1 due" : `${n} due`;
@@ -425,8 +426,7 @@ function renderHome(note){
            : n ? `${n} new`
            : due ? dueLbl(due)
            : none; };
-    return `<div class="sect">${sec.label}</div>
-      <div class="modes">
+    return `<div class="modes">
         ${MODES.map(m => `
           <button class="mode-btn" data-mode="${m}" data-sec="${sec.key}" ${due + newOf(m, deck) ? "" : "disabled"}>
             <span>${MODE_NAMES[m]}</span><small>${poolOf(m)}</small>
@@ -437,7 +437,6 @@ function renderHome(note){
   if(SX){
     const dDue = sxDeckDue(), dFresh = sxDeckFresh();
     sxHtml = `
-      <div class="sect">Chinese Essentials · 思维</div>
       <div class="modes">
         <button class="mode-btn" data-sxdeck="1" ${dDue + dFresh ? "" : "disabled"}>
           <span>Flashcard deck</span>
@@ -456,16 +455,23 @@ function renderHome(note){
     <div class="prompt">what do you want to practice?</div>
     ${note ? `<div style="text-align:center; color:var(--muted); font-size:14px; margin:-2px 0 12px">${note}</div>` : ""}
     ${resume ? `<button class="btn" id="resume-btn" style="width:100%">▶ Resume session · ${store.session.length} left</button>` : ""}
-    <div class="sec-tabs">
-      ${[...SECTIONS.map(s => s.key), ...(SX ? ["ess"] : [])].map(k =>
-        `<button class="sec-tab ${uiSec === k ? "on" : ""}" data-sec-tab="${k}">${{hsk1:"HSK 1", hsk2:"HSK 2", ess:"Essentials"}[k]}</button>`).join("")}
-    </div>
-    ${uiSec === "ess" ? sxHtml : secBlock(SECTIONS.find(s => s.key === uiSec) || SECTIONS[0])}
+    ${SECTIONS.map(sec => `
+      <button class="sec-head ${uiSec === sec.key ? "on" : ""}" data-sec-head="${sec.key}">
+        <span>${sec.label}</span><span>${uiSec === sec.key ? "▾" : "▸"}</span>
+      </button>
+      ${uiSec === sec.key ? secBlock(sec) : ""}`).join("")}
+    ${SX ? `
+      <button class="sec-head ${uiSec === "ess" ? "on" : ""}" data-sec-head="ess">
+        <span>Chinese Essentials · 思维</span><span>${uiSec === "ess" ? "▾" : "▸"}</span>
+      </button>
+      ${uiSec === "ess" ? sxHtml : ""}` : ""}
   `);
   const rb = document.getElementById("resume-btn");
   if(rb) rb.onclick = resumeSession;
-  document.querySelectorAll("[data-sec-tab]").forEach(b => b.onclick = () => {
-    store.uiSec = b.dataset.secTab; save(); renderHome();
+  document.querySelectorAll("[data-sec-head]").forEach(b => b.onclick = () => {
+    const k = b.dataset.secHead;
+    store.uiSec = (store.uiSec === k) ? "" : k;   // click again to collapse
+    save(); renderHome();
   });
   document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.onclick = () => startMode(b.dataset.mode, b.dataset.sec));
   const sxd = document.querySelector("[data-sxdeck]");
