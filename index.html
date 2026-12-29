@@ -55,7 +55,10 @@
     font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; text-align:left}
   .sec-head.on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
   .sec-head:active{transform:scale(.99)}
-  .sec-head + .modes{margin-bottom:16px}
+  .sec-body{display:grid; grid-template-rows:0fr; opacity:0; margin-bottom:0;
+    transition:grid-template-rows .32s cubic-bezier(.4,0,.2,1), opacity .28s ease, margin-bottom .32s ease}
+  .sec-body.open{grid-template-rows:1fr; opacity:1; margin-bottom:14px}
+  .sec-inner{overflow:hidden; min-height:0}
   h1{font-size:20px; margin:0; letter-spacing:.3px}
   h1 small{color:var(--muted); font-weight:400; font-size:12px; margin-left:6px}
   @media (max-width:480px){
@@ -459,19 +462,32 @@ function renderHome(note){
       <button class="sec-head ${uiSec === sec.key ? "on" : ""}" data-sec-head="${sec.key}">
         <span>${sec.label}</span><span>${uiSec === sec.key ? "▾" : "▸"}</span>
       </button>
-      ${uiSec === sec.key ? secBlock(sec) : ""}`).join("")}
+      <div class="sec-body ${uiSec === sec.key ? "open" : ""}" data-sec-body="${sec.key}">
+        <div class="sec-inner">${secBlock(sec)}</div>
+      </div>`).join("")}
     ${SX ? `
       <button class="sec-head ${uiSec === "ess" ? "on" : ""}" data-sec-head="ess">
         <span>Chinese Essentials · 思维</span><span>${uiSec === "ess" ? "▾" : "▸"}</span>
       </button>
-      ${uiSec === "ess" ? sxHtml : ""}` : ""}
+      <div class="sec-body ${uiSec === "ess" ? "open" : ""}" data-sec-body="ess">
+        <div class="sec-inner">${sxHtml}</div>
+      </div>` : ""}
   `);
   const rb = document.getElementById("resume-btn");
   if(rb) rb.onclick = resumeSession;
+  // toggle in place — no full re-render, so the content flows smoothly
   document.querySelectorAll("[data-sec-head]").forEach(b => b.onclick = () => {
     const k = b.dataset.secHead;
     store.uiSec = (store.uiSec === k) ? "" : k;   // click again to collapse
-    save(); renderHome();
+    save();
+    document.querySelectorAll("[data-sec-head]").forEach(h => {
+      const on = h.dataset.secHead === store.uiSec;
+      h.classList.toggle("on", on);
+      h.lastElementChild.textContent = on ? "▾" : "▸";
+    });
+    document.querySelectorAll("[data-sec-body]").forEach(bd => {
+      bd.classList.toggle("open", bd.dataset.secBody === store.uiSec);
+    });
   });
   document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.onclick = () => startMode(b.dataset.mode, b.dataset.sec));
   const sxd = document.querySelector("[data-sxdeck]");
