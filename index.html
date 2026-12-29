@@ -230,6 +230,11 @@ const SECTIONS = [
 function secDeck(sec){ const s = SECTIONS.find(x => x.key === sec); return s ? s.deck : DECK; }
 function gsecDeck(sec){ return sec === "hsk1" ? G1 : G2; }
 function gcard(id){ return G1.find(g => g.id === id) || G2.find(g => g.id === id); }
+function gCurrentLesson(deck){
+  const seen = store.mseen.grammar || {};
+  const ls = [...new Set(deck.map(w => w.l))].sort((a, b) => a - b);
+  return ls.find(L => deck.some(w => w.l === L && !seen[w.id]));
+}
 const SX = null;   // Siwei's Chinese Essentials (null in the public build)
 const KEY = "hsk1_review_v1";
 const D = 86400000, MIN = 60000;
@@ -325,12 +330,24 @@ function buildSession(mode, deck){
   deck = deck || DECK;
   const CAP = 20;
   const mseen = store.mseen[mode] || {};
-  const due = shuffle(deck.filter(w => isDue(w.id)));
   const itemFor = (w, isNew) => ({id:w.id,
     type: mode === "mixed" ? TYPES[Math.floor(Math.random()*TYPES.length)]
         : mode === "flashcards" ? "flip" : mode,
     isNew: !!isNew, tries:0,
     gi: mode === "grammar" ? Math.floor(Math.random() * w.items.length) : 0});
+  if(mode === "grammar"){
+    // lesson-scoped: this round = first lesson's unseen points, then reviews from all lessons
+    const byL = {};
+    deck.forEach(w => { (byL[w.l] = byL[w.l] || []).push(w); });
+    const lessons = Object.keys(byL).map(Number).sort((a, b) => a - b);
+    const cur = lessons.find(L => byL[L].some(w => !mseen[w.id]));
+    const fresh = (cur === undefined ? [] : byL[cur].filter(w => !mseen[w.id]))
+      .map(w => itemFor(w, true));
+    const due = shuffle(deck.filter(w => isDue(w.id)));
+    const duePart = due.slice(0, Math.max(0, CAP - fresh.length)).map(w => itemFor(w, false));
+    return fresh.concat(duePart);   // lesson points lead, then comprehensive reviews
+  }
+  const due = shuffle(deck.filter(w => isDue(w.id)));
   const duePart = due.slice(0, CAP).map(w => itemFor(w, false));   // batch = at most 20 words
   // this exercise's own new words: not yet done in THIS mode, and never scheduled anywhere
   const fresh = deck.filter(w => !mseen[w.id] && !store.srs[w.id])
@@ -442,7 +459,15 @@ function renderHome(note){
     const deckOf = m => m === "grammar" ? gdeck : sec.deck;
     const dueOf = m => dueCount(deckOf(m));
     const modes = MODES.filter(m => m !== "grammar" || gdeck.length);
-    const poolOf = m => { const d = deckOf(m), due = dueOf(m), n = newOf(m, d);
+    const poolOf = m => { const d = deckOf(m), due = dueOf(m);
+      if(m === "grammar"){
+        const seen = store.mseen.grammar || {};
+        const L = gCurrentLesson(d);
+        const cn = L === undefined ? 0 : d.filter(w => w.l === L && !seen[w.id]).length;
+        if(cn) return due ? `${dueLbl(due)} · Lesson ${L} · ${cn} new` : `Lesson ${L} · ${cn} new`;
+        return due ? dueLbl(due) : none;   // all studied — pure comprehensive review
+      }
+      const n = newOf(m, d);
       return due && n ? `${dueLbl(due)} · ${n} new`
            : n ? `${n} new`
            : due ? dueLbl(due)
@@ -651,7 +676,7 @@ function renderGrammar(item){
   const q = g.items[item.gi || 0] || g.items[0];
   shell(`
     <div class="prompt">complete the sentence</div>
-    <div class="g-name">${g.name} <span>${g.nameEn}</span></div>
+    <div class="g-name">Lesson ${g.l} · ${g.name} <span>${g.nameEn}</span></div>
     <div class="cloze-zh">${q.q.replace("＿", "<u>&nbsp;&nbsp;&nbsp;</u>")}</div>
     <div class="example" style="border:none; padding-top:0">
       <div class="en">“${q.en}”</div>
@@ -1139,7 +1164,8 @@ function renderDone(){
   const remaining = dueCount(deck);
   const s = sessionStats;
   const total = s.again + s.hard + s.good + (s.easy || 0);
-  const extra = dueCount(deck);   // words still due but not in this batch
+  const extra = dueCount(deck) + (sessionMode === "grammar"
+    ? deck.filter(w => !(store.mseen.grammar || {})[w.id]).length : 0);   // words still due + (grammar) points not yet studied
   shell(`
     <div class="home-hero">🎉</div>
     <div class="meaning">session complete</div>
@@ -1150,13 +1176,13 @@ function renderDone(){
       🔥 ${store.streak.n}-day streak · ${learnedCount()} words learned
     </div>
     <div class="home-actions">
-      ${extra > 0 ? `<button class="btn ghost" id="practice-btn">Keep reviewing — ${extra} more word${extra>1?"s":""}</button>` : ""}
+      ${extra > 0 ? `<button class="btn ghost" id="practice-btn">Keep ${sessionMode === "grammar" ? "going" : "reviewing"} — ${extra} more ${sessionMode === "grammar" ? "point" : "word"}${extra>1?"s":""}</button>` : ""}
       <button class="btn" id="home-btn">← Home</button>
     </div>
   `);
   const pb = document.getElementById("practice-btn");
   if(pb) pb.onclick = () => {
-    queue = buildPractice(deck);
+    queue = sessionMode === "grammar" ? buildSession("grammar", deck) : buildPractice(deck);
     qi = 0; done = 0;
     sessionStats = {again:0, hard:0, good:0, easy:0, started:queue.length};
     saveSession();
