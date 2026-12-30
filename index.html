@@ -349,8 +349,9 @@ function buildSession(mode, deck){
   }
   const due = shuffle(deck.filter(w => isDue(w.id)));
   const duePart = due.slice(0, CAP).map(w => itemFor(w, false));   // batch = at most 20 words
-  // this exercise's own new words: not yet done in THIS mode, and never scheduled anywhere
-  const fresh = deck.filter(w => !mseen[w.id] && !store.srs[w.id])
+  // this exercise's own new words: not yet done in THIS mode (matches the button's count,
+  // so an enabled button always yields a session — words studied elsewhere count as new here)
+  const fresh = deck.filter(w => !mseen[w.id])
                     .slice(0, CAP - duePart.length)
                     .map(w => itemFor(w, true));
   if(mode === "flashcards"){
