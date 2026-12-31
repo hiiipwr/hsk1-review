@@ -220,7 +220,1242 @@
 <script>
 "use strict";
 const DECK = [{"id":"hsk3-00001","h":"爱","t":"愛","p":"ài","e":"to love; to be fond of","ez":"我爱我的家人。","ep":"Wǒ ài wǒ de jiārén.","ee":"I love my family.","ec":"我＿＿我的家人。","pos":"verb","tiles":["我","爱","我","的","家人"]},{"id":"hsk3-00002","h":"八","t":"八","p":"bā","e":"eight","ez":"我们八号去电影院。","ep":"Wǒmen bā hào qù diànyǐngyuàn.","ee":"We go to the cinema on the 8th.","ec":"我们＿＿号去电影院。","pos":"numeral","tiles":["我们","八","号","去","电影院"]},{"id":"hsk3-00003","h":"爸爸","t":"爸爸","p":"bàba","e":"father; dad","ez":"我爸爸在医院工作。","ep":"Wǒ bàba zài yīyuàn gōngzuò.","ee":"My dad works in a hospital.","ec":"我＿＿在医院工作。","pos":"noun","tiles":["我","爸爸","在","医院","工作"]},{"id":"hsk3-00004","h":"吧","t":"吧","p":"ba","e":"particle marking a suggestion or soft question","ez":"我们去超市买东西吧。","ep":"Wǒmen qù chāoshì mǎi dōngxi ba.","ee":"Let's go shopping at the supermarket.","ec":"我们去超市买东西＿＿。","pos":"particle","tiles":["我们","去","超市","买","东西","吧"]},{"id":"hsk3-00005","h":"白天","t":"白天","p":"báitiān","e":"daytime","ez":"白天很热，晚上很冷。","ep":"Báitiān hěn rè, wǎnshang hěn lěng.","ee":"It is hot in the daytime and cold at night.","ec":"＿＿很热，晚上很冷。","pos":"noun","tiles":["白天","很","热","晚上","很","冷"]},{"id":"hsk3-00006","h":"百","t":"百","p":"bǎi","e":"hundred","ez":"一百个学生在这里上课。","ep":"Yìbǎi gè xuéshēng zài zhèlǐ shàngkè.","ee":"One hundred students have class here.","ec":"一＿＿个学生在这里上课。","pos":"numeral","tiles":["一","百","个","学生","在","这里","上课"]},{"id":"hsk3-00007","h":"半","t":"半","p":"bàn","e":"half; half past (the hour)","ez":"现在十二点半。","ep":"Xiànzài shí'èr diǎn bàn.","ee":"It is half past twelve now.","ec":"现在十二点＿＿。","pos":"numeral","tiles":["现在","十","二","点","半"]},{"id":"hsk3-00008","h":"包子","t":"包子","p":"bāozi","e":"steamed stuffed bun","ez":"我早上吃了三个包子。","ep":"Wǒ zǎoshang chīle sān ge bāozi.","ee":"I ate three steamed buns in the morning.","ec":"我早上吃了三个＿＿。","pos":"noun","tiles":["我","早上","吃","了","三","个","包子"]},{"id":"hsk3-00009","h":"杯子","t":"杯子","p":"bēizi","e":"cup; glass","ez":"桌子上有一个杯子。","ep":"Zhuōzi shàng yǒu yì ge bēizi.","ee":"There is a cup on the table.","ec":"桌子上有一个＿＿。","pos":"noun","tiles":["桌子","上","有","一","个","杯子"]},{"id":"hsk3-00010","h":"本","t":"本","p":"běn","e":"measure word for books and notebooks","ez":"我买了两本书。","ep":"Wǒ mǎile liǎng běn shū.","ee":"I bought two books.","ec":"我买了两＿＿书。","pos":"classifier","tiles":["我","买","了","两","本","书"]},{"id":"hsk3-00011","h":"边","t":"邊","p":"biān","e":"side; edge; suffix -side (上边 'on top')","ez":"杯子在桌子上边。","ep":"Bēizi zài zhuōzi shàngbian.","ee":"The cup is on top of the table.","ec":"杯子在桌子上＿＿。","pos":"noun","tiles":["杯子","在","桌子","上","边"]},{"id":"hsk3-00012","h":"病","t":"病","p":"bìng","e":"illness; to fall ill; to be ill","ez":"他生病了，不能来上课。","ep":"Tā shēngbìng le, bù néng lái shàngkè.","ee":"He is ill and cannot come to class.","ec":"他生＿＿了，不能来上课。","pos":"noun","tiles":["他","生病","了","不","能","来","上课"]},{"id":"hsk3-00013","h":"不","t":"不","p":"bù","e":"not (negation)","ez":"我不是学生，我是老师。","ep":"Wǒ bú shì xuéshēng, wǒ shì lǎoshī.","ee":"I am not a student, I am a teacher.","ec":"我＿＿是学生，我是老师。","pos":"adverb","tiles":["我","不","是","学生","我","是","老师"]},{"id":"hsk3-00014","h":"不客气","t":"不客氣","p":"bú kèqi","e":"you're welcome; not polite","ez":"不客气，你多吃一点儿。","ep":"Bú kèqi, nǐ duō chī yìdiǎnr.","ee":"You're welcome, please eat a little more.","ec":"＿＿，你多吃一点儿。","pos":"","tiles":["不客气","你","多","吃","一点儿"]},{"id":"hsk3-00015","h":"不要","t":"不要","p":"búyào","e":"do not (ask somebody to not do something)","ez":"上课的时候不要打电话。","ep":"Shàngkè de shíhou búyào dǎ diànhuà.","ee":"Do not make phone calls during class.","ec":"上课的时候＿＿打电话。","pos":"adverb","tiles":["上课","的","时候","不要","打电话"]},{"id":"hsk3-00016","h":"菜","t":"菜","p":"cài","e":"dish; vegetable","ez":"这个菜很好吃。","ep":"Zhège cài hěn hǎochī.","ee":"This dish is very tasty.","ec":"这个＿＿很好吃。","pos":"noun","tiles":["这个","菜","很","好吃"]},{"id":"hsk3-00017","h":"茶","t":"茶","p":"chá","e":"tea","ez":"你喜欢喝茶吗？","ep":"Nǐ xǐhuan hē chá ma?","ee":"Do you like drinking tea?","ec":"你喜欢喝＿＿吗？","pos":"noun","tiles":["你","喜欢","喝","茶","吗"]},{"id":"hsk3-00018","h":"唱","t":"唱","p":"chàng","e":"to sing","ez":"他喜欢唱中国歌。","ep":"Tā xǐhuan chàng Zhōngguó gē.","ee":"He likes to sing Chinese songs.","ec":"他喜欢＿＿中国歌。","pos":"verb","tiles":["他","喜欢","唱","中国","歌"]},{"id":"hsk3-00019","h":"超市","t":"超市","p":"chāoshì","e":"supermarket","ez":"超市里的东西很便宜。","ep":"Chāoshì lǐ de dōngxi hěn piányi.","ee":"Things in the supermarket are very cheap.","ec":"＿＿里的东西很便宜。","pos":"noun","tiles":["超市","里","的","东西","很","便宜"]},{"id":"hsk3-00020","h":"车","t":"車","p":"chē","e":"vehicle; car","ez":"我星期六坐车去上学。","ep":"Wǒ xīngqīliù zuò chē qù shàngxué.","ee":"I take a vehicle to school on Saturdays.","ec":"我星期六坐＿＿去上学。","pos":"noun","tiles":["我","星期","六","坐","车","去","上学"]},{"id":"hsk3-00021","h":"吃","t":"喫","p":"chī","e":"to eat","ez":"我们都爱吃中国菜。","ep":"Wǒmen dōu ài chī Zhōngguó cài.","ee":"We all love to eat Chinese food.","ec":"我们都爱＿＿中国菜。","pos":"verb","tiles":["我们","都","爱","吃","中国","菜"]},{"id":"hsk3-00022","h":"出租车","t":"出租車","p":"chūzūchē","e":"taxi","ez":"我们坐出租车去电影院。","ep":"Wǒmen zuò chūzūchē qù diànyǐngyuàn.","ee":"We take a taxi to the cinema.","ec":"我们坐＿＿去电影院。","pos":"noun","tiles":["我们","坐","出租车","去","电影院"]},{"id":"hsk3-00023","h":"穿","t":"穿","p":"chuān","e":"to wear; to put on","ez":"今天很冷，我穿了三件衣服。","ep":"Jīntiān hěn lěng, wǒ chuānle sān jiàn yīfu.","ee":"It is cold today, so I put on three pieces of clothing.","ec":"今天很冷，我＿＿了三件衣服。","pos":"verb","tiles":["今天","很","冷","我","穿","了","三","件","衣服"]},{"id":"hsk3-00024","h":"打电话","t":"打電話","p":"dǎ diànhuà","e":"to make a phone call","ez":"我给妈妈打电话。","ep":"Wǒ gěi māma dǎ diànhuà.","ee":"I am making a phone call to Mom.","ec":"我给妈妈＿＿。","pos":"","tiles":["我","给","妈妈","打电话"]},{"id":"hsk3-00025","h":"大","t":"大","p":"dà","e":"big; large; old (in age)","ez":"这个学校很大。","ep":"Zhège xuéxiào hěn dà.","ee":"This school is very big.","ec":"这个学校很＿＿。","pos":"adjective","tiles":["这个","学校","很","大"]},{"id":"hsk3-00026","h":"大家","t":"大家","p":"dàjiā","e":"everybody","ez":"大家好，我是新学生。","ep":"Dàjiā hǎo, wǒ shì xīn xuéshēng.","ee":"Hello everyone, I am a new student.","ec":"＿＿好，我是新学生。","pos":"pronoun","tiles":["大家","好","我","是","新","学生"]},{"id":"hsk3-00027","h":"大学","t":"大學","p":"dàxué","e":"university","ez":"我在大学学习汉语。","ep":"Wǒ zài dàxué xuéxí Hànyǔ.","ee":"I study Chinese at a university.","ec":"我在＿＿学习汉语。","pos":"noun","tiles":["我","在","大学","学习","汉语"]},{"id":"hsk3-00028","h":"大学生","t":"大學生","p":"dàxuéshēng","e":"university student","ez":"我儿子是大学生。","ep":"Wǒ érzi shì dàxuéshēng.","ee":"My son is a university student.","ec":"我儿子是＿＿。","pos":"noun","tiles":["我","儿子","是","大学生"]},{"id":"hsk3-00029","h":"到","t":"到","p":"dào","e":"to arrive; to reach","ez":"他几点到学校？","ep":"Tā jǐ diǎn dào xuéxiào?","ee":"What time does he get to school?","ec":"他几点＿＿学校？","pos":"verb","tiles":["他","几","点","到","学校"]},{"id":"hsk3-00030","h":"的","t":"的","p":"de","e":"particle marking possession or attributes","ez":"这个杯子是我的。","ep":"Zhège bēizi shì wǒ de.","ee":"This cup is mine.","ec":"这个杯子是我＿＿。","pos":"particle","tiles":["这个","杯子","是","我","的"]},{"id":"hsk3-00031","h":"弟弟","t":"弟弟","p":"dìdi","e":"younger brother","ez":"我弟弟今年八岁。","ep":"Wǒ dìdi jīnnián bā suì.","ee":"My younger brother is eight years old this year.","ec":"我＿＿今年八岁。","pos":"noun","tiles":["我","弟弟","今年","八","岁"]},{"id":"hsk3-00032","h":"第","t":"第","p":"dì","e":"prefix forming ordinal numbers (第一 'first')","ez":"我是第一个到学校的。","ep":"Wǒ shì dì yī ge dào xuéxiào de.","ee":"I was the first one to get to school.","ec":"我是＿＿一个到学校的。","pos":"prefix","tiles":["我","是","第","一","个","到","学校","的"]},{"id":"hsk3-00033","h":"点","t":"點","p":"diǎn","e":"o'clock (hour); measure for time","ez":"现在五点了，我们回家吧。","ep":"Xiànzài wǔ diǎn le, wǒmen huí jiā ba.","ee":"It is five o'clock now; let's go home.","ec":"现在五＿＿了，我们回家吧。","pos":"classifier","tiles":["现在","五","点","了","我们","回","家","吧"]},{"id":"hsk3-00034","h":"电话","t":"電話","p":"diànhuà","e":"telephone; phone call","ez":"妈妈的电话在桌子上。","ep":"Māma de diànhuà zài zhuōzi shàng.","ee":"Mom's phone is on the table.","ec":"妈妈的＿＿在桌子上。","pos":"noun","tiles":["妈妈","的","电话","在","桌子","上"]},{"id":"hsk3-00035","h":"电脑","t":"電腦","p":"diànnǎo","e":"computer","ez":"我的电脑很新。","ep":"Wǒ de diànnǎo hěn xīn.","ee":"My computer is very new.","ec":"我的＿＿很新。","pos":"noun","tiles":["我","的","电脑","很","新"]},{"id":"hsk3-00036","h":"电视","t":"電視","p":"diànshì","e":"television; TV","ez":"他晚上在家看电视。","ep":"Tā wǎnshang zài jiā kàn diànshì.","ee":"He watches TV at home in the evening.","ec":"他晚上在家看＿＿。","pos":"noun","tiles":["他","晚上","在","家","看","电视"]},{"id":"hsk3-00037","h":"电影","t":"電影","p":"diànyǐng","e":"movie; film","ez":"我喜欢看中国电影。","ep":"Wǒ xǐhuan kàn Zhōngguó diànyǐng.","ee":"I like watching Chinese movies.","ec":"我喜欢看中国＿＿。","pos":"noun","tiles":["我","喜欢","看","中国","电影"]},{"id":"hsk3-00038","h":"电影院","t":"電影院","p":"diànyǐngyuàn","e":"cinema","ez":"电影院里有很多人。","ep":"Diànyǐngyuàn lǐ yǒu hěn duō rén.","ee":"There are many people in the cinema.","ec":"＿＿里有很多人。","pos":"noun","tiles":["电影院","里","有","很","多","人"]},{"id":"hsk3-00039","h":"店","t":"店","p":"diàn","e":"shop; store","ez":"这家店卖的衣服很贵。","ep":"Zhè jiā diàn mài de yīfu hěn guì.","ee":"The clothes sold in this shop are very expensive.","ec":"这家＿＿卖的衣服很贵。","pos":"noun","tiles":["这","家","店","卖","的","衣服","很","贵"]},{"id":"hsk3-00040","h":"东西","t":"東西","p":"dōngxi","e":"thing; stuff","ez":"超市的东西很便宜。","ep":"Chāoshì de dōngxi hěn piányi.","ee":"Things in the supermarket are cheap.","ec":"超市的＿＿很便宜。","pos":"noun","tiles":["超市","的","东西","很","便宜"]},{"id":"hsk3-00041","h":"都","t":"都","p":"dōu","e":"all; both","ez":"我们都是他的学生。","ep":"Wǒmen dōu shì tā de xuéshēng.","ee":"We are all his students.","ec":"我们＿＿是他的学生。","pos":"adverb","tiles":["我们","都","是","他","的","学生"]},{"id":"hsk3-00042","h":"读","t":"讀","p":"dú","e":"to read; to study (at school)","ez":"我会读一点儿汉字。","ep":"Wǒ huì dú yìdiǎnr Hànzì.","ee":"I can read a little Chinese.","ec":"我会＿＿一点儿汉字。","pos":"verb","tiles":["我","会","读","一点儿","汉字"]},{"id":"hsk3-00043","h":"读书","t":"讀書","p":"dúshū","e":"to read (a book); to attend school","ez":"我女儿天天在家读书。","ep":"Wǒ nǚ'ér tiāntiān zài jiā dúshū.","ee":"My daughter reads at home every day.","ec":"我女儿天天在家＿＿。","pos":"verb","tiles":["我","女儿","天","天","在","家","读书"]},{"id":"hsk3-00044","h":"对","t":"對","p":"duì","e":"right; correct; toward","ez":"对，他是我哥哥。","ep":"Duì, tā shì wǒ gēge.","ee":"Right, he is my older brother.","ec":"＿＿，他是我哥哥。","pos":"adjective","tiles":["对","他","是","我","哥哥"]},{"id":"hsk3-00045","h":"对不起","t":"對不起","p":"duìbuqǐ","e":"sorry; excuse me","ez":"对不起，我来晚了。","ep":"Duìbùqǐ, wǒ lái wǎn le.","ee":"Sorry, I came late.","ec":"＿＿，我来晚了。","pos":"verb","tiles":["对不起","我","来","晚","了"]},{"id":"hsk3-00046","h":"多","t":"多","p":"duō","e":"many; much; more","ez":"学校里的人很多。","ep":"Xuéxiào lǐ de rén hěn duō.","ee":"There are many people in the school.","ec":"学校里的人很＿＿。","pos":"adjective","tiles":["学校","里","的","人","很","多"]},{"id":"hsk3-00047","h":"多少","t":"多少","p":"duōshao","e":"how many; how much","ez":"这件衣服多少钱？","ep":"Zhè jiàn yīfu duōshao qián?","ee":"How much is this piece of clothing?","ec":"这件衣服＿＿钱？","pos":"pronoun","tiles":["这","件","衣服","多少","钱"]},{"id":"hsk3-00048","h":"儿子","t":"兒子","p":"érzi","e":"son","ez":"我儿子会开车。","ep":"Wǒ érzi huì kāichē.","ee":"My son can drive.","ec":"我＿＿会开车。","pos":"noun","tiles":["我","儿子","会","开车"]},{"id":"hsk3-00049","h":"二","t":"二","p":"èr","e":"two","ez":"今年二月我来中国。","ep":"Jīnnián èr yuè wǒ lái Zhōngguó.","ee":"This February I am coming to China.","ec":"今年＿＿月我来中国。","pos":"numeral","tiles":["今年","二","月","我","来","中国"]},{"id":"hsk3-00050","h":"饭","t":"飯","p":"fàn","e":"cooked rice; meal","ez":"我们中午十二点吃午饭。","ep":"Wǒmen zhōngwǔ shí'èr diǎn chī wǔfàn.","ee":"We eat lunch at twelve o'clock at noon.","ec":"我们中午十二点吃午＿＿。","pos":"noun","tiles":["我们","中午","十","二","点","吃","午饭"]},{"id":"hsk3-00051","h":"饭店","t":"飯店","p":"fàndiàn","e":"restaurant; hotel","ez":"饭店的菜很好吃。","ep":"Fàndiàn de cài hěn hǎochī.","ee":"The food in the restaurant is very tasty.","ec":"＿＿的菜很好吃。","pos":"noun","tiles":["饭店","的","菜","很","好吃"]},{"id":"hsk3-00052","h":"房间","t":"房間","p":"fángjiān","e":"room","ez":"我的房间很小，桌子很大。","ep":"Wǒ de fángjiān hěn xiǎo, zhuōzi hěn dà.","ee":"My room is very small, but the table is very big.","ec":"我的＿＿很小，桌子很大。","pos":"noun","tiles":["我","的","房间","很","小","桌子","很","大"]},{"id":"hsk3-00053","h":"飞机","t":"飛機","p":"fēijī","e":"airplane","ez":"我坐飞机去看我妈妈。","ep":"Wǒ zuò fēijī qù kàn wǒ māma.","ee":"I take a plane to see my mom.","ec":"我坐＿＿去看我妈妈。","pos":"noun","tiles":["我","坐","飞机","去","看","我","妈妈"]},{"id":"hsk3-00054","h":"非常","t":"非常","p":"fēicháng","e":"very; extremely","ez":"今天的天气非常好。","ep":"Jīntiān de tiānqì fēicháng hǎo.","ee":"The weather today is extremely good.","ec":"今天的天气＿＿好。","pos":"adverb","tiles":["今天","的","天气","非常","好"]},{"id":"hsk3-00055","h":"分","t":"分","p":"fēn","e":"minute (of the hour); to divide; mark","ez":"现在八点十分。","ep":"Xiànzài bā diǎn shí fēn.","ee":"It is ten past eight now.","ec":"现在八点十＿＿。","pos":"classifier","tiles":["现在","八","点","十","分"]},{"id":"hsk3-00056","h":"分钟","t":"分鐘","p":"fēnzhōng","e":"minute (unit of time)","ez":"上课四十分钟。","ep":"Shàngkè sìshí fēnzhōng.","ee":"The class lasts forty minutes.","ec":"上课四十＿＿。","pos":"classifier","tiles":["上课","四","十","分钟"]},{"id":"hsk3-00057","h":"高兴","t":"高興","p":"gāoxìng","e":"happy; glad","ez":"我非常高兴见到你。","ep":"Wǒ fēicháng gāoxìng jiàndào nǐ.","ee":"I am very happy to meet you.","ec":"我非常＿＿见到你。","pos":"adjective","tiles":["我","非常","高兴","见","到","你"]},{"id":"hsk3-00058","h":"哥哥","t":"哥哥","p":"gēge","e":"older brother","ez":"我哥哥在超市工作。","ep":"Wǒ gēge zài chāoshì gōngzuò.","ee":"My older brother works in a supermarket.","ec":"我＿＿在超市工作。","pos":"noun","tiles":["我","哥哥","在","超市","工作"]},{"id":"hsk3-00059","h":"歌","t":"歌","p":"gē","e":"song","ez":"我喜欢唱中国歌。","ep":"Wǒ xǐhuan chàng Zhōngguó gē.","ee":"I like to sing Chinese songs.","ec":"我喜欢唱中国＿＿。","pos":"noun","tiles":["我","喜欢","唱","中国","歌"]},{"id":"hsk3-00060","h":"个","t":"個","p":"gè","e":"general measure word","ez":"我买了个大苹果。","ep":"Wǒ mǎile ge dà píngguǒ.","ee":"I bought a big apple.","ec":"我买了＿＿大苹果。","pos":"classifier","tiles":["我","买","了","个","大","苹果"]},{"id":"hsk3-00061","h":"给","t":"給","p":"gěi","e":"to give; to; for","ez":"妈妈给我买了一本书。","ep":"Māma gěi wǒ mǎile yì běn shū.","ee":"Mom bought a book for me.","ec":"妈妈＿＿我买了一本书。","pos":"verb","tiles":["妈妈","给","我","买","了","一","本","书"]},{"id":"hsk3-00062","h":"工作","t":"工作","p":"gōngzuò","e":"work; job; to work","ez":"我爸爸的工作很忙。","ep":"Wǒ bàba de gōngzuò hěn máng.","ee":"My dad's work is very busy.","ec":"我爸爸的＿＿很忙。","pos":"verb","tiles":["我","爸爸","的","工作","很","忙"]},{"id":"hsk3-00063","h":"公司","t":"公司","p":"gōngsī","e":"company; firm","ez":"我爸爸在一家公司上班。","ep":"Wǒ bàba zài yì jiā gōngsī shàngbān.","ee":"My dad works at a company.","ec":"我爸爸在一家＿＿上班。","pos":"noun","tiles":["我","爸爸","在","一","家","公司","上班"]},{"id":"hsk3-00064","h":"狗","t":"狗","p":"gǒu","e":"dog","ez":"这只狗是我家的。","ep":"Zhè zhī gǒu shì wǒ jiā de.","ee":"This dog is from my family.","ec":"这只＿＿是我家的。","pos":"noun","tiles":["这","只","狗","是","我","家","的"]},{"id":"hsk3-00065","h":"贵","t":"貴","p":"guì","e":"expensive; noble","ez":"这个杯子太贵了。","ep":"Zhège bēizi tài guì le.","ee":"This cup is too expensive.","ec":"这个杯子太＿＿了。","pos":"adjective","tiles":["这个","杯子","太","贵","了"]},{"id":"hsk3-00066","h":"国","t":"國","p":"guó","e":"country; nation","ez":"我们国家很大。","ep":"Wǒmen guójiā hěn dà.","ee":"Our country is very big.","ec":"我们＿＿家很大。","pos":"noun","tiles":["我们","国","家","很","大"]},{"id":"hsk3-00067","h":"还","t":"還","p":"hái","e":"still; also; yet","ez":"他还在学校学习。","ep":"Tā hái zài xuéxiào xuéxí.","ee":"He is still studying at school.","ec":"他＿＿在学校学习。","pos":"adverb","tiles":["他","还","在","学校","学习"]},{"id":"hsk3-00068","h":"孩子","t":"孩子","p":"háizi","e":"child; children","ez":"我的孩子在学校上学。","ep":"Wǒ de háizi zài xuéxiào shàngxué.","ee":"My child goes to school.","ec":"我的＿＿在学校上学。","pos":"noun","tiles":["我","的","孩子","在","学校","上学"]},{"id":"hsk3-00069","h":"汉语","t":"漢語","p":"Hànyǔ","e":"Chinese (the language)","ez":"他的汉语很好。","ep":"Tā de Hànyǔ hěn hǎo.","ee":"His Chinese is very good.","ec":"他的＿＿很好。","pos":"noun","tiles":["他","的","汉语","很","好"]},{"id":"hsk3-00070","h":"汉字","t":"漢字","p":"Hànzì","e":"Chinese character","ez":"我会写一百个汉字。","ep":"Wǒ huì xiě yìbǎi gè Hànzì.","ee":"I can write one hundred Chinese characters.","ec":"我会写一百个＿＿。","pos":"noun","tiles":["我","会","写","一","百","个","汉字"]},{"id":"hsk3-00071","h":"好","t":"好","p":"hǎo","e":"good; fine; okay","ez":"他写的字很好。","ep":"Tā xiě de zì hěn hǎo.","ee":"The characters he writes are very good.","ec":"他写的字很＿＿。","pos":"adjective","tiles":["他","写","的","字","很","好"]},{"id":"hsk3-00072","h":"好吃","t":"好喫","p":"hǎochī","e":"tasty; delicious","ez":"妈妈做的饭真好吃。","ep":"Māma zuò de fàn zhēn hǎochī.","ee":"The food Mom makes is really tasty.","ec":"妈妈做的饭真＿＿。","pos":"adjective","tiles":["妈妈","做","的","饭","真","好吃"]},{"id":"hsk3-00073","h":"好看","t":"好看","p":"hǎokàn","e":"good-looking; attractive","ez":"这件衣服很好看。","ep":"Zhè jiàn yīfu hěn hǎokàn.","ee":"This piece of clothing looks very nice.","ec":"这件衣服很＿＿。","pos":"adjective","tiles":["这","件","衣服","很","好看"]},{"id":"hsk3-00074","h":"好听","t":"好聽","p":"hǎotīng","e":"pleasant to hear; nice-sounding","ez":"她唱的歌很好听。","ep":"Tā chàng de gē hěn hǎotīng.","ee":"The songs she sings sound very nice.","ec":"她唱的歌很＿＿。","pos":"adjective","tiles":["她","唱","的","歌","很","好听"]},{"id":"hsk3-00075","h":"好玩儿","t":"好玩兒","p":"hǎowánr","e":"fun; amusing","ez":"小猫很好玩儿。","ep":"Xiǎo māo hěn hǎowánr.","ee":"The little cat is great fun.","ec":"小猫很＿＿。","pos":"adjective","tiles":["小","猫","很","好玩儿"]},{"id":"hsk3-00076","h":"号","t":"號","p":"hào","e":"date (day of month); number; size","ez":"明天是八月八号。","ep":"Míngtiān shì bā yuè bā hào.","ee":"Tomorrow is August 8th.","ec":"明天是八月八＿＿。","pos":"noun","tiles":["明天","是","八","月","八","号"]},{"id":"hsk3-00077","h":"喝","t":"喝","p":"hē","e":"to drink","ez":"他喝了很多水。","ep":"Tā hēle hěn duō shuǐ.","ee":"He drank a lot of water.","ec":"他＿＿了很多水。","pos":"verb","tiles":["他","喝","了","很","多","水"]},{"id":"hsk3-00078","h":"和","t":"和","p":"hé","e":"and; with","ez":"我和爸爸在家看电视。","ep":"Wǒ hé bàba zài jiā kàn diànshì.","ee":"Dad and I are watching TV at home.","ec":"我＿＿爸爸在家看电视。","pos":"preposition","tiles":["我","和","爸爸","在","家","看","电视"]},{"id":"hsk3-00079","h":"很","t":"很","p":"hěn","e":"very; quite","ez":"他妹妹很高兴。","ep":"Tā mèimei hěn gāoxìng.","ee":"His younger sister is very happy.","ec":"他妹妹＿＿高兴。","pos":"adverb","tiles":["他","妹妹","很","高兴"]},{"id":"hsk3-00080","h":"后","t":"後","p":"hòu","e":"after; behind; back","ez":"晚饭后我们去超市。","ep":"Wǎnfàn hòu wǒmen qù chāoshì.","ee":"After dinner we go to the supermarket.","ec":"晚饭＿＿我们去超市。","pos":"noun","tiles":["晚饭","后","我们","去","超市"]},{"id":"hsk3-00081","h":"回","t":"回","p":"huí","e":"to return; to go back; measure for times","ez":"我十月回家看妈妈。","ep":"Wǒ shí yuè huí jiā kàn māma.","ee":"I go home in October to see my mom.","ec":"我十月＿＿家看妈妈。","pos":"verb","tiles":["我","十","月","回","家","看","妈妈"]},{"id":"hsk3-00082","h":"会","t":"會","p":"huì","e":"can; to know how to; to be likely to","ez":"他会说一点儿汉语。","ep":"Tā huì shuō yìdiǎnr Hànyǔ.","ee":"He can speak a little Chinese.","ec":"他＿＿说一点儿汉语。","pos":"verb","tiles":["他","会","说","一点儿","汉语"]},{"id":"hsk3-00083","h":"火车","t":"火車","p":"huǒchē","e":"train","ez":"我坐火车去学校。","ep":"Wǒ zuò huǒchē qù xuéxiào.","ee":"I go to school by train.","ec":"我坐＿＿去学校。","pos":"noun","tiles":["我","坐","火车","去","学校"]},{"id":"hsk3-00084","h":"鸡蛋","t":"雞蛋","p":"jīdàn","e":"egg","ez":"我早上吃了一个鸡蛋。","ep":"Wǒ zǎoshang chīle yí gè jīdàn.","ee":"I ate an egg in the morning.","ec":"我早上吃了一个＿＿。","pos":"noun","tiles":["我","早上","吃","了","一","个","鸡蛋"]},{"id":"hsk3-00085","h":"几","t":"幾","p":"jǐ","e":"how many; a few","ez":"你家有几口人？","ep":"Nǐ jiā yǒu jǐ kǒu rén?","ee":"How many people are in your family?","ec":"你家有＿＿口人？","pos":"pronoun","tiles":["你","家","有","几","口","人"]},{"id":"hsk3-00086","h":"家","t":"家","p":"jiā","e":"home; family; measure for businesses","ez":"我下午四点回家。","ep":"Wǒ xiàwǔ sì diǎn huí jiā.","ee":"I go home at four in the afternoon.","ec":"我下午四点回＿＿。","pos":"noun","tiles":["我","下午","四","点","回","家"]},{"id":"hsk3-00087","h":"家人","t":"家人","p":"jiārén","e":"family members","ez":"我和家人在饭店吃饭。","ep":"Wǒ hé jiārén zài fàndiàn chīfàn.","ee":"I eat at the restaurant with my family.","ec":"我和＿＿在饭店吃饭。","pos":"noun","tiles":["我","和","家人","在","饭店","吃","饭"]},{"id":"hsk3-00088","h":"见","t":"見","p":"jiàn","e":"to see; to meet","ez":"很高兴见到你。","ep":"Hěn gāoxìng jiàndào nǐ.","ee":"I am very happy to meet you.","ec":"很高兴＿＿到你。","pos":"verb","tiles":["很","高兴","见","到","你"]},{"id":"hsk3-00089","h":"件","t":"件","p":"jiàn","e":"measure for clothes and matters","ez":"他买了两件新衣服。","ep":"Tā mǎile liǎng jiàn xīn yīfu.","ee":"He bought two new pieces of clothing.","ec":"他买了两＿＿新衣服。","pos":"classifier","tiles":["他","买","了","两","件","新","衣服"]},{"id":"hsk3-00090","h":"饺子","t":"餃子","p":"jiǎozi","e":"dumpling (jiǎozi)","ez":"我们晚上吃饺子。","ep":"Wǒmen wǎnshang chī jiǎozi.","ee":"We eat dumplings in the evening.","ec":"我们晚上吃＿＿。","pos":"noun","tiles":["我们","晚上","吃","饺子"]},{"id":"hsk3-00091","h":"叫","t":"叫","p":"jiào","e":"to be called; to call; to order","ez":"我打电话叫出租车。","ep":"Wǒ dǎ diànhuà jiào chūzūchē.","ee":"I phone for a taxi.","ec":"我打电话＿＿出租车。","pos":"verb","tiles":["我","打电话","叫","出租车"]},{"id":"hsk3-00092","h":"姐姐","t":"姐姐","p":"jiějie","e":"older sister","ez":"我姐姐今年二十岁。","ep":"Wǒ jiějie jīnnián èrshí suì.","ee":"My older sister is twenty years old this year.","ec":"我＿＿今年二十岁。","pos":"noun","tiles":["我","姐姐","今年","二","十","岁"]},{"id":"hsk3-00093","h":"今年","t":"今年","p":"jīnnián","e":"this year","ez":"今年他二十岁了。","ep":"Jīnnián tā èrshí suì le.","ee":"He is twenty years old this year.","ec":"＿＿他二十岁了。","pos":"noun","tiles":["今年","他","二","十","岁","了"]},{"id":"hsk3-00094","h":"今天","t":"今天","p":"jīntiān","e":"today","ez":"今天是星期日。","ep":"Jīntiān shì xīngqīrì.","ee":"Today is Sunday.","ec":"＿＿是星期日。","pos":"noun","tiles":["今天","是","星期日"]},{"id":"hsk3-00095","h":"九","t":"九","p":"jiǔ","e":"nine","ez":"现在九点多了。","ep":"Xiànzài jiǔ diǎn duō le.","ee":"It is now a bit past nine.","ec":"现在＿＿点多了。","pos":"numeral","tiles":["现在","九","点","多","了"]},{"id":"hsk3-00096","h":"觉得","t":"覺得","p":"juéde","e":"to think; to feel","ez":"我觉得这个菜很好吃。","ep":"Wǒ juéde zhège cài hěn hǎochī.","ee":"I think this dish is very tasty.","ec":"我＿＿这个菜很好吃。","pos":"verb","tiles":["我","觉得","这个","菜","很","好吃"]},{"id":"hsk3-00097","h":"开","t":"開","p":"kāi","e":"to open; to drive; to hold (a meeting)","ez":"我爸爸会开出租车。","ep":"Wǒ bàba huì kāi chūzūchē.","ee":"My dad can drive a taxi.","ec":"我爸爸会＿＿出租车。","pos":"verb","tiles":["我","爸爸","会","开","出租车"]},{"id":"hsk3-00098","h":"开车","t":"開車","p":"kāichē","e":"to drive a car","ez":"我爸爸开车去上班。","ep":"Wǒ bàba kāichē qù shàngbān.","ee":"My dad drives to work.","ec":"我爸爸＿＿去上班。","pos":"verb","tiles":["我","爸爸","开车","去","上班"]},{"id":"hsk3-00099","h":"看","t":"看","p":"kàn","e":"to look at; to watch; to read","ez":"我喜欢在晚上看书。","ep":"Wǒ xǐhuan zài wǎnshang kàn shū.","ee":"I like reading in the evening.","ec":"我喜欢在晚上＿＿书。","pos":"verb","tiles":["我","喜欢","在","晚上","看","书"]},{"id":"hsk3-00100","h":"看病","t":"看病","p":"kànbìng","e":"to see a doctor","ez":"他病了，要去医院看病。","ep":"Tā bìng le, yào qù yīyuàn kànbìng.","ee":"He is ill and has to go to the hospital to see a doctor.","ec":"他病了，要去医院＿＿。","pos":"verb","tiles":["他","病","了","要","去","医院","看病"]},{"id":"hsk3-00101","h":"看见","t":"看見","p":"kànjiàn","e":"to see; to catch sight of","ez":"我看见了一只小猫。","ep":"Wǒ kànjiànle yì zhī xiǎo māo.","ee":"I saw a little cat.","ec":"我＿＿了一只小猫。","pos":"verb","tiles":["我","看见","了","一","只","小","猫"]},{"id":"hsk3-00102","h":"可以","t":"可以","p":"kěyǐ","e":"can; may; okay; passable","ez":"我可以坐在这儿吗？","ep":"Wǒ kěyǐ zuò zài zhèr ma?","ee":"May I sit here?","ec":"我＿＿坐在这儿吗？","pos":"verb","tiles":["我","可以","坐","在","这儿","吗"]},{"id":"hsk3-00103","h":"课","t":"課","p":"kè","e":"class; lesson","ez":"今天下午没有课。","ep":"Jīntiān xiàwǔ méiyǒu kè.","ee":"There are no classes this afternoon.","ec":"今天下午没有＿＿。","pos":"noun","tiles":["今天","下午","没有","课"]},{"id":"hsk3-00104","h":"口","t":"口","p":"kǒu","e":"measure for family members; mouth","ez":"我们家有三口人。","ep":"Wǒmen jiā yǒu sān kǒu rén.","ee":"There are three people in my family.","ec":"我们家有三＿＿人。","pos":"noun","tiles":["我们","家","有","三","口","人"]},{"id":"hsk3-00105","h":"块","t":"塊","p":"kuài","e":"yuan (colloquial money unit); lump; piece","ez":"这个包子三块钱。","ep":"Zhège bāozi sān kuài qián.","ee":"This steamed bun costs three yuan.","ec":"这个包子三＿＿钱。","pos":"classifier","tiles":["这个","包子","三","块","钱"]},{"id":"hsk3-00106","h":"来","t":"來","p":"lái","e":"to come; to arrive","ez":"你来我家吃饭吧。","ep":"Nǐ lái wǒ jiā chīfàn ba.","ee":"Come to my home and eat.","ec":"你＿＿我家吃饭吧。","pos":"verb","tiles":["你","来","我","家","吃","饭","吧"]},{"id":"hsk3-00107","h":"老师","t":"老師","p":"lǎoshī","e":"teacher","ez":"我的老师会说汉语。","ep":"Wǒ de lǎoshī huì shuō Hànyǔ.","ee":"My teacher can speak Chinese.","ec":"我的＿＿会说汉语。","pos":"noun","tiles":["我","的","老师","会","说","汉语"]},{"id":"hsk3-00108","h":"了","t":"了","p":"le","e":"particle marking completion or a new situation","ez":"妈妈的病好了。","ep":"Māma de bìng hǎo le.","ee":"Mom's illness is better now.","ec":"妈妈的病好＿＿。","pos":"particle","tiles":["妈妈","的","病","好","了"]},{"id":"hsk3-00109","h":"冷","t":"冷","p":"lěng","e":"cold","ez":"今天真冷，要多穿衣服。","ep":"Jīntiān zhēn lěng, yào duō chuān yīfu.","ee":"It is really cold today; wear more clothes.","ec":"今天真＿＿，要多穿衣服。","pos":"adjective","tiles":["今天","真","冷","要","多","穿","衣服"]},{"id":"hsk3-00110","h":"里","t":"裏","p":"lǐ","e":"in; inside","ez":"学校里有三百个学生。","ep":"Xuéxiào lǐ yǒu sānbǎi gè xuéshēng.","ee":"There are three hundred students in the school.","ec":"学校＿＿有三百个学生。","pos":"noun","tiles":["学校","里","有","三","百","个","学生"]},{"id":"hsk3-00111","h":"两","t":"兩","p":"liǎng","e":"two (for quantities)","ez":"我有两个孩子。","ep":"Wǒ yǒu liǎng gè háizi.","ee":"I have two children.","ec":"我有＿＿个孩子。","pos":"numeral","tiles":["我","有","两","个","孩子"]},{"id":"hsk3-00112","h":"零","t":"零","p":"líng","e":"zero","ez":"现在十二点零五分。","ep":"Xiànzài shí'èr diǎn líng wǔ fēn.","ee":"It is now five past twelve.","ec":"现在十二点＿＿五分。","pos":"numeral","tiles":["现在","十","二","点","零","五","分"]},{"id":"hsk3-00113","h":"六","t":"六","p":"liù","e":"six","ez":"我早上六点起床。","ep":"Wǒ zǎoshang liù diǎn qǐchuáng.","ee":"I get up at six in the morning.","ec":"我早上＿＿点起床。","pos":"numeral","tiles":["我","早上","六","点","起床"]},{"id":"hsk3-00114","h":"妈妈","t":"媽媽","p":"māma","e":"mother; mom","ez":"我妈妈做的饭很好吃。","ep":"Wǒ māma zuò de fàn hěn hǎochī.","ee":"The food my mom makes is very tasty.","ec":"我＿＿做的饭很好吃。","pos":"noun","tiles":["我","妈妈","做","的","饭","很","好吃"]},{"id":"hsk3-00115","h":"吗","t":"嗎","p":"ma","e":"question particle","ez":"他是你的同学吗？","ep":"Tā shì nǐ de tóngxué ma?","ee":"Is he your classmate?","ec":"他是你的同学＿＿？","pos":"particle","tiles":["他","是","你","的","同学","吗"]},{"id":"hsk3-00116","h":"买","t":"買","p":"mǎi","e":"to buy","ez":"妈妈去买水果。","ep":"Māma qù mǎi shuǐguǒ.","ee":"Mom goes to buy fruit.","ec":"妈妈去＿＿水果。","pos":"verb","tiles":["妈妈","去","买","水果"]},{"id":"hsk3-00117","h":"卖","t":"賣","p":"mài","e":"to sell","ez":"超市卖水果和牛奶。","ep":"Chāoshì mài shuǐguǒ hé niúnǎi.","ee":"The supermarket sells fruit and milk.","ec":"超市＿＿水果和牛奶。","pos":"verb","tiles":["超市","卖","水果","和","牛奶"]},{"id":"hsk3-00118","h":"忙","t":"忙","p":"máng","e":"busy","ez":"这星期我很忙。","ep":"Zhè xīngqī wǒ hěn máng.","ee":"I am very busy this week.","ec":"这星期我很＿＿。","pos":"adjective","tiles":["这","星期","我","很","忙"]},{"id":"hsk3-00119","h":"猫","t":"貓","p":"māo","e":"cat","ez":"小猫在椅子上睡觉。","ep":"Xiǎo māo zài yǐzi shàng shuìjiào.","ee":"The little cat is sleeping on the chair.","ec":"小＿＿在椅子上睡觉。","pos":"noun","tiles":["小","猫","在","椅子","上","睡觉"]},{"id":"hsk3-00120","h":"没关系","t":"沒關係","p":"méi guānxi","e":"it doesn't matter; never mind","ez":"没关系，明天再说。","ep":"Méi guānxi, míngtiān zài shuō.","ee":"It doesn't matter; let's talk about it tomorrow.","ec":"＿＿，明天再说。","pos":"","tiles":["没关系","明天","再","说"]},{"id":"hsk3-00121","h":"没事","t":"沒事","p":"méishì","e":"it's nothing; to have nothing to do","ez":"没事，我的手机还在。","ep":"Méishì, wǒ de shǒujī hái zài.","ee":"It's fine; my phone is still here.","ec":"＿＿，我的手机还在。","pos":"verb","tiles":["没事","我","的","手机","还","在"]},{"id":"hsk3-00122","h":"没有","t":"沒有","p":"méiyǒu","e":"to not have; did not; not","ez":"学校里没有书店。","ep":"Xuéxiào lǐ méiyǒu shūdiàn.","ee":"There is no bookstore in the school.","ec":"学校里＿＿书店。","pos":"verb","tiles":["学校","里","没有","书店"]},{"id":"hsk3-00123","h":"妹妹","t":"妹妹","p":"mèimei","e":"younger sister","ez":"我妹妹今年五岁了。","ep":"Wǒ mèimei jīnnián wǔ suì le.","ee":"My younger sister is five years old this year.","ec":"我＿＿今年五岁了。","pos":"noun","tiles":["我","妹妹","今年","五","岁","了"]},{"id":"hsk3-00124","h":"们","t":"們","p":"men","e":"plural suffix for people","ez":"孩子们都很好。","ep":"Háizimen dōu hěn hǎo.","ee":"The children are all well.","ec":"孩子＿＿都很好。","pos":"suffix","tiles":["孩子","们","都","很","好"]},{"id":"hsk3-00125","h":"米饭","t":"米飯","p":"mǐfàn","e":"cooked rice","ez":"米饭和面包都很好吃。","ep":"Mǐfàn hé miànbāo dōu hěn hǎochī.","ee":"Both rice and bread are very tasty.","ec":"＿＿和面包都很好吃。","pos":"noun","tiles":["米饭","和","面包","都","很","好吃"]},{"id":"hsk3-00126","h":"面包","t":"麪包","p":"miànbāo","e":"bread","ez":"早饭我吃面包和鸡蛋。","ep":"Zǎofàn wǒ chī miànbāo hé jīdàn.","ee":"For breakfast I eat bread and eggs.","ec":"早饭我吃＿＿和鸡蛋。","pos":"noun","tiles":["早饭","我","吃","面包","和","鸡蛋"]},{"id":"hsk3-00127","h":"面条儿","t":"麪條兒","p":"miàntiáor","e":"noodles","ez":"我喜欢吃面条儿。","ep":"Wǒ xǐhuan chī miàntiáor.","ee":"I like eating noodles.","ec":"我喜欢吃＿＿。","pos":"noun","tiles":["我","喜欢","吃","面条儿"]},{"id":"hsk3-00128","h":"名字","t":"名字","p":"míngzi","e":"name","ez":"我妹妹的名字很好听。","ep":"Wǒ mèimei de míngzi hěn hǎotīng.","ee":"My younger sister's name sounds very nice.","ec":"我妹妹的＿＿很好听。","pos":"noun","tiles":["我","妹妹","的","名字","很","好听"]},{"id":"hsk3-00129","h":"明年","t":"明年","p":"míngnián","e":"next year","ez":"明年我要去中国学习。","ep":"Míngnián wǒ yào qù Zhōngguó xuéxí.","ee":"Next year I am going to China to study.","ec":"＿＿我要去中国学习。","pos":"noun","tiles":["明年","我","要","去","中国","学习"]},{"id":"hsk3-00130","h":"明天","t":"明天","p":"míngtiān","e":"tomorrow","ez":"明天我要去书店。","ep":"Míngtiān wǒ yào qù shūdiàn.","ee":"Tomorrow I am going to the bookstore.","ec":"＿＿我要去书店。","pos":"noun","tiles":["明天","我","要","去","书店"]},{"id":"hsk3-00131","h":"哪","t":"哪","p":"nǎ","e":"which; what","ez":"你要买哪个杯子？","ep":"Nǐ yào mǎi nǎge bēizi?","ee":"Which cup do you want to buy?","ec":"你要买＿＿个杯子？","pos":"pronoun","tiles":["你","要","买","哪个","杯子"]},{"id":"hsk3-00132","h":"哪个","t":"哪個","p":"nǎge","e":"which one","ez":"哪个杯子是你的？","ep":"Nǎge bēizi shì nǐ de?","ee":"Which cup is yours?","ec":"＿＿杯子是你的？","pos":"pronoun","tiles":["哪个","杯子","是","你","的"]},{"id":"hsk3-00133","h":"哪里","t":"哪裏","p":"nǎlǐ","e":"where (formal); you're too kind","ez":"你要去哪里吃饭？","ep":"Nǐ yào qù nǎlǐ chīfàn?","ee":"Where are you going to eat?","ec":"你要去＿＿吃饭？","pos":"pronoun","tiles":["你","要","去","哪里","吃","饭"]},{"id":"hsk3-00134","h":"哪儿","t":"哪兒","p":"nǎr","e":"where (colloquial)","ez":"你的手机在哪儿？","ep":"Nǐ de shǒujī zài nǎr?","ee":"Where is your mobile phone?","ec":"你的手机在＿＿？","pos":"pronoun","tiles":["你","的","手机","在","哪儿"]},{"id":"hsk3-00135","h":"哪些","t":"哪些","p":"nǎxiē","e":"which ones","ez":"哪些书是你的？","ep":"Nǎxiē shū shì nǐ de?","ee":"Which books are yours?","ec":"＿＿书是你的？","pos":"pronoun","tiles":["哪些","书","是","你","的"]},{"id":"hsk3-00136","h":"那","t":"那","p":"nà","e":"that; then","ez":"那本书是我弟弟的。","ep":"Nà běn shū shì wǒ dìdi de.","ee":"That book belongs to my younger brother.","ec":"＿＿本书是我弟弟的。","pos":"pronoun","tiles":["那","本","书","是","我","弟弟","的"]},{"id":"hsk3-00137","h":"那边","t":"那邊","p":"nàbiān","e":"over there","ez":"我的学校在那边。","ep":"Wǒ de xuéxiào zài nàbiān.","ee":"My school is over there.","ec":"我的学校在＿＿。","pos":"pronoun","tiles":["我","的","学校","在","那边"]},{"id":"hsk3-00138","h":"那个","t":"那個","p":"nàge","e":"that one","ez":"那个苹果是我的。","ep":"Nàge píngguǒ shì wǒ de.","ee":"That apple is mine.","ec":"＿＿苹果是我的。","pos":"pronoun","tiles":["那个","苹果","是","我","的"]},{"id":"hsk3-00139","h":"那里","t":"那裏","p":"nàlǐ","e":"there (formal)","ez":"那里有很多人。","ep":"Nàlǐ yǒu hěn duō rén.","ee":"There are many people there.","ec":"＿＿有很多人。","pos":"pronoun","tiles":["那里","有","很","多","人"]},{"id":"hsk3-00140","h":"那儿","t":"那兒","p":"nàr","e":"there (colloquial)","ez":"你的电脑在那儿。","ep":"Nǐ de diànnǎo zài nàr.","ee":"Your computer is over there.","ec":"你的电脑在＿＿。","pos":"pronoun","tiles":["你","的","电脑","在","那儿"]},{"id":"hsk3-00141","h":"那些","t":"那些","p":"nàxiē","e":"those","ez":"那些孩子是我的学生。","ep":"Nàxiē háizi shì wǒ de xuéshēng.","ee":"Those children are my students.","ec":"＿＿孩子是我的学生。","pos":"pronoun","tiles":["那些","孩子","是","我","的","学生"]},{"id":"hsk3-00142","h":"男","t":"男","p":"nán","e":"male; man","ez":"这个男学生是我的弟弟。","ep":"Zhège nán xuéshēng shì wǒ de dìdi.","ee":"This male student is my younger brother.","ec":"这个＿＿学生是我的弟弟。","pos":"adjective","tiles":["这个","男","学生","是","我","的","弟弟"]},{"id":"hsk3-00143","h":"男朋友","t":"男朋友","p":"nánpéngyou","e":"boyfriend","ez":"她的男朋友会开车。","ep":"Tā de nánpéngyou huì kāichē.","ee":"Her boyfriend can drive.","ec":"她的＿＿会开车。","pos":"noun","tiles":["她","的","男朋友","会","开车"]},{"id":"hsk3-00144","h":"呢","t":"呢","p":"ne","e":"particle for elliptical questions or ongoing action","ez":"你去超市，妈妈呢？","ep":"Nǐ qù chāoshì, māma ne?","ee":"You are going to the supermarket; what about Mom?","ec":"你去超市，妈妈＿＿？","pos":"particle","tiles":["你","去","超市","妈妈","呢"]},{"id":"hsk3-00145","h":"能","t":"能","p":"néng","e":"can; to be able to","ez":"今天我不能来上课。","ep":"Jīntiān wǒ bù néng lái shàngkè.","ee":"I cannot come to class today.","ec":"今天我不＿＿来上课。","pos":"verb","tiles":["今天","我","不","能","来","上课"]},{"id":"hsk3-00146","h":"你","t":"你","p":"nǐ","e":"you","ez":"你好，我们去看电影。","ep":"Nǐ hǎo, wǒmen qù kàn diànyǐng.","ee":"Hello, let's go to the movies.","ec":"＿＿好，我们去看电影。","pos":"pronoun","tiles":["你好","我们","去","看","电影"]},{"id":"hsk3-00147","h":"你好","t":"你好","p":"nǐ hǎo","e":"hello","ez":"你好！很高兴认识你。","ep":"Nǐ hǎo! Hěn gāoxìng rènshi nǐ.","ee":"Hello! I am very glad to meet you.","ec":"＿＿！很高兴认识你。","pos":"","tiles":["你好","很","高兴","认识","你"]},{"id":"hsk3-00148","h":"你们","t":"你們","p":"nǐmen","e":"you (plural)","ez":"你们明天几点来？","ep":"Nǐmen míngtiān jǐ diǎn lái?","ee":"What time are you all coming tomorrow?","ec":"＿＿明天几点来？","pos":"pronoun","tiles":["你们","明天","几","点","来"]},{"id":"hsk3-00149","h":"年","t":"年","p":"nián","e":"year; measure for age","ez":"我学汉语学了三年。","ep":"Wǒ xué Hànyǔ xuéle sān nián.","ee":"I have studied Chinese for three years.","ec":"我学汉语学了三＿＿。","pos":"noun","tiles":["我","学","汉语","学","了","三","年"]},{"id":"hsk3-00150","h":"您","t":"您","p":"nín","e":"you (polite)","ez":"请问，您要买什么？","ep":"Qǐngwèn, nín yào mǎi shénme?","ee":"Excuse me, what would you like to buy?","ec":"请问，＿＿要买什么？","pos":"pronoun","tiles":["请问","您","要","买","什么"]},{"id":"hsk3-00151","h":"牛奶","t":"牛奶","p":"niúnǎi","e":"milk","ez":"我早上喝牛奶，晚上喝茶。","ep":"Wǒ zǎoshang hē niúnǎi, wǎnshang hē chá.","ee":"I drink milk in the morning and tea in the evening.","ec":"我早上喝＿＿，晚上喝茶。","pos":"noun","tiles":["我","早上","喝","牛奶","晚上","喝","茶"]},{"id":"hsk3-00152","h":"女","t":"女","p":"nǚ","e":"female; woman","ez":"这个女学生是我的妹妹。","ep":"Zhège nǚ xuéshēng shì wǒ de mèimei.","ee":"This female student is my younger sister.","ec":"这个＿＿学生是我的妹妹。","pos":"adjective","tiles":["这个","女","学生","是","我","的","妹妹"]},{"id":"hsk3-00153","h":"女儿","t":"女兒","p":"nǚ’ér","e":"daughter","ez":"我的女儿很喜欢唱歌。","ep":"Wǒ de nǚ'ér hěn xǐhuan chàng gē.","ee":"My daughter loves singing.","ec":"我的＿＿很喜欢唱歌。","pos":"noun","tiles":["我","的","女儿","很","喜欢","唱","歌"]},{"id":"hsk3-00154","h":"女朋友","t":"女朋友","p":"nǚpéngyou","e":"girlfriend","ez":"他的女朋友会做饭。","ep":"Tā de nǚpéngyou huì zuòfàn.","ee":"His girlfriend can cook.","ec":"他的＿＿会做饭。","pos":"noun","tiles":["他","的","女朋友","会","做饭"]},{"id":"hsk3-00155","h":"女士","t":"女士","p":"nǚshì","e":"lady; madam","ez":"女士，请问您要买什么？","ep":"Nǚshì, qǐngwèn nín yào mǎi shénme?","ee":"Madam, may I ask what you would like to buy?","ec":"＿＿，请问您要买什么？","pos":"noun","tiles":["女士","请问","您","要","买","什么"]},{"id":"hsk3-00156","h":"朋友","t":"朋友","p":"péngyou","e":"friend","ez":"他是我在中国认识的朋友。","ep":"Tā shì wǒ zài Zhōngguó rènshi de péngyou.","ee":"He is a friend I made in China.","ec":"他是我在中国认识的＿＿。","pos":"noun","tiles":["他","是","我","在","中国","认识","的","朋友"]},{"id":"hsk3-00157","h":"便宜","t":"便宜","p":"piányi","e":"cheap; inexpensive","ez":"这里的苹果很便宜。","ep":"Zhèlǐ de píngguǒ hěn piányi.","ee":"The apples here are very cheap.","ec":"这里的苹果很＿＿。","pos":"adjective","tiles":["这里","的","苹果","很","便宜"]},{"id":"hsk3-00158","h":"漂亮","t":"漂亮","p":"piàoliang","e":"pretty; beautiful","ez":"她穿的这件衣服真漂亮。","ep":"Tā chuān de zhè jiàn yīfu zhēn piàoliang.","ee":"The clothes she is wearing are really pretty.","ec":"她穿的这件衣服真＿＿。","pos":"adjective","tiles":["她","穿","的","这","件","衣服","真","漂亮"]},{"id":"hsk3-00159","h":"苹果","t":"蘋果","p":"píngguǒ","e":"apple","ez":"我买了五个苹果。","ep":"Wǒ mǎile wǔ gè píngguǒ.","ee":"I bought five apples.","ec":"我买了五个＿＿。","pos":"noun","tiles":["我","买","了","五","个","苹果"]},{"id":"hsk3-00160","h":"七","t":"七","p":"qī","e":"seven","ez":"他的儿子今年七岁了。","ep":"Tā de érzi jīnnián qī suì le.","ee":"His son is seven years old this year.","ec":"他的儿子今年＿＿岁了。","pos":"numeral","tiles":["他","的","儿子","今年","七","岁","了"]},{"id":"hsk3-00161","h":"起床","t":"起牀","p":"qǐchuáng","e":"to get up; to get out of bed","ez":"我明天六点要起床。","ep":"Wǒ míngtiān liù diǎn yào qǐchuáng.","ee":"I have to get up at six tomorrow.","ec":"我明天六点要＿＿。","pos":"verb","tiles":["我","明天","六","点","要","起床"]},{"id":"hsk3-00162","h":"千","t":"千","p":"qiān","e":"thousand","ez":"这本书有两千个汉字。","ep":"Zhè běn shū yǒu liǎng qiān gè Hànzì.","ee":"This book has two thousand Chinese characters.","ec":"这本书有两＿＿个汉字。","pos":"numeral","tiles":["这","本","书","有","两","千","个","汉字"]},{"id":"hsk3-00163","h":"前","t":"前","p":"qián","e":"before; in front; ago","ez":"椅子在桌子前。","ep":"Yǐzi zài zhuōzi qián.","ee":"The chair is in front of the table.","ec":"椅子在桌子＿＿。","pos":"noun","tiles":["椅子","在","桌子","前"]},{"id":"hsk3-00164","h":"钱","t":"錢","p":"qián","e":"money","ez":"买这本书要多少钱？","ep":"Mǎi zhè běn shū yào duōshao qián?","ee":"How much does this book cost?","ec":"买这本书要多少＿＿？","pos":"noun","tiles":["买","这","本","书","要","多少","钱"]},{"id":"hsk3-00165","h":"请","t":"請","p":"qǐng","e":"please; to invite; to request","ez":"请他来我家吃饭。","ep":"Qǐng tā lái wǒ jiā chīfàn.","ee":"Invite him to my home for dinner.","ec":"＿＿他来我家吃饭。","pos":"verb","tiles":["请","他","来","我","家","吃","饭"]},{"id":"hsk3-00166","h":"请问","t":"請問","p":"qǐngwèn","e":"excuse me, may I ask","ez":"请问，学校在哪里？","ep":"Qǐngwèn, xuéxiào zài nǎlǐ?","ee":"Excuse me, where is the school?","ec":"＿＿，学校在哪里？","pos":"verb","tiles":["请问","学校","在","哪里"]},{"id":"hsk3-00167","h":"去","t":"去","p":"qù","e":"to go","ez":"我下午去书店买书。","ep":"Wǒ xiàwǔ qù shūdiàn mǎi shū.","ee":"In the afternoon I go to the bookstore to buy books.","ec":"我下午＿＿书店买书。","pos":"verb","tiles":["我","下午","去","书店","买","书"]},{"id":"hsk3-00168","h":"去年","t":"去年","p":"qùnián","e":"last year","ez":"去年我来中国学习汉语。","ep":"Qùnián wǒ lái Zhōngguó xuéxí Hànyǔ.","ee":"Last year I came to China to study Chinese.","ec":"＿＿我来中国学习汉语。","pos":"noun","tiles":["去年","我","来","中国","学习","汉语"]},{"id":"hsk3-00169","h":"热","t":"熱","p":"rè","e":"hot; warm","ez":"茶很热，我很喜欢。","ep":"Chá hěn rè, wǒ hěn xǐhuan.","ee":"The tea is very hot; I like it a lot.","ec":"茶很＿＿，我很喜欢。","pos":"adjective","tiles":["茶","很","热","我","很","喜欢"]},{"id":"hsk3-00170","h":"人","t":"人","p":"rén","e":"person; people","ez":"超市里有很多人。","ep":"Chāoshì lǐ yǒu hěn duō rén.","ee":"There are many people in the supermarket.","ec":"超市里有很多＿＿。","pos":"noun","tiles":["超市","里","有","很","多","人"]},{"id":"hsk3-00171","h":"认识","t":"認識","p":"rènshi","e":"to know (a person); to recognize","ez":"你认识我的老师吗？","ep":"Nǐ rènshi wǒ de lǎoshī ma?","ee":"Do you know my teacher?","ec":"你＿＿我的老师吗？","pos":"verb","tiles":["你","认识","我","的","老师","吗"]},{"id":"hsk3-00172","h":"日","t":"日","p":"rì","e":"day; Japan","ez":"今天是十月一日。","ep":"Jīntiān shì shí yuè yí rì.","ee":"Today is October 1st.","ec":"今天是十月一＿＿。","pos":"classifier","tiles":["今天","是","十","月","一","日"]},{"id":"hsk3-00173","h":"三","t":"三","p":"sān","e":"three","ez":"我有三个好朋友。","ep":"Wǒ yǒu sān gè hǎo péngyou.","ee":"I have three good friends.","ec":"我有＿＿个好朋友。","pos":"numeral","tiles":["我","有","三","个","好","朋友"]},{"id":"hsk3-00174","h":"商店","t":"商店","p":"shāngdiàn","e":"shop; store","ez":"我去商店买牛奶。","ep":"Wǒ qù shāngdiàn mǎi niúnǎi.","ee":"I go to the shop to buy milk.","ec":"我去＿＿买牛奶。","pos":"noun","tiles":["我","去","商店","买","牛奶"]},{"id":"hsk3-00175","h":"上","t":"上","p":"shàng","e":"on; up; previous; to go to","ez":"我的杯子在桌子上。","ep":"Wǒ de bēizi zài zhuōzi shàng.","ee":"My cup is on the table.","ec":"我的杯子在桌子＿＿。","pos":"noun","tiles":["我","的","杯子","在","桌子","上"]},{"id":"hsk3-00176","h":"上班","t":"上班","p":"shàngbān","e":"to go to work; to be on duty","ez":"他八点开车去上班。","ep":"Tā bā diǎn kāichē qù shàngbān.","ee":"He drives to work at eight.","ec":"他八点开车去＿＿。","pos":"verb","tiles":["他","八","点","开车","去","上班"]},{"id":"hsk3-00177","h":"上课","t":"上課","p":"shàngkè","e":"to have class; to attend class","ez":"我们八点半上课。","ep":"Wǒmen bā diǎn bàn shàngkè.","ee":"We start class at half past eight.","ec":"我们八点半＿＿。","pos":"verb","tiles":["我们","八","点","半","上课"]},{"id":"hsk3-00178","h":"上午","t":"上午","p":"shàngwǔ","e":"morning (before noon)","ez":"上午我在家看书。","ep":"Shàngwǔ wǒ zài jiā kàn shū.","ee":"In the morning I read at home.","ec":"＿＿我在家看书。","pos":"noun","tiles":["上午","我","在","家","看","书"]},{"id":"hsk3-00179","h":"上学","t":"上學","p":"shàngxué","e":"to go to school; to attend school","ez":"孩子们早上八点上学。","ep":"Háizimen zǎoshang bā diǎn shàngxué.","ee":"The children go to school at eight in the morning.","ec":"孩子们早上八点＿＿。","pos":"verb","tiles":["孩子","们","早上","八","点","上学"]},{"id":"hsk3-00180","h":"少","t":"少","p":"shǎo","e":"few; little; to lack","ez":"今天来上课的人很少。","ep":"Jīntiān lái shàngkè de rén hěn shǎo.","ee":"Few people came to class today.","ec":"今天来上课的人很＿＿。","pos":"adjective","tiles":["今天","来","上课","的","人","很","少"]},{"id":"hsk3-00181","h":"谁","t":"誰","p":"shéi/shuí","e":"who; whom","ez":"谁的杯子在桌子上？","ep":"Shéi de bēizi zài zhuōzi shàng?","ee":"Whose cup is on the table?","ec":"＿＿的杯子在桌子上？","pos":"pronoun","tiles":["谁","的","杯子","在","桌子","上"]},{"id":"hsk3-00182","h":"什么","t":"什麼","p":"shénme","e":"what","ez":"你晚饭想吃什么？","ep":"Nǐ wǎnfàn xiǎng chī shénme?","ee":"What do you want to eat for dinner?","ec":"你晚饭想吃＿＿？","pos":"pronoun","tiles":["你","晚饭","想","吃","什么"]},{"id":"hsk3-00183","h":"生病","t":"生病","p":"shēngbìng","e":"to fall ill; to be ill","ez":"他生病了，今天不能上课。","ep":"Tā shēngbìng le, jīntiān bù néng shàngkè.","ee":"He is ill and cannot have class today.","ec":"他＿＿了，今天不能上课。","pos":"verb","tiles":["他","生病","了","今天","不","能","上课"]},{"id":"hsk3-00184","h":"十","t":"十","p":"shí","e":"ten","ez":"我买了十件衣服。","ep":"Wǒ mǎile shí jiàn yīfu.","ee":"I bought ten pieces of clothing.","ec":"我买了＿＿件衣服。","pos":"numeral","tiles":["我","买","了","十","件","衣服"]},{"id":"hsk3-00185","h":"时候","t":"時候","p":"shíhou","e":"time; moment; when","ez":"上课的时候不能吃东西。","ep":"Shàngkè de shíhou bù néng chī dōngxi.","ee":"You cannot eat during class.","ec":"上课的＿＿不能吃东西。","pos":"noun","tiles":["上课","的","时候","不","能","吃","东西"]},{"id":"hsk3-00186","h":"时间","t":"時間","p":"shíjiān","e":"time; period","ez":"我没有时间看电视。","ep":"Wǒ méiyǒu shíjiān kàn diànshì.","ee":"I have no time to watch TV.","ec":"我没有＿＿看电视。","pos":"noun","tiles":["我","没有","时间","看","电视"]},{"id":"hsk3-00187","h":"事","t":"事","p":"shì","e":"matter; affair; thing","ez":"我有事，不能来。","ep":"Wǒ yǒu shì, bù néng lái.","ee":"I have something on and cannot come.","ec":"我有＿＿，不能来。","pos":"noun","tiles":["我","有","事","不","能","来"]},{"id":"hsk3-00188","h":"是","t":"是","p":"shì","e":"to be; yes","ez":"我的老师是中国人。","ep":"Wǒ de lǎoshī shì Zhōngguó rén.","ee":"My teacher is Chinese.","ec":"我的老师＿＿中国人。","pos":"verb","tiles":["我","的","老师","是","中国","人"]},{"id":"hsk3-00189","h":"手机","t":"手機","p":"shǒujī","e":"mobile phone","ez":"我的手机不见了。","ep":"Wǒ de shǒujī bú jiànle.","ee":"My mobile phone is missing.","ec":"我的＿＿不见了。","pos":"noun","tiles":["我","的","手机","不","见","了"]},{"id":"hsk3-00190","h":"书","t":"書","p":"shū","e":"book","ez":"我想买这本汉语书。","ep":"Wǒ xiǎng mǎi zhè běn Hànyǔ shū.","ee":"I want to buy this Chinese textbook.","ec":"我想买这本汉语＿＿。","pos":"noun","tiles":["我","想","买","这","本","汉语","书"]},{"id":"hsk3-00191","h":"书店","t":"書店","p":"shūdiàn","e":"bookstore","ez":"我想去书店买汉语书。","ep":"Wǒ xiǎng qù shūdiàn mǎi Hànyǔ shū.","ee":"I want to go to the bookstore to buy a Chinese book.","ec":"我想去＿＿买汉语书。","pos":"noun","tiles":["我","想","去","书店","买","汉语","书"]},{"id":"hsk3-00192","h":"水","t":"水","p":"shuǐ","e":"water","ez":"没有水，我们不能做饭。","ep":"Méiyǒu shuǐ, wǒmen bù néng zuòfàn.","ee":"Without water we cannot cook.","ec":"没有＿＿，我们不能做饭。","pos":"noun","tiles":["没有","水","我们","不","能","做饭"]},{"id":"hsk3-00193","h":"水果","t":"水果","p":"shuǐguǒ","e":"fruit","ez":"妈妈买了很多水果。","ep":"Māma mǎile hěn duō shuǐguǒ.","ee":"Mom bought a lot of fruit.","ec":"妈妈买了很多＿＿。","pos":"noun","tiles":["妈妈","买","了","很","多","水果"]},{"id":"hsk3-00194","h":"睡","t":"睡","p":"shuì","e":"to sleep","ez":"孩子睡了八个小时。","ep":"Háizi shuìle bā gè xiǎoshí.","ee":"The child slept for eight hours.","ec":"孩子＿＿了八个小时。","pos":"verb","tiles":["孩子","睡","了","八","个","小时"]},{"id":"hsk3-00195","h":"睡觉","t":"睡覺","p":"shuìjiào","e":"to sleep; to go to bed","ez":"我晚上十点睡觉。","ep":"Wǒ wǎnshang shí diǎn shuìjiào.","ee":"I go to bed at ten in the evening.","ec":"我晚上十点＿＿。","pos":"verb","tiles":["我","晚上","十","点","睡觉"]},{"id":"hsk3-00196","h":"说","t":"說","p":"shuō","e":"to say; to speak","ez":"他说的汉语很好听。","ep":"Tā shuō de Hànyǔ hěn hǎotīng.","ee":"The Chinese he speaks sounds very nice.","ec":"他＿＿的汉语很好听。","pos":"verb","tiles":["他","说","的","汉语","很","好听"]},{"id":"hsk3-00197","h":"说话","t":"說話","p":"shuōhuà","e":"to speak; to talk","ez":"上课的时候不要说话。","ep":"Shàngkè de shíhou búyào shuōhuà.","ee":"Do not talk during class.","ec":"上课的时候不要＿＿。","pos":"verb","tiles":["上课","的","时候","不要","说话"]},{"id":"hsk3-00198","h":"四","t":"四","p":"sì","e":"four","ez":"桌子上有四个苹果。","ep":"Zhuōzi shàng yǒu sì gè píngguǒ.","ee":"There are four apples on the table.","ec":"桌子上有＿＿个苹果。","pos":"numeral","tiles":["桌子","上","有","四","个","苹果"]},{"id":"hsk3-00199","h":"岁","t":"歲","p":"suì","e":"year (of age)","ez":"我今年二十岁了。","ep":"Wǒ jīnnián èrshí suì le.","ee":"I am twenty years old this year.","ec":"我今年二十＿＿了。","pos":"classifier","tiles":["我","今年","二","十","岁","了"]},{"id":"hsk3-00200","h":"他","t":"他","p":"tā","e":"he; him","ez":"他是我的汉语老师。","ep":"Tā shì wǒ de Hànyǔ lǎoshī.","ee":"He is my Chinese teacher.","ec":"＿＿是我的汉语老师。","pos":"pronoun","tiles":["他","是","我","的","汉语","老师"]},{"id":"hsk3-00201","h":"他们","t":"他們","p":"tāmen","e":"they; them","ez":"他们都是我的同学。","ep":"Tāmen dōu shì wǒ de tóngxué.","ee":"They are all my classmates.","ec":"＿＿都是我的同学。","pos":"pronoun","tiles":["他们","都","是","我","的","同学"]},{"id":"hsk3-00202","h":"它","t":"它","p":"tā","e":"it (for things and animals)","ez":"那只狗是我的，它很小。","ep":"Nà zhī gǒu shì wǒ de, tā hěn xiǎo.","ee":"That dog is mine; it is very small.","ec":"那只狗是我的，＿＿很小。","pos":"pronoun","tiles":["那","只","狗","是","我","的","它","很","小"]},{"id":"hsk3-00203","h":"它们","t":"它們","p":"tāmen","e":"they (for things and animals)","ez":"这些苹果很大，它们很便宜。","ep":"Zhèxiē píngguǒ hěn dà, tāmen hěn piányi.","ee":"These apples are big; they are very cheap.","ec":"这些苹果很大，＿＿很便宜。","pos":"pronoun","tiles":["这些","苹果","很","大","它们","很","便宜"]},{"id":"hsk3-00204","h":"她","t":"她","p":"tā","e":"she; her","ez":"她是我的妹妹。","ep":"Tā shì wǒ de mèimei.","ee":"She is my younger sister.","ec":"＿＿是我的妹妹。","pos":"pronoun","tiles":["她","是","我","的","妹妹"]},{"id":"hsk3-00205","h":"她们","t":"她們","p":"tāmen","e":"they (for women)","ez":"她们是我的姐姐和妹妹。","ep":"Tāmen shì wǒ de jiějie hé mèimei.","ee":"They are my older sister and younger sister.","ec":"＿＿是我的姐姐和妹妹。","pos":"pronoun","tiles":["她们","是","我","的","姐姐","和","妹妹"]},{"id":"hsk3-00206","h":"太","t":"太","p":"tài","e":"too; excessively; extremely","ez":"这个苹果太贵了。","ep":"Zhège píngguǒ tài guì le.","ee":"This apple is too expensive.","ec":"这个苹果＿＿贵了。","pos":"adverb","tiles":["这个","苹果","太","贵","了"]},{"id":"hsk3-00207","h":"天","t":"天","p":"tiān","e":"day; sky; heaven","ez":"他在中国住了三天。","ep":"Tā zài Zhōngguó zhùle sān tiān.","ee":"He stayed in China for three days.","ec":"他在中国住了三＿＿。","pos":"noun","tiles":["他","在","中国","住","了","三","天"]},{"id":"hsk3-00208","h":"天气","t":"天氣","p":"tiānqì","e":"weather","ez":"今天天气不冷不热。","ep":"Jīntiān tiānqì bù lěng bú rè.","ee":"The weather today is neither cold nor hot.","ec":"今天＿＿不冷不热。","pos":"noun","tiles":["今天","天气","不","冷","不","热"]},{"id":"hsk3-00209","h":"听","t":"聽","p":"tīng","e":"to listen; to hear","ez":"我喜欢听汉语歌。","ep":"Wǒ xǐhuan tīng Hànyǔ gē.","ee":"I like listening to Chinese songs.","ec":"我喜欢＿＿汉语歌。","pos":"verb","tiles":["我","喜欢","听","汉语","歌"]},{"id":"hsk3-00210","h":"听见","t":"聽見","p":"tīngjiàn","e":"to hear","ez":"我听见他在唱歌。","ep":"Wǒ tīngjiàn tā zài chàng gē.","ee":"I heard him singing.","ec":"我＿＿他在唱歌。","pos":"verb","tiles":["我","听见","他","在","唱","歌"]},{"id":"hsk3-00211","h":"同学","t":"同學","p":"tóngxué","e":"classmate","ez":"我的同学都很会唱歌。","ep":"Wǒ de tóngxué dōu hěn huì chàng gē.","ee":"All my classmates sing very well.","ec":"我的＿＿都很会唱歌。","pos":"noun","tiles":["我","的","同学","都","很","会","唱","歌"]},{"id":"hsk3-00212","h":"外","t":"外","p":"wài","e":"outside; external","ez":"他们都是外国人。","ep":"Tāmen dōu shì wàiguórén.","ee":"They are all foreigners.","ec":"他们都是＿＿国人。","pos":"noun","tiles":["他们","都","是","外","国","人"]},{"id":"hsk3-00213","h":"外边","t":"外邊","p":"wàibian","e":"outside","ez":"外边下雪了，很冷。","ep":"Wàibian xiàxuě le, hěn lěng.","ee":"It is snowing outside; it's very cold.","ec":"＿＿下雪了，很冷。","pos":"noun","tiles":["外边","下","雪","了","很","冷"]},{"id":"hsk3-00214","h":"玩","t":"玩","p":"wán","e":"to play; to have fun","ez":"孩子们喜欢玩。","ep":"Háizimen xǐhuan wán.","ee":"The children like to play.","ec":"孩子们喜欢＿＿。","pos":"verb","tiles":["孩子","们","喜欢","玩"]},{"id":"hsk3-00215","h":"晚","t":"晚","p":"wǎn","e":"late; evening","ez":"他今天来晚了。","ep":"Tā jīntiān lái wǎn le.","ee":"He came late today.","ec":"他今天来＿＿了。","pos":"adjective","tiles":["他","今天","来","晚","了"]},{"id":"hsk3-00216","h":"晚饭","t":"晚飯","p":"wǎnfàn","e":"dinner; supper","ez":"晚饭我们吃米饭和鸡蛋。","ep":"Wǎnfàn wǒmen chī mǐfàn hé jīdàn.","ee":"For dinner we eat rice and eggs.","ec":"＿＿我们吃米饭和鸡蛋。","pos":"noun","tiles":["晚饭","我们","吃","米饭","和","鸡蛋"]},{"id":"hsk3-00217","h":"晚上","t":"晚上","p":"wǎnshang","e":"evening; night","ez":"晚上我和妈妈喝茶。","ep":"Wǎnshang wǒ hé māma hē chá.","ee":"In the evening I drink tea with my mom.","ec":"＿＿我和妈妈喝茶。","pos":"noun","tiles":["晚上","我","和","妈妈","喝","茶"]},{"id":"hsk3-00218","h":"喂","t":"喂","p":"wèi","e":"hello (on the phone); to feed","ez":"喂，你妈妈在家吗？","ep":"Wèi, nǐ māma zài jiā ma?","ee":"Hello, is your mom at home?","ec":"＿＿，你妈妈在家吗？","pos":"interjection","tiles":["喂","你","妈妈","在","家","吗"]},{"id":"hsk3-00219","h":"问","t":"問","p":"wèn","e":"to ask","ez":"我去问我的老师。","ep":"Wǒ qù wèn wǒ de lǎoshī.","ee":"I go to ask my teacher.","ec":"我去＿＿我的老师。","pos":"verb","tiles":["我","去","问","我","的","老师"]},{"id":"hsk3-00220","h":"问题","t":"問題","p":"wèntí","e":"question; problem","ez":"这个问题很好。","ep":"Zhège wèntí hěn hǎo.","ee":"This is a very good question.","ec":"这个＿＿很好。","pos":"noun","tiles":["这个","问题","很","好"]},{"id":"hsk3-00221","h":"我","t":"我","p":"wǒ","e":"I; me","ez":"我很喜欢学汉语。","ep":"Wǒ hěn xǐhuan xué Hànyǔ.","ee":"I really like learning Chinese.","ec":"＿＿很喜欢学汉语。","pos":"pronoun","tiles":["我","很","喜欢","学","汉语"]},{"id":"hsk3-00222","h":"我们","t":"我們","p":"wǒmen","e":"we; us","ez":"我们星期日去看电影。","ep":"Wǒmen xīngqīrì qù kàn diànyǐng.","ee":"We go to the movies on Sundays.","ec":"＿＿星期日去看电影。","pos":"pronoun","tiles":["我们","星期日","去","看","电影"]},{"id":"hsk3-00223","h":"五","t":"五","p":"wǔ","e":"five","ez":"我有五本汉语书。","ep":"Wǒ yǒu wǔ běn Hànyǔ shū.","ee":"I have five Chinese books.","ec":"我有＿＿本汉语书。","pos":"numeral","tiles":["我","有","五","本","汉语","书"]},{"id":"hsk3-00224","h":"午饭","t":"午飯","p":"wǔfàn","e":"lunch","ez":"中午我和爸爸吃午饭。","ep":"Zhōngwǔ wǒ hé bàba chī wǔfàn.","ee":"At noon I have lunch with my dad.","ec":"中午我和爸爸吃＿＿。","pos":"noun","tiles":["中午","我","和","爸爸","吃","午饭"]},{"id":"hsk3-00225","h":"喜欢","t":"喜歡","p":"xǐhuan","e":"to like; to be fond of","ez":"孩子们都很喜欢猫。","ep":"Háizimen dōu hěn xǐhuan māo.","ee":"The children all like cats very much.","ec":"孩子们都很＿＿猫。","pos":"verb","tiles":["孩子","们","都","很","喜欢","猫"]},{"id":"hsk3-00226","h":"下","t":"下","p":"xià","e":"down; below; next; to fall (rain)","ez":"桌子下有一只猫。","ep":"Zhuōzi xià yǒu yì zhī māo.","ee":"There is a cat under the table.","ec":"桌子＿＿有一只猫。","pos":"noun","tiles":["桌子","下","有","一","只","猫"]},{"id":"hsk3-00227","h":"下班","t":"下班","p":"xiàbān","e":"to finish work; to get off work","ez":"我爸爸六点下班回家。","ep":"Wǒ bàba liù diǎn xiàbān huí jiā.","ee":"My dad gets off work and comes home at six.","ec":"我爸爸六点＿＿回家。","pos":"verb","tiles":["我","爸爸","六","点","下班","回","家"]},{"id":"hsk3-00228","h":"下课","t":"下課","p":"xiàkè","e":"to finish class; class is over","ez":"下课了，我们去吃饭吧。","ep":"Xiàkè le, wǒmen qù chīfàn ba.","ee":"Class is over; let's go eat.","ec":"＿＿了，我们去吃饭吧。","pos":"verb","tiles":["下课","了","我们","去","吃","饭","吧"]},{"id":"hsk3-00229","h":"下午","t":"下午","p":"xiàwǔ","e":"afternoon","ez":"下午三点我去超市。","ep":"Xiàwǔ sān diǎn wǒ qù chāoshì.","ee":"I go to the supermarket at three in the afternoon.","ec":"＿＿三点我去超市。","pos":"noun","tiles":["下午","三","点","我","去","超市"]},{"id":"hsk3-00230","h":"下雨","t":"下雨","p":"xià yǔ","e":"to rain","ez":"今天下午会下雨吗？","ep":"Jīntiān xiàwǔ huì xià yǔ ma?","ee":"Will it rain this afternoon?","ec":"今天下午会＿＿吗？","pos":"","tiles":["今天","下午","会","下雨","吗"]},{"id":"hsk3-00231","h":"先生","t":"先生","p":"xiānsheng","e":"mister; sir; gentleman","ez":"先生，你要买什么？","ep":"Xiānsheng, nǐ yào mǎi shénme?","ee":"Sir, what would you like to buy?","ec":"＿＿，你要买什么？","pos":"noun","tiles":["先生","你","要","买","什么"]},{"id":"hsk3-00232","h":"现在","t":"現在","p":"xiànzài","e":"now; at present","ez":"现在是上课时间。","ep":"Xiànzài shì shàngkè shíjiān.","ee":"It is class time now.","ec":"＿＿是上课时间。","pos":"noun","tiles":["现在","是","上课","时间"]},{"id":"hsk3-00233","h":"想","t":"想","p":"xiǎng","e":"to want; to think; to miss","ez":"我很想我的家人。","ep":"Wǒ hěn xiǎng wǒ de jiārén.","ee":"I really miss my family.","ec":"我很＿＿我的家人。","pos":"verb","tiles":["我","很","想","我","的","家人"]},{"id":"hsk3-00234","h":"小","t":"小","p":"xiǎo","e":"small; little; young","ez":"这个房间太小了。","ep":"Zhège fángjiān tài xiǎo le.","ee":"This room is too small.","ec":"这个房间太＿＿了。","pos":"adjective","tiles":["这个","房间","太","小","了"]},{"id":"hsk3-00235","h":"小朋友","t":"小朋友","p":"xiǎopéngyǒu","e":"child (form of address); little friend","ez":"小朋友们在唱歌。","ep":"Xiǎopéngyǒumen zài chàng gē.","ee":"The children are singing.","ec":"＿＿们在唱歌。","pos":"noun","tiles":["小朋友","们","在","唱","歌"]},{"id":"hsk3-00236","h":"小时","t":"小時","p":"xiǎoshí","e":"hour","ez":"课有两个小时。","ep":"Kè yǒu liǎng gè xiǎoshí.","ee":"The class lasts two hours.","ec":"课有两个＿＿。","pos":"noun","tiles":["课","有","两","个","小时"]},{"id":"hsk3-00237","h":"小学","t":"小學","p":"xiǎoxué","e":"primary school; elementary school","ez":"我的孩子在小学上学。","ep":"Wǒ de háizi zài xiǎoxué shàngxué.","ee":"My child goes to primary school.","ec":"我的孩子在＿＿上学。","pos":"noun","tiles":["我","的","孩子","在","小学","上学"]},{"id":"hsk3-00238","h":"小学生","t":"小學生","p":"xiǎoxuéshēng","e":"primary school student","ez":"小学生们都在学校。","ep":"Xiǎoxuéshēngmen dōu zài xuéxiào.","ee":"The primary school students are all at school.","ec":"＿＿们都在学校。","pos":"noun","tiles":["小学生","们","都","在","学校"]},{"id":"hsk3-00239","h":"些","t":"些","p":"xiē","e":"some; a few (measure)","ez":"我想买一些水果。","ep":"Wǒ xiǎng mǎi yìxiē shuǐguǒ.","ee":"I want to buy some fruit.","ec":"我想买一＿＿水果。","pos":"classifier","tiles":["我","想","买","一些","水果"]},{"id":"hsk3-00240","h":"写","t":"寫","p":"xiě","e":"to write","ez":"请写你的名字。","ep":"Qǐng xiě nǐ de míngzi.","ee":"Please write your name.","ec":"请＿＿你的名字。","pos":"verb","tiles":["请","写","你","的","名字"]},{"id":"hsk3-00241","h":"谢谢","t":"謝謝","p":"xièxie","e":"thank you; thanks","ez":"谢谢你的苹果。","ep":"Xièxie nǐ de píngguǒ.","ee":"Thank you for the apple.","ec":"＿＿你的苹果。","pos":"verb","tiles":["谢谢","你","的","苹果"]},{"id":"hsk3-00242","h":"新","t":"新","p":"xīn","e":"new","ez":"这是一本新汉语书。","ep":"Zhè shì yì běn xīn Hànyǔ shū.","ee":"This is a new Chinese textbook.","ec":"这是一本＿＿汉语书。","pos":"adjective","tiles":["这","是","一","本","新","汉语","书"]},{"id":"hsk3-00243","h":"星期","t":"星期","p":"xīngqī","e":"week","ez":"这个星期我很忙。","ep":"Zhège xīngqī wǒ hěn máng.","ee":"I am very busy this week.","ec":"这个＿＿我很忙。","pos":"noun","tiles":["这个","星期","我","很","忙"]},{"id":"hsk3-00244","h":"星期日","t":"星期日","p":"xīngqīrì","e":"Sunday","ez":"星期日我不去学校。","ep":"Xīngqīrì wǒ bú qù xuéxiào.","ee":"On Sundays I do not go to school.","ec":"＿＿我不去学校。","pos":"noun","tiles":["星期日","我","不","去","学校"]},{"id":"hsk3-00245","h":"星期天","t":"星期天","p":"xīngqītiān","e":"Sunday (colloquial)","ez":"星期天我们不去上班。","ep":"Xīngqītiān wǒmen búqù shàngbān.","ee":"We do not go to work on Sundays.","ec":"＿＿我们不去上班。","pos":"noun","tiles":["星期天","我们","不","去","上班"]},{"id":"hsk3-00246","h":"休息","t":"休息","p":"xiūxi","e":"to rest; to take a break","ez":"工作两个小时，休息十分钟。","ep":"Gōngzuò liǎng gè xiǎoshí, xiūxi shí fēnzhōng.","ee":"Work for two hours, then rest for ten minutes.","ec":"工作两个小时，＿＿十分钟。","pos":"verb","tiles":["工作","两","个","小时","休息","十","分钟"]},{"id":"hsk3-00247","h":"学","t":"學","p":"xué","e":"to learn; to study","ez":"我想学做中国菜。","ep":"Wǒ xiǎng xué zuò Zhōngguó cài.","ee":"I want to learn to cook Chinese food.","ec":"我想＿＿做中国菜。","pos":"verb","tiles":["我","想","学","做","中国","菜"]},{"id":"hsk3-00248","h":"学生","t":"學生","p":"xuéshēng","e":"student","ez":"我们学校有五百个学生。","ep":"Wǒmen xuéxiào yǒu wǔbǎi gè xuéshēng.","ee":"Our school has five hundred students.","ec":"我们学校有五百个＿＿。","pos":"noun","tiles":["我们","学校","有","五","百","个","学生"]},{"id":"hsk3-00249","h":"学习","t":"學習","p":"xuéxí","e":"to study; to learn","ez":"我们学习汉语。","ep":"Wǒmen xuéxí Hànyǔ.","ee":"We study Chinese.","ec":"我们＿＿汉语。","pos":"verb","tiles":["我们","学习","汉语"]},{"id":"hsk3-00250","h":"学校","t":"學校","p":"xuéxiào","e":"school","ez":"我们的学校很大很漂亮。","ep":"Wǒmen de xuéxiào hěn dà hěn piàoliang.","ee":"Our school is big and beautiful.","ec":"我们的＿＿很大很漂亮。","pos":"noun","tiles":["我们","的","学校","很","大","很","漂亮"]},{"id":"hsk3-00251","h":"雪","t":"雪","p":"xuě","e":"snow","ez":"外边的雪很大。","ep":"Wàibian de xuě hěn dà.","ee":"The snow outside is very heavy.","ec":"外边的＿＿很大。","pos":"noun","tiles":["外边","的","雪","很","大"]},{"id":"hsk3-00252","h":"要","t":"要","p":"yào","e":"to want; to be going to; need","ez":"明天我要去买水果。","ep":"Míngtiān wǒ yào qù mǎi shuǐguǒ.","ee":"Tomorrow I am going to buy fruit.","ec":"明天我＿＿去买水果。","pos":"verb","tiles":["明天","我","要","去","买","水果"]},{"id":"hsk3-00253","h":"也","t":"也","p":"yě","e":"also; too","ez":"他也喜欢看中国电影。","ep":"Tā yě xǐhuan kàn Zhōngguó diànyǐng.","ee":"He also likes watching Chinese movies.","ec":"他＿＿喜欢看中国电影。","pos":"adverb","tiles":["他","也","喜欢","看","中国","电影"]},{"id":"hsk3-00254","h":"一","t":"一","p":"yī","e":"one","ez":"他有一个中国朋友。","ep":"Tā yǒu yí gè Zhōngguó péngyou.","ee":"He has a Chinese friend.","ec":"他有＿＿个中国朋友。","pos":"numeral","tiles":["他","有","一","个","中国","朋友"]},{"id":"hsk3-00255","h":"一半","t":"一半","p":"yíbàn","e":"half (of something)","ez":"我吃了一半米饭。","ep":"Wǒ chīle yíbàn mǐfàn.","ee":"I ate half of the rice.","ec":"我吃了＿＿米饭。","pos":"numeral","tiles":["我","吃","了","一半","米饭"]},{"id":"hsk3-00256","h":"一点儿","t":"一點兒","p":"yìdiǎnr","e":"a little; a bit","ez":"请再给我一点儿米饭。","ep":"Qǐng zài gěi wǒ yìdiǎnr mǐfàn.","ee":"Please give me a little more rice.","ec":"请再给我＿＿米饭。","pos":"numeral-classifier","tiles":["请","再","给","我","一点儿","米饭"]},{"id":"hsk3-00257","h":"一下","t":"一下","p":"yíxià","e":"once; briefly","ez":"我看一下你的手机。","ep":"Wǒ kàn yíxià nǐ de shǒujī.","ee":"Let me take a quick look at your phone.","ec":"我看＿＿你的手机。","pos":"numeral-classifier","tiles":["我","看","一下","你","的","手机"]},{"id":"hsk3-00258","h":"一些","t":"一些","p":"yìxiē","e":"some; a few","ez":"我想问一些问题。","ep":"Wǒ xiǎng wèn yìxiē wèntí.","ee":"I want to ask some questions.","ec":"我想问＿＿问题。","pos":"numeral-classifier","tiles":["我","想","问","一些","问题"]},{"id":"hsk3-00259","h":"衣服","t":"衣服","p":"yīfu","e":"clothes; clothing","ez":"天冷了，要多穿衣服。","ep":"Tiān lěng le, yào duō chuān yīfu.","ee":"It's getting cold; wear more clothes.","ec":"天冷了，要多穿＿＿。","pos":"noun","tiles":["天","冷","了","要","多","穿","衣服"]},{"id":"hsk3-00260","h":"医生","t":"醫生","p":"yīshēng","e":"doctor","ez":"他想去医院看医生。","ep":"Tā xiǎng qù yīyuàn kàn yīshēng.","ee":"He wants to go to the hospital to see a doctor.","ec":"他想去医院看＿＿。","pos":"noun","tiles":["他","想","去","医院","看","医生"]},{"id":"hsk3-00261","h":"医院","t":"醫院","p":"yīyuàn","e":"hospital","ez":"医院里人很多。","ep":"Yīyuàn lǐ rén hěn duō.","ee":"There are many people in the hospital.","ec":"＿＿里人很多。","pos":"noun","tiles":["医院","里","人","很","多"]},{"id":"hsk3-00262","h":"椅子","t":"椅子","p":"yǐzi","e":"chair","ez":"椅子上有我的衣服。","ep":"Yǐzi shàng yǒu wǒ de yīfu.","ee":"My clothes are on the chair.","ec":"＿＿上有我的衣服。","pos":"noun","tiles":["椅子","上","有","我","的","衣服"]},{"id":"hsk3-00263","h":"有","t":"有","p":"yǒu","e":"to have; there is/are","ez":"我有一个问题。","ep":"Wǒ yǒu yí gè wèntí.","ee":"I have a question.","ec":"我＿＿一个问题。","pos":"verb","tiles":["我","有","一","个","问题"]},{"id":"hsk3-00264","h":"有的","t":"有的","p":"yǒude","e":"some (people or things)","ez":"有的人喜欢喝茶。","ep":"Yǒude rén xǐhuan hē chá.","ee":"Some people like drinking tea.","ec":"＿＿人喜欢喝茶。","pos":"pronoun","tiles":["有的","人","喜欢","喝","茶"]},{"id":"hsk3-00265","h":"有点儿","t":"有點兒","p":"yǒudiǎnr","e":"a bit; somewhat (usually for negatives)","ez":"今天有点儿冷。","ep":"Jīntiān yǒudiǎnr lěng.","ee":"It is a bit cold today.","ec":"今天＿＿冷。","pos":"adverb","tiles":["今天","有点儿","冷"]},{"id":"hsk3-00266","h":"有些","t":"有些","p":"yǒuxiē","e":"some; somewhat","ez":"有些人不喜欢下雨天。","ep":"Yǒuxiē rén bù xǐhuan xià yǔ tiān.","ee":"Some people do not like rainy days.","ec":"＿＿人不喜欢下雨天。","pos":"pronoun","tiles":["有些","人","不","喜欢","下雨","天"]},{"id":"hsk3-00267","h":"雨","t":"雨","p":"yǔ","e":"rain","ez":"下雨了，我不能去学校。","ep":"Xià yǔ le, wǒ bù néng qù xuéxiào.","ee":"It is raining; I cannot go to school.","ec":"下＿＿了，我不能去学校。","pos":"noun","tiles":["下雨","了","我","不","能","去","学校"]},{"id":"hsk3-00268","h":"元","t":"元","p":"yuán","e":"yuan (Chinese currency unit)","ez":"这个杯子二十元。","ep":"Zhège bēizi èrshí yuán.","ee":"This cup costs twenty yuan.","ec":"这个杯子二十＿＿。","pos":"classifier","tiles":["这个","杯子","二","十","元"]},{"id":"hsk3-00269","h":"月","t":"月","p":"yuè","e":"month; moon","ez":"十月我去中国学习。","ep":"Shí yuè wǒ qù Zhōngguó xuéxí.","ee":"In October I go to China to study.","ec":"十＿＿我去中国学习。","pos":"noun","tiles":["十","月","我","去","中国","学习"]},{"id":"hsk3-00270","h":"再","t":"再","p":"zài","e":"again; once more","ez":"这个问题明天再说。","ep":"Zhège wèntí míngtiān zài shuō.","ee":"Let's talk about this question tomorrow.","ec":"这个问题明天＿＿说。","pos":"adverb","tiles":["这个","问题","明天","再","说"]},{"id":"hsk3-00271","h":"再见","t":"再見","p":"zàijiàn","e":"goodbye; see you again","ez":"时间不早了，再见！","ep":"Shíjiān bù zǎo le, zàijiàn!","ee":"It's getting late; goodbye!","ec":"时间不早了，＿＿！","pos":"verb","tiles":["时间","不","早","了","再见"]},{"id":"hsk3-00272","h":"在","t":"在","p":"zài","e":"at; in; to be at; in the process of","ez":"他在医院工作。","ep":"Tā zài yīyuàn gōngzuò.","ee":"He works in a hospital.","ec":"他＿＿医院工作。","pos":"verb","tiles":["他","在","医院","工作"]},{"id":"hsk3-00273","h":"早","t":"早","p":"zǎo","e":"early; morning","ez":"今天他很早起床。","ep":"Jīntiān tā hěn zǎo qǐchuáng.","ee":"He gets up very early today.","ec":"今天他很＿＿起床。","pos":"adjective","tiles":["今天","他","很","早","起床"]},{"id":"hsk3-00274","h":"早饭","t":"早飯","p":"zǎofàn","e":"breakfast","ez":"早饭我吃了两个包子。","ep":"Zǎofàn wǒ chīle liǎng gè bāozi.","ee":"I ate two steamed buns for breakfast.","ec":"＿＿我吃了两个包子。","pos":"noun","tiles":["早饭","我","吃","了","两","个","包子"]},{"id":"hsk3-00275","h":"早上","t":"早上","p":"zǎoshang","e":"early morning","ez":"早上我七点起床。","ep":"Zǎoshang wǒ qī diǎn qǐchuáng.","ee":"I get up at seven in the morning.","ec":"＿＿我七点起床。","pos":"noun","tiles":["早上","我","七","点","起床"]},{"id":"hsk3-00276","h":"怎么","t":"怎麼","p":"zěnme","e":"how; why","ez":"你的名字怎么写？","ep":"Nǐ de míngzi zěnme xiě?","ee":"How do you write your name?","ec":"你的名字＿＿写？","pos":"pronoun","tiles":["你","的","名字","怎么","写"]},{"id":"hsk3-00277","h":"怎么样","t":"怎麼樣","p":"zěnmeyàng","e":"how is it; how about","ez":"你的汉语怎么样？","ep":"Nǐ de Hànyǔ zěnmeyàng?","ee":"How is your Chinese?","ec":"你的汉语＿＿？","pos":"pronoun","tiles":["你","的","汉语","怎么样"]},{"id":"hsk3-00278","h":"找","t":"找","p":"zhǎo","e":"to look for; to seek","ez":"我在找我的手机。","ep":"Wǒ zài zhǎo wǒ de shǒujī.","ee":"I am looking for my mobile phone.","ec":"我在＿＿我的手机。","pos":"verb","tiles":["我","在","找","我","的","手机"]},{"id":"hsk3-00279","h":"这","t":"這","p":"zhè","e":"this","ez":"这是我妈妈的杯子。","ep":"Zhè shì wǒ māma de bēizi.","ee":"This is my mom's cup.","ec":"＿＿是我妈妈的杯子。","pos":"pronoun","tiles":["这","是","我","妈妈","的","杯子"]},{"id":"hsk3-00280","h":"这边","t":"這邊","p":"zhèbiān","e":"here; this side","ez":"我的杯子在这边。","ep":"Wǒ de bēizi zài zhèbiān.","ee":"My cup is over here.","ec":"我的杯子在＿＿。","pos":"pronoun","tiles":["我","的","杯子","在","这边"]},{"id":"hsk3-00281","h":"这个","t":"這個","p":"zhège","e":"this one","ez":"这个字我不认识。","ep":"Zhège zì wǒ bú rènshi.","ee":"I don't recognize this character.","ec":"＿＿字我不认识。","pos":"pronoun","tiles":["这个","字","我","不","认识"]},{"id":"hsk3-00282","h":"这里","t":"這裏","p":"zhèlǐ","e":"here","ez":"这里的衣服很便宜。","ep":"Zhèlǐ de yīfu hěn piányi.","ee":"The clothes here are very cheap.","ec":"＿＿的衣服很便宜。","pos":"pronoun","tiles":["这里","的","衣服","很","便宜"]},{"id":"hsk3-00283","h":"这儿","t":"這兒","p":"zhèr","e":"here (colloquial)","ez":"你坐在这儿吧。","ep":"Nǐ zuò zài zhèr ba.","ee":"Please sit here.","ec":"你坐在＿＿吧。","pos":"pronoun","tiles":["你","坐","在","这儿","吧"]},{"id":"hsk3-00284","h":"这些","t":"這些","p":"zhèxiē","e":"these","ez":"这些都是我买的菜。","ep":"Zhèxiē dōu shì wǒ mǎi de cài.","ee":"All of these are the vegetables I bought.","ec":"＿＿都是我买的菜。","pos":"pronoun","tiles":["这些","都","是","我","买","的","菜"]},{"id":"hsk3-00285","h":"真","t":"真","p":"zhēn","e":"really; truly","ez":"这个电影真好看。","ep":"Zhège diànyǐng zhēn hǎokàn.","ee":"This movie is really good to watch.","ec":"这个电影＿＿好看。","pos":"adverb","tiles":["这个","电影","真","好看"]},{"id":"hsk3-00286","h":"正在","t":"正在","p":"zhèngzài","e":"in the middle of (doing something)","ez":"他正在打电话。","ep":"Tā zhèngzài dǎ diànhuà.","ee":"He is making a phone call right now.","ec":"他＿＿打电话。","pos":"adverb","tiles":["他","正在","打电话"]},{"id":"hsk3-00287","h":"只","t":"只","p":"zhī","e":"measure for animals and one of a pair","ez":"我家有一只小猫。","ep":"Wǒ jiā yǒu yì zhī xiǎo māo.","ee":"There is a little cat at my home.","ec":"我家有一＿＿小猫。","pos":"classifier","tiles":["我","家","有","一","只","小","猫"]},{"id":"hsk3-00288","h":"知道","t":"知道","p":"zhīdào","e":"to know; to be aware of","ez":"我知道他在哪里工作。","ep":"Wǒ zhīdào tā zài nǎlǐ gōngzuò.","ee":"I know where he works.","ec":"我＿＿他在哪里工作。","pos":"verb","tiles":["我","知道","他","在","哪里","工作"]},{"id":"hsk3-00289","h":"中国","t":"中國","p":"Zhōngguó","e":"China","ez":"中国有很多好吃的东西。","ep":"Zhōngguó yǒu hěn duō hǎochī de dōngxi.","ee":"China has many tasty things.","ec":"＿＿有很多好吃的东西。","pos":"noun","tiles":["中国","有","很","多","好吃","的","东西"]},{"id":"hsk3-00290","h":"中文","t":"中文","p":"Zhōngwén","e":"Chinese (the language, written)","ez":"我爸爸会说中文。","ep":"Wǒ bàba huì shuō Zhōngwén.","ee":"My dad can speak Chinese.","ec":"我爸爸会说＿＿。","pos":"noun","tiles":["我","爸爸","会","说","中文"]},{"id":"hsk3-00291","h":"中午","t":"中午","p":"zhōngwǔ","e":"noon; midday","ez":"中午我们吃什么？","ep":"Zhōngwǔ wǒmen chī shénme?","ee":"What shall we eat at noon?","ec":"＿＿我们吃什么？","pos":"noun","tiles":["中午","我们","吃","什么"]},{"id":"hsk3-00292","h":"中学","t":"中學","p":"zhōngxué","e":"middle school; secondary school","ez":"我的姐姐在中学上学。","ep":"Wǒ de jiějie zài zhōngxué shàngxué.","ee":"My older sister goes to middle school.","ec":"我的姐姐在＿＿上学。","pos":"noun","tiles":["我","的","姐姐","在","中学","上学"]},{"id":"hsk3-00293","h":"中学生","t":"中學生","p":"zhōngxuéshēng","e":"middle school student","ez":"我的弟弟是中学生。","ep":"Wǒ de dìdi shì zhōngxuéshēng.","ee":"My younger brother is a middle school student.","ec":"我的弟弟是＿＿。","pos":"noun","tiles":["我","的","弟弟","是","中学生"]},{"id":"hsk3-00294","h":"住","t":"住","p":"zhù","e":"to live; to reside; to stay","ez":"我们住在学校里。","ep":"Wǒmen zhù zài xuéxiào lǐ.","ee":"We live on the school campus.","ec":"我们＿＿在学校里。","pos":"verb","tiles":["我们","住","在","学校","里"]},{"id":"hsk3-00295","h":"桌子","t":"桌子","p":"zhuōzi","e":"table; desk","ez":"桌子上有两个苹果。","ep":"Zhuōzi shàng yǒu liǎng gè píngguǒ.","ee":"There are two apples on the table.","ec":"＿＿上有两个苹果。","pos":"noun","tiles":["桌子","上","有","两","个","苹果"]},{"id":"hsk3-00296","h":"字","t":"字","p":"zì","e":"character; word","ez":"这个字很好写。","ep":"Zhège zì hěn hǎo xiě.","ee":"This character is easy to write.","ec":"这个＿＿很好写。","pos":"noun","tiles":["这个","字","很","好","写"]},{"id":"hsk3-00297","h":"昨天","t":"昨天","p":"zuótiān","e":"yesterday","ez":"昨天我看了中国电影。","ep":"Zuótiān wǒ kànle Zhōngguó diànyǐng.","ee":"Yesterday I watched a Chinese movie.","ec":"＿＿我看了中国电影。","pos":"noun","tiles":["昨天","我","看","了","中国","电影"]},{"id":"hsk3-00298","h":"坐","t":"坐","p":"zuò","e":"to sit; to take (a bus)","ez":"你坐在这儿喝茶吧。","ep":"Nǐ zuò zài zhèr hē chá ba.","ee":"Please sit here and have some tea.","ec":"你＿＿在这儿喝茶吧。","pos":"verb","tiles":["你","坐","在","这儿","喝","茶","吧"]},{"id":"hsk3-00299","h":"做","t":"做","p":"zuò","e":"to do; to make; to be","ez":"你昨天在做什么？","ep":"Nǐ zuótiān zài zuò shénme?","ee":"What were you doing yesterday?","ec":"你昨天在＿＿什么？","pos":"verb","tiles":["你","昨天","在","做","什么"]},{"id":"hsk3-00300","h":"做饭","t":"做飯","p":"zuò fàn","e":"to cook; to prepare a meal","ez":"今天晚上我来做饭。","ep":"Jīntiān wǎnshang wǒ lái zuòfàn.","ee":"I will cook dinner tonight.","ec":"今天晚上我来＿＿。","pos":"","tiles":["今天","晚上","我","来","做饭"]}];
-const DECK2 = [{"id":"hsk2-l01-01","h":"就","p":"jiù","e":"exactly; precisely","t":"就","ez":"他一回家就开始做饭。","ep":"Tā yì huí jiā jiù kāishǐ zuòfàn.","ee":"As soon as he gets home, he starts cooking.","ec":"他一回家＿＿开始做饭。","pos":"adverb","tiles":["他","一","回","家","就","开始","做饭"]},{"id":"hsk2-l01-02","h":"给","p":"gěi","e":"(used to introduce the recipient of an action) to; for","t":"給","ez":"他给我一本书。","ep":"Tā gěi wǒ yì běn shū.","ee":"He gave me a book.","ec":"他＿＿我一本书。","pos":"verb","tiles":["他","给","我","一","本","书"]},{"id":"hsk2-l01-03","h":"让","p":"ràng","e":"let; allow","t":"讓","ez":"妈妈让我去买牛奶。","ep":"Māma ràng wǒ qù mǎi niúnǎi.","ee":"Mom asked me to go buy milk.","ec":"妈妈＿＿我去买牛奶。","pos":"verb","tiles":["妈妈","让","我","去","买","牛奶"]},{"id":"hsk2-l01-04","h":"接","p":"jiē","e":"meet; welcome; receive","t":"接","ez":"我在车站接你。","ep":"Wǒ zài chēzhàn jiē nǐ.","ee":"I'll meet you at the station.","ec":"我在车站＿＿你。","pos":"verb","tiles":["我","在","车站","接","你"]},{"id":"hsk2-l01-05","h":"次","p":"cì","e":"(indicating how many times or which time something happens) time; occurrence","t":"次","ez":"我去过中国两次。","ep":"Wǒ qùguo Zhōngguó liǎng cì.","ee":"I have been to China twice.","ec":"我去过中国两＿＿。","pos":"classifier","tiles":["我","去","过","中国","两","次"]},{"id":"hsk2-l01-06","h":"旅游","p":"lǚ yóu","e":"travel; make a tour","t":"旅遊","ez":"我喜欢去中国旅游。","ep":"Wǒ xǐhuan qù Zhōngguó lǚyóu.","ee":"I like traveling in China.","ec":"我喜欢去中国＿＿。","pos":"verb","tiles":["我","喜欢","去","中国","旅游"]},{"id":"hsk2-l01-07","h":"帮忙","p":"bāng máng","e":"help","t":"幫忙","ez":"电脑坏了，快来帮忙！","ep":"Diànnǎo huài le, kuài lái bāngmáng!","ee":"The computer broke; come and help!","ec":"电脑坏了，快来＿＿！","pos":"verb","tiles":["电脑","坏","了","快","来","帮忙"]},{"id":"hsk2-l01-08","h":"不好意思","p":"bù hǎo yì si","e":"find it embarrassing (to do sth)","t":"不好意思","ez":"不好意思，我来晚了。","ep":"Bù hǎoyìsi, wǒ lái wǎn le.","ee":"Sorry, I'm late.","ec":"＿＿，我来晚了。","pos":"adjective","tiles":["不好意思","我","来","晚","了"]},{"id":"hsk2-l01-09","h":"已经","p":"yǐ jīng","e":"already","t":"已經","ez":"他已经是大学生了。","ep":"Tā yǐjīng shì dàxuéshēng le.","ee":"He is already a university student.","ec":"他＿＿是大学生了。","pos":"adverb","tiles":["他","已经","是","大学生","了"]},{"id":"hsk2-l01-10","h":"那","p":"nà","e":"then","t":"那","ez":"那个人是我哥哥。","ep":"Nà gè rén shì wǒ gēge.","ee":"That person is my older brother.","ec":"＿＿个人是我哥哥。","pos":"pronoun","tiles":["那个","人","是","我","哥哥"]},{"id":"hsk2-l01-11","h":"介绍","p":"jiè shào","e":"introduce","t":"介紹","ez":"我给你们介绍我的朋友。","ep":"Wǒ gěi nǐmen jièshào wǒ de péngyou.","ee":"Let me introduce my friend to you.","ec":"我给你们＿＿我的朋友。","pos":"verb","tiles":["我","给","你们","介绍","我","的","朋友"]},{"id":"hsk2-l01-12","h":"有时","p":"yǒu shí","e":"sometimes","t":"有時","ez":"星期天我有时去书店。","ep":"Xīngqītiān wǒ yǒushí qù shūdiàn.","ee":"On Sundays I sometimes go to the bookstore.","ec":"星期天我＿＿去书店。","pos":"adverb","tiles":["星期天","我","有时","去","书店"]},{"id":"hsk2-l01-13","h":"懂","p":"dǒng","e":"understand; know","t":"懂","ez":"他说的汉语我都懂。","ep":"Tā shuō de Hànyǔ wǒ dōu dǒng.","ee":"I understand all the Chinese he speaks.","ec":"他说的汉语我都＿＿。","pos":"verb","tiles":["他","说","的","汉语","我","都","懂"]},{"id":"hsk2-l01-14","h":"意思","p":"yì si","e":"meaning; idea","t":"意思","ez":"这个词是什么意思？","ep":"Zhège cí shì shénme yìsi?","ee":"What does this word mean?","ec":"这个词是什么＿＿？","pos":"noun","tiles":["这个","词","是","什么","意思"]},{"id":"hsk2-l02-01","h":"公交车","p":"gōng jiāo chē","e":"bus","t":"公交車","ez":"我坐公交车去上班。","ep":"Wǒ zuò gōngjiāochē qù shàngbān.","ee":"I take the bus to work.","ec":"我坐＿＿去上班。","pos":"noun","tiles":["我","坐","公交车","去","上班"]},{"id":"hsk2-l02-02","h":"但","p":"dàn","e":"but; yet","t":"但","ez":"他病了，但还来上课。","ep":"Tā bìng le, dàn hái lái shàngkè.","ee":"He was ill, but he still came to class.","ec":"他病了，＿＿还来上课。","pos":"conjunction","tiles":["他","病","了","但","还","来","上课"]},{"id":"hsk2-l02-03","h":"车站","p":"chē zhàn","e":"stop; station","t":"車站","ez":"我在车站等妈妈。","ep":"Wǒ zài chēzhàn děng māma.","ee":"I am waiting for Mom at the station.","ec":"我在＿＿等妈妈。","pos":"noun","tiles":["我","在","车站","等","妈妈"]},{"id":"hsk2-l02-04","h":"远","p":"yuǎn","e":"far away","t":"遠","ez":"中国离这里很远。","ep":"Zhōngguó lí zhèlǐ hěn yuǎn.","ee":"China is very far from here.","ec":"中国离这里很＿＿。","pos":"adjective","tiles":["中国","离","这里","很","远"]},{"id":"hsk2-l02-05","h":"打车","p":"dǎ chē","e":"take/hail a taxi","t":"打車","ez":"车站很近，我们打车吧。","ep":"Chēzhàn hěn jìn, wǒmen dǎchē ba.","ee":"The station is close; let's take a taxi.","ec":"车站很近，我们＿＿吧。","pos":"verb","tiles":["车站","很","近","我们","打车","吧"]},{"id":"hsk2-l02-06","h":"还是","p":"hái shi","e":"had better","t":"還是","ez":"你喝茶还是喝咖啡？","ep":"Nǐ hē chá háishi hē kāfēi?","ee":"Would you like tea or coffee?","ec":"你喝茶＿＿喝咖啡？","pos":"adverb/conjunction","tiles":["你","喝","茶","还是","喝","咖啡"]},{"id":"hsk2-l02-07","h":"啊","p":"a","e":"used at the end of a sentence to express appreciation, agreement, etc.","t":"啊","ez":"你妹妹真高啊！","ep":"Nǐ mèimei zhēn gāo a!","ee":"Your younger sister is really tall!","ec":"你妹妹真高＿＿！","pos":"particle","tiles":["你","妹妹","真","高","啊"]},{"id":"hsk2-l02-08","h":"万","p":"wàn","e":"ten thousand","t":"萬","ez":"这个大学有两万个学生。","ep":"Zhège dàxué yǒu liǎng wàn gè xuéshēng.","ee":"This university has twenty thousand students.","ec":"这个大学有两＿＿个学生。","pos":"numeral","tiles":["这个","大学","有","两","万","个","学生"]},{"id":"hsk2-l02-09","h":"名","p":"míng","e":"used for people; place in a competition; name","t":"名","ez":"这次考试我得了第一名。","ep":"Zhè cì kǎoshì wǒ déle dì yī míng.","ee":"I came first in this exam.","ec":"这次考试我得了第一＿＿。","pos":"noun/classifier","tiles":["这","次","考试","我","得","了","第","一","名"]},{"id":"hsk2-l02-10","h":"网上","p":"wǎng shang","e":"online","t":"網上","ez":"我在网上买了这本书。","ep":"Wǒ zài wǎngshang mǎile zhè běn shū.","ee":"I bought this book online.","ec":"我在＿＿买了这本书。","pos":"noun","tiles":["我","在","网上","买","了","这","本","书"]},{"id":"hsk2-l02-11","h":"外国","p":"wài guó","e":"foreign country","t":"外國","ez":"我想去外国学习汉语。","ep":"Wǒ xiǎng qù wàiguó xuéxí Hànyǔ.","ee":"I want to go abroad to study Chinese.","ec":"我想去＿＿学习汉语。","pos":"noun","tiles":["我","想","去","外国","学习","汉语"]},{"id":"hsk2-l02-12","h":"间","p":"jiān","e":"used of smallest units of housing","t":"間","ez":"两间教室都很大。","ep":"Liǎng jiān jiàoshì dōu hěn dà.","ee":"Both classrooms are very big.","ec":"两＿＿教室都很大。","pos":"classifier","tiles":["两","间","教室","都","很","大"]},{"id":"hsk2-l02-13","h":"教室","p":"jiào shì","e":"classroom","t":"教室","ez":"教室里有二十个学生。","ep":"Jiàoshì lǐ yǒu èrshí gè xuéshēng.","ee":"There are twenty students in the classroom.","ec":"＿＿里有二十个学生。","pos":"noun","tiles":["教室","里","有","二","十","个","学生"]},{"id":"hsk2-l02-14","h":"票","p":"piào","e":"ticket","t":"票","ez":"电影票很便宜。","ep":"Diànyǐngpiào hěn piányi.","ee":"Movie tickets are cheap.","ec":"电影＿＿很便宜。","pos":"noun","tiles":["电影","票","很","便宜"]},{"id":"hsk2-l02-15","h":"别","p":"bié","e":"don&#x27;t; had better not","t":"別","ez":"上课别玩手机。","ep":"Shàngkè bié wán shǒujī.","ee":"Don't play with your phone in class.","ec":"上课＿＿玩手机。","pos":"adverb","tiles":["上课","别","玩","手机"]},{"id":"hsk2-l02-16","h":"过来","p":"guò lái","e":"come here","t":"過來","ez":"妈妈叫我过来吃饭。","ep":"Māma jiào wǒ guòlái chīfàn.","ee":"Mom called me over to eat.","ec":"妈妈叫我＿＿吃饭。","pos":"verb","tiles":["妈妈","叫","我","过来","吃","饭"]},{"id":"hsk2-l03-01","h":"回来","p":"huí lái","e":"come back","t":"回來","ez":"爸爸晚上九点回来。","ep":"Bàba wǎnshang jiǔ diǎn huílái.","ee":"Dad comes back at nine in the evening.","ec":"爸爸晚上九点＿＿。","pos":"verb","tiles":["爸爸","晚上","九","点","回来"]},{"id":"hsk2-l03-02","h":"这么","p":"zhè me","e":"so","t":"這麼","ez":"今天这么冷，多穿衣服。","ep":"Jīntiān zhème lěng, duō chuān yīfu.","ee":"It's so cold today; wear more clothes.","ec":"今天＿＿冷，多穿衣服。","pos":"pronoun","tiles":["今天","这么","冷","多","穿","衣服"]},{"id":"hsk2-l03-03","h":"完","p":"wán","e":"end; complete","t":"完","ez":"他看完电影就回家了。","ep":"Tā kànwán diànyǐng jiù huí jiā le.","ee":"He went home as soon as the movie was over.","ec":"他看＿＿电影就回家了。","pos":"verb","tiles":["他","看","完","电影","就","回","家","了"]},{"id":"hsk2-l03-04","h":"一起","p":"yì qǐ","e":"together","t":"一起","ez":"我们一起去跑步吧。","ep":"Wǒmen yìqǐ qù pǎobù ba.","ee":"Let's go running together.","ec":"我们＿＿去跑步吧。","pos":"adverb","tiles":["我们","一起","去","跑步","吧"]},{"id":"hsk2-l03-05","h":"出去","p":"chū qù","e":"go/get out","t":"出去","ez":"外面很冷，别出去。","ep":"Wàimiàn hěn lěng, bié chūqù.","ee":"It's cold outside; don't go out.","ec":"外面很冷，别＿＿。","pos":"verb","tiles":["外面","很","冷","别","出去"]},{"id":"hsk2-l03-06","h":"洗","p":"xǐ","e":"wash","t":"洗","ez":"妈妈在洗衣服。","ep":"Māma zài xǐ yīfu.","ee":"Mom is washing clothes.","ec":"妈妈在＿＿衣服。","pos":"verb","tiles":["妈妈","在","洗","衣服"]},{"id":"hsk2-l03-07","h":"自己","p":"zì jǐ","e":"oneself","t":"自己","ez":"我自己会做饭。","ep":"Wǒ zìjǐ huì zuòfàn.","ee":"I can cook by myself.","ec":"我＿＿会做饭。","pos":"pronoun","tiles":["我","自己","会","做饭"]},{"id":"hsk2-l03-08","h":"拿","p":"ná","e":"take; hold","t":"拿","ez":"请帮我拿一下包。","ep":"Qǐng bāng wǒ ná yíxià bāo.","ee":"Please hold my bag for a moment.","ec":"请帮我＿＿一下包。","pos":"verb","tiles":["请","帮","我","拿","一下","包"]},{"id":"hsk2-l03-09","h":"手","p":"shǒu","e":"hand","t":"手","ez":"吃饭前请洗手。","ep":"Chīfàn qián qǐng xǐshǒu.","ee":"Please wash your hands before eating.","ec":"吃饭前请洗＿＿。","pos":"noun","tiles":["吃","饭","前","请","洗","手"]},{"id":"hsk2-l03-10","h":"为什么","p":"wèi shén me","e":"why","t":"爲什麼","ez":"你为什么学汉语？","ep":"Nǐ wèishénme xué Hànyǔ?","ee":"Why are you learning Chinese?","ec":"你＿＿学汉语？","pos":"pronoun","tiles":["你","为什么","学","汉语"]},{"id":"hsk2-l03-11","h":"不错","p":"bú cuò","e":"not bad; pretty good","t":"不錯","ez":"你的汉语很不错。","ep":"Nǐ de Hànyǔ hěn búcuò.","ee":"Your Chinese is pretty good.","ec":"你的汉语很＿＿。","pos":"adjective","tiles":["你","的","汉语","很","不错"]},{"id":"hsk2-l03-12","h":"送","p":"sòng","e":"accompany sb to his destination; give (as a gift)","t":"送","ez":"我送妹妹去学校。","ep":"Wǒ sòng mèimei qù xuéxiào.","ee":"I walk my younger sister to school.","ec":"我＿＿妹妹去学校。","pos":"verb","tiles":["我","送","妹妹","去","学校"]},{"id":"hsk2-l03-13","h":"回去","p":"huí qù","e":"return; go back","t":"回去","ez":"你今天几点回去？","ep":"Nǐ jīntiān jǐ diǎn huíqù?","ee":"What time are you going back today?","ec":"你今天几点＿＿？","pos":"verb","tiles":["你","今天","几","点","回去"]},{"id":"hsk2-l03-14","h":"每","p":"měi","e":"each; every","t":"每","ez":"每人买一本汉语书。","ep":"Měi rén mǎi yì běn Hànyǔ shū.","ee":"Everyone buys a Chinese textbook.","ec":"＿＿人买一本汉语书。","pos":"pronoun","tiles":["每","人","买","一","本","汉语","书"]},{"id":"hsk2-l03-15","h":"累","p":"lèi","e":"tired; weary","t":"累","ez":"工作了一天，我很累。","ep":"Gōngzuòle yì tiān, wǒ hěn lèi.","ee":"After working all day, I am very tired.","ec":"工作了一天，我很＿＿。","pos":"adjective/verb","tiles":["工作","了","一","天","我","很","累"]}];
+const DECK2 = [
+ {
+  "id": "hsk2-l01-01",
+  "h": "就",
+  "p": "jiù",
+  "e": "exactly; precisely",
+  "t": "就",
+  "ez": "他一回家就开始做饭。",
+  "ep": "Tā yì huí jiā jiù kāishǐ zuòfàn.",
+  "ee": "As soon as he gets home, he starts cooking.",
+  "ec": "他一回家＿＿开始做饭。",
+  "pos": "adverb",
+  "tiles": [
+   "他",
+   "一",
+   "回",
+   "家",
+   "就",
+   "开始",
+   "做饭"
+  ]
+ },
+ {
+  "id": "hsk2-l01-02",
+  "h": "给",
+  "p": "gěi",
+  "e": "(used to introduce the recipient of an action) to; for",
+  "t": "給",
+  "ez": "他给我一本书。",
+  "ep": "Tā gěi wǒ yì běn shū.",
+  "ee": "He gave me a book.",
+  "ec": "他＿＿我一本书。",
+  "pos": "verb",
+  "tiles": [
+   "他",
+   "给",
+   "我",
+   "一",
+   "本",
+   "书"
+  ]
+ },
+ {
+  "id": "hsk2-l01-03",
+  "h": "让",
+  "p": "ràng",
+  "e": "let; allow",
+  "t": "讓",
+  "ez": "妈妈让我去买牛奶。",
+  "ep": "Māma ràng wǒ qù mǎi niúnǎi.",
+  "ee": "Mom asked me to go buy milk.",
+  "ec": "妈妈＿＿我去买牛奶。",
+  "pos": "verb",
+  "tiles": [
+   "妈妈",
+   "让",
+   "我",
+   "去",
+   "买",
+   "牛奶"
+  ]
+ },
+ {
+  "id": "hsk2-l01-04",
+  "h": "接",
+  "p": "jiē",
+  "e": "meet; welcome; receive",
+  "t": "接",
+  "ez": "我在车站接你。",
+  "ep": "Wǒ zài chēzhàn jiē nǐ.",
+  "ee": "I'll meet you at the station.",
+  "ec": "我在车站＿＿你。",
+  "pos": "verb",
+  "tiles": [
+   "我",
+   "在",
+   "车站",
+   "接",
+   "你"
+  ]
+ },
+ {
+  "id": "hsk2-l01-05",
+  "h": "次",
+  "p": "cì",
+  "e": "(indicating how many times or which time something happens) time; occurrence",
+  "t": "次",
+  "ez": "我去过中国两次。",
+  "ep": "Wǒ qùguo Zhōngguó liǎng cì.",
+  "ee": "I have been to China twice.",
+  "ec": "我去过中国两＿＿。",
+  "pos": "classifier",
+  "tiles": [
+   "我",
+   "去",
+   "过",
+   "中国",
+   "两",
+   "次"
+  ]
+ },
+ {
+  "id": "hsk2-l01-06",
+  "h": "旅游",
+  "p": "lǚ yóu",
+  "e": "travel; make a tour",
+  "t": "旅遊",
+  "ez": "我喜欢去中国旅游。",
+  "ep": "Wǒ xǐhuan qù Zhōngguó lǚyóu.",
+  "ee": "I like traveling in China.",
+  "ec": "我喜欢去中国＿＿。",
+  "pos": "verb",
+  "tiles": [
+   "我",
+   "喜欢",
+   "去",
+   "中国",
+   "旅游"
+  ]
+ },
+ {
+  "id": "hsk2-l01-07",
+  "h": "帮忙",
+  "p": "bāng máng",
+  "e": "help",
+  "t": "幫忙",
+  "ez": "电脑坏了，快来帮忙！",
+  "ep": "Diànnǎo huài le, kuài lái bāngmáng!",
+  "ee": "The computer broke; come and help!",
+  "ec": "电脑坏了，快来＿＿！",
+  "pos": "verb",
+  "tiles": [
+   "电脑",
+   "坏",
+   "了",
+   "快",
+   "来",
+   "帮忙"
+  ]
+ },
+ {
+  "id": "hsk2-l01-08",
+  "h": "不好意思",
+  "p": "bù hǎo yì si",
+  "e": "find it embarrassing (to do sth)",
+  "t": "不好意思",
+  "ez": "不好意思，我来晚了。",
+  "ep": "Bù hǎoyìsi, wǒ lái wǎn le.",
+  "ee": "Sorry, I'm late.",
+  "ec": "＿＿，我来晚了。",
+  "pos": "adjective",
+  "tiles": [
+   "不好意思",
+   "我",
+   "来",
+   "晚",
+   "了"
+  ]
+ },
+ {
+  "id": "hsk2-l01-09",
+  "h": "已经",
+  "p": "yǐ jīng",
+  "e": "already",
+  "t": "已經",
+  "ez": "他已经是大学生了。",
+  "ep": "Tā yǐjīng shì dàxuéshēng le.",
+  "ee": "He is already a university student.",
+  "ec": "他＿＿是大学生了。",
+  "pos": "adverb",
+  "tiles": [
+   "他",
+   "已经",
+   "是",
+   "大学生",
+   "了"
+  ]
+ },
+ {
+  "id": "hsk2-l01-10",
+  "h": "那",
+  "p": "nà",
+  "e": "then",
+  "t": "那",
+  "ez": "那个人是我哥哥。",
+  "ep": "Nà gè rén shì wǒ gēge.",
+  "ee": "That person is my older brother.",
+  "ec": "＿＿个人是我哥哥。",
+  "pos": "pronoun",
+  "tiles": [
+   "那个",
+   "人",
+   "是",
+   "我",
+   "哥哥"
+  ]
+ },
+ {
+  "id": "hsk2-l01-11",
+  "h": "介绍",
+  "p": "jiè shào",
+  "e": "introduce",
+  "t": "介紹",
+  "ez": "我给你们介绍我的朋友。",
+  "ep": "Wǒ gěi nǐmen jièshào wǒ de péngyou.",
+  "ee": "Let me introduce my friend to you.",
+  "ec": "我给你们＿＿我的朋友。",
+  "pos": "verb",
+  "tiles": [
+   "我",
+   "给",
+   "你们",
+   "介绍",
+   "我",
+   "的",
+   "朋友"
+  ]
+ },
+ {
+  "id": "hsk2-l01-12",
+  "h": "有时",
+  "p": "yǒu shí",
+  "e": "sometimes",
+  "t": "有時",
+  "ez": "星期天我有时去书店。",
+  "ep": "Xīngqītiān wǒ yǒushí qù shūdiàn.",
+  "ee": "On Sundays I sometimes go to the bookstore.",
+  "ec": "星期天我＿＿去书店。",
+  "pos": "adverb",
+  "tiles": [
+   "星期天",
+   "我",
+   "有时",
+   "去",
+   "书店"
+  ]
+ },
+ {
+  "id": "hsk2-l01-13",
+  "h": "懂",
+  "p": "dǒng",
+  "e": "understand; know",
+  "t": "懂",
+  "ez": "他说的汉语我都懂。",
+  "ep": "Tā shuō de Hànyǔ wǒ dōu dǒng.",
+  "ee": "I understand all the Chinese he speaks.",
+  "ec": "他说的汉语我都＿＿。",
+  "pos": "verb",
+  "tiles": [
+   "他",
+   "说",
+   "的",
+   "汉语",
+   "我",
+   "都",
+   "懂"
+  ]
+ },
+ {
+  "id": "hsk2-l01-14",
+  "h": "意思",
+  "p": "yì si",
+  "e": "meaning; idea",
+  "t": "意思",
+  "ez": "这个词是什么意思？",
+  "ep": "Zhège cí shì shénme yìsi?",
+  "ee": "What does this word mean?",
+  "ec": "这个词是什么＿＿？",
+  "pos": "noun",
+  "tiles": [
+   "这个",
+   "词",
+   "是",
+   "什么",
+   "意思"
+  ]
+ },
+ {
+  "id": "hsk2-l02-01",
+  "h": "公交车",
+  "p": "gōng jiāo chē",
+  "e": "bus",
+  "t": "公交車",
+  "ez": "我坐公交车去上班。",
+  "ep": "Wǒ zuò gōngjiāochē qù shàngbān.",
+  "ee": "I take the bus to work.",
+  "ec": "我坐＿＿去上班。",
+  "pos": "noun",
+  "tiles": [
+   "我",
+   "坐",
+   "公交车",
+   "去",
+   "上班"
+  ]
+ },
+ {
+  "id": "hsk2-l02-02",
+  "h": "但",
+  "p": "dàn",
+  "e": "but; yet",
+  "t": "但",
+  "ez": "他病了，但还来上课。",
+  "ep": "Tā bìng le, dàn hái lái shàngkè.",
+  "ee": "He was ill, but he still came to class.",
+  "ec": "他病了，＿＿还来上课。",
+  "pos": "conjunction",
+  "tiles": [
+   "他",
+   "病",
+   "了",
+   "但",
+   "还",
+   "来",
+   "上课"
+  ]
+ },
+ {
+  "id": "hsk2-l02-03",
+  "h": "车站",
+  "p": "chē zhàn",
+  "e": "stop; station",
+  "t": "車站",
+  "ez": "我在车站等妈妈。",
+  "ep": "Wǒ zài chēzhàn děng māma.",
+  "ee": "I am waiting for Mom at the station.",
+  "ec": "我在＿＿等妈妈。",
+  "pos": "noun",
+  "tiles": [
+   "我",
+   "在",
+   "车站",
+   "等",
+   "妈妈"
+  ]
+ },
+ {
+  "id": "hsk2-l02-04",
+  "h": "远",
+  "p": "yuǎn",
+  "e": "far away",
+  "t": "遠",
+  "ez": "中国离这里很远。",
+  "ep": "Zhōngguó lí zhèlǐ hěn yuǎn.",
+  "ee": "China is very far from here.",
+  "ec": "中国离这里很＿＿。",
+  "pos": "adjective",
+  "tiles": [
+   "中国",
+   "离",
+   "这里",
+   "很",
+   "远"
+  ]
+ },
+ {
+  "id": "hsk2-l02-05",
+  "h": "打车",
+  "p": "dǎ chē",
+  "e": "take/hail a taxi",
+  "t": "打車",
+  "ez": "车站很近，我们打车吧。",
+  "ep": "Chēzhàn hěn jìn, wǒmen dǎchē ba.",
+  "ee": "The station is close; let's take a taxi.",
+  "ec": "车站很近，我们＿＿吧。",
+  "pos": "verb",
+  "tiles": [
+   "车站",
+   "很",
+   "近",
+   "我们",
+   "打车",
+   "吧"
+  ]
+ },
+ {
+  "id": "hsk2-l02-06",
+  "h": "还是",
+  "p": "hái shi",
+  "e": "had better",
+  "t": "還是",
+  "ez": "你喝茶还是喝咖啡？",
+  "ep": "Nǐ hē chá háishi hē kāfēi?",
+  "ee": "Would you like tea or coffee?",
+  "ec": "你喝茶＿＿喝咖啡？",
+  "pos": "adverb/conjunction",
+  "tiles": [
+   "你",
+   "喝",
+   "茶",
+   "还是",
+   "喝",
+   "咖啡"
+  ]
+ },
+ {
+  "id": "hsk2-l02-07",
+  "h": "啊",
+  "p": "a",
+  "e": "used at the end of a sentence to express appreciation, agreement, etc.",
+  "t": "啊",
+  "ez": "你妹妹真高啊！",
+  "ep": "Nǐ mèimei zhēn gāo a!",
+  "ee": "Your younger sister is really tall!",
+  "ec": "你妹妹真高＿＿！",
+  "pos": "particle",
+  "tiles": [
+   "你",
+   "妹妹",
+   "真",
+   "高",
+   "啊"
+  ]
+ },
+ {
+  "id": "hsk2-l02-08",
+  "h": "万",
+  "p": "wàn",
+  "e": "ten thousand",
+  "t": "萬",
+  "ez": "这个大学有两万个学生。",
+  "ep": "Zhège dàxué yǒu liǎng wàn gè xuéshēng.",
+  "ee": "This university has twenty thousand students.",
+  "ec": "这个大学有两＿＿个学生。",
+  "pos": "numeral",
+  "tiles": [
+   "这个",
+   "大学",
+   "有",
+   "两",
+   "万",
+   "个",
+   "学生"
+  ]
+ },
+ {
+  "id": "hsk2-l02-09",
+  "h": "名",
+  "p": "míng",
+  "e": "used for people; place in a competition; name",
+  "t": "名",
+  "ez": "这次考试我得了第一名。",
+  "ep": "Zhè cì kǎoshì wǒ déle dì yī míng.",
+  "ee": "I came first in this exam.",
+  "ec": "这次考试我得了第一＿＿。",
+  "pos": "noun/classifier",
+  "tiles": [
+   "这",
+   "次",
+   "考试",
+   "我",
+   "得",
+   "了",
+   "第",
+   "一",
+   "名"
+  ]
+ },
+ {
+  "id": "hsk2-l02-10",
+  "h": "网上",
+  "p": "wǎng shang",
+  "e": "online",
+  "t": "網上",
+  "ez": "我在网上买了这本书。",
+  "ep": "Wǒ zài wǎngshang mǎile zhè běn shū.",
+  "ee": "I bought this book online.",
+  "ec": "我在＿＿买了这本书。",
+  "pos": "noun",
+  "tiles": [
+   "我",
+   "在",
+   "网上",
+   "买",
+   "了",
+   "这",
+   "本",
+   "书"
+  ]
+ },
+ {
+  "id": "hsk2-l02-11",
+  "h": "外国",
+  "p": "wài guó",
+  "e": "foreign country",
+  "t": "外國",
+  "ez": "我想去外国学习汉语。",
+  "ep": "Wǒ xiǎng qù wàiguó xuéxí Hànyǔ.",
+  "ee": "I want to go abroad to study Chinese.",
+  "ec": "我想去＿＿学习汉语。",
+  "pos": "noun",
+  "tiles": [
+   "我",
+   "想",
+   "去",
+   "外国",
+   "学习",
+   "汉语"
+  ]
+ },
+ {
+  "id": "hsk2-l02-12",
+  "h": "间",
+  "p": "jiān",
+  "e": "used of smallest units of housing",
+  "t": "間",
+  "ez": "两间教室都很大。",
+  "ep": "Liǎng jiān jiàoshì dōu hěn dà.",
+  "ee": "Both classrooms are very big.",
+  "ec": "两＿＿教室都很大。",
+  "pos": "classifier",
+  "tiles": [
+   "两",
+   "间",
+   "教室",
+   "都",
+   "很",
+   "大"
+  ]
+ },
+ {
+  "id": "hsk2-l02-13",
+  "h": "教室",
+  "p": "jiào shì",
+  "e": "classroom",
+  "t": "教室",
+  "ez": "教室里有二十个学生。",
+  "ep": "Jiàoshì lǐ yǒu èrshí gè xuéshēng.",
+  "ee": "There are twenty students in the classroom.",
+  "ec": "＿＿里有二十个学生。",
+  "pos": "noun",
+  "tiles": [
+   "教室",
+   "里",
+   "有",
+   "二",
+   "十",
+   "个",
+   "学生"
+  ]
+ },
+ {
+  "id": "hsk2-l02-14",
+  "h": "票",
+  "p": "piào",
+  "e": "ticket",
+  "t": "票",
+  "ez": "电影票很便宜。",
+  "ep": "Diànyǐngpiào hěn piányi.",
+  "ee": "Movie tickets are cheap.",
+  "ec": "电影＿＿很便宜。",
+  "pos": "noun",
+  "tiles": [
+   "电影",
+   "票",
+   "很",
+   "便宜"
+  ]
+ },
+ {
+  "id": "hsk2-l02-15",
+  "h": "别",
+  "p": "bié",
+  "e": "don&#x27;t; had better not",
+  "t": "別",
+  "ez": "上课别玩手机。",
+  "ep": "Shàngkè bié wán shǒujī.",
+  "ee": "Don't play with your phone in class.",
+  "ec": "上课＿＿玩手机。",
+  "pos": "adverb",
+  "tiles": [
+   "上课",
+   "别",
+   "玩",
+   "手机"
+  ]
+ },
+ {
+  "id": "hsk2-l02-16",
+  "h": "过来",
+  "p": "guò lái",
+  "e": "come here",
+  "t": "過來",
+  "ez": "妈妈叫我过来吃饭。",
+  "ep": "Māma jiào wǒ guòlái chīfàn.",
+  "ee": "Mom called me over to eat.",
+  "ec": "妈妈叫我＿＿吃饭。",
+  "pos": "verb",
+  "tiles": [
+   "妈妈",
+   "叫",
+   "我",
+   "过来",
+   "吃",
+   "饭"
+  ]
+ },
+ {
+  "id": "hsk2-l03-01",
+  "h": "回来",
+  "p": "huí lái",
+  "e": "come back",
+  "t": "回來",
+  "ez": "爸爸晚上九点回来。",
+  "ep": "Bàba wǎnshang jiǔ diǎn huílái.",
+  "ee": "Dad comes back at nine in the evening.",
+  "ec": "爸爸晚上九点＿＿。",
+  "pos": "verb",
+  "tiles": [
+   "爸爸",
+   "晚上",
+   "九",
+   "点",
+   "回来"
+  ]
+ },
+ {
+  "id": "hsk2-l03-02",
+  "h": "这么",
+  "p": "zhè me",
+  "e": "so",
+  "t": "這麼",
+  "ez": "今天这么冷，多穿衣服。",
+  "ep": "Jīntiān zhème lěng, duō chuān yīfu.",
+  "ee": "It's so cold today; wear more clothes.",
+  "ec": "今天＿＿冷，多穿衣服。",
+  "pos": "pronoun",
+  "tiles": [
+   "今天",
+   "这么",
+   "冷",
+   "多",
+   "穿",
+   "衣服"
+  ]
+ },
+ {
+  "id": "hsk2-l03-03",
+  "h": "完",
+  "p": "wán",
+  "e": "end; complete",
+  "t": "完",
+  "ez": "他看完电影就回家了。",
+  "ep": "Tā kànwán diànyǐng jiù huí jiā le.",
+  "ee": "He went home as soon as the movie was over.",
+  "ec": "他看＿＿电影就回家了。",
+  "pos": "verb",
+  "tiles": [
+   "他",
+   "看",
+   "完",
+   "电影",
+   "就",
+   "回",
+   "家",
+   "了"
+  ]
+ },
+ {
+  "id": "hsk2-l03-04",
+  "h": "一起",
+  "p": "yì qǐ",
+  "e": "together",
+  "t": "一起",
+  "ez": "我们一起去跑步吧。",
+  "ep": "Wǒmen yìqǐ qù pǎobù ba.",
+  "ee": "Let's go running together.",
+  "ec": "我们＿＿去跑步吧。",
+  "pos": "adverb",
+  "tiles": [
+   "我们",
+   "一起",
+   "去",
+   "跑步",
+   "吧"
+  ]
+ },
+ {
+  "id": "hsk2-l03-05",
+  "h": "出去",
+  "p": "chū qù",
+  "e": "go/get out",
+  "t": "出去",
+  "ez": "外面很冷，别出去。",
+  "ep": "Wàimiàn hěn lěng, bié chūqù.",
+  "ee": "It's cold outside; don't go out.",
+  "ec": "外面很冷，别＿＿。",
+  "pos": "verb",
+  "tiles": [
+   "外面",
+   "很",
+   "冷",
+   "别",
+   "出去"
+  ]
+ },
+ {
+  "id": "hsk2-l03-06",
+  "h": "洗",
+  "p": "xǐ",
+  "e": "wash",
+  "t": "洗",
+  "ez": "妈妈在洗衣服。",
+  "ep": "Māma zài xǐ yīfu.",
+  "ee": "Mom is washing clothes.",
+  "ec": "妈妈在＿＿衣服。",
+  "pos": "verb",
+  "tiles": [
+   "妈妈",
+   "在",
+   "洗",
+   "衣服"
+  ]
+ },
+ {
+  "id": "hsk2-l03-07",
+  "h": "自己",
+  "p": "zì jǐ",
+  "e": "oneself",
+  "t": "自己",
+  "ez": "我自己会做饭。",
+  "ep": "Wǒ zìjǐ huì zuòfàn.",
+  "ee": "I can cook by myself.",
+  "ec": "我＿＿会做饭。",
+  "pos": "pronoun",
+  "tiles": [
+   "我",
+   "自己",
+   "会",
+   "做饭"
+  ]
+ },
+ {
+  "id": "hsk2-l03-08",
+  "h": "拿",
+  "p": "ná",
+  "e": "take; hold",
+  "t": "拿",
+  "ez": "请帮我拿一下包。",
+  "ep": "Qǐng bāng wǒ ná yíxià bāo.",
+  "ee": "Please hold my bag for a moment.",
+  "ec": "请帮我＿＿一下包。",
+  "pos": "verb",
+  "tiles": [
+   "请",
+   "帮",
+   "我",
+   "拿",
+   "一下",
+   "包"
+  ]
+ },
+ {
+  "id": "hsk2-l03-09",
+  "h": "手",
+  "p": "shǒu",
+  "e": "hand",
+  "t": "手",
+  "ez": "吃饭前请洗手。",
+  "ep": "Chīfàn qián qǐng xǐshǒu.",
+  "ee": "Please wash your hands before eating.",
+  "ec": "吃饭前请洗＿＿。",
+  "pos": "noun",
+  "tiles": [
+   "吃",
+   "饭",
+   "前",
+   "请",
+   "洗",
+   "手"
+  ]
+ },
+ {
+  "id": "hsk2-l03-10",
+  "h": "为什么",
+  "p": "wèi shén me",
+  "e": "why",
+  "t": "爲什麼",
+  "ez": "你为什么学汉语？",
+  "ep": "Nǐ wèishénme xué Hànyǔ?",
+  "ee": "Why are you learning Chinese?",
+  "ec": "你＿＿学汉语？",
+  "pos": "pronoun",
+  "tiles": [
+   "你",
+   "为什么",
+   "学",
+   "汉语"
+  ]
+ },
+ {
+  "id": "hsk2-l03-11",
+  "h": "不错",
+  "p": "bú cuò",
+  "e": "not bad; pretty good",
+  "t": "不錯",
+  "ez": "你的汉语很不错。",
+  "ep": "Nǐ de Hànyǔ hěn búcuò.",
+  "ee": "Your Chinese is pretty good.",
+  "ec": "你的汉语很＿＿。",
+  "pos": "adjective",
+  "tiles": [
+   "你",
+   "的",
+   "汉语",
+   "很",
+   "不错"
+  ]
+ },
+ {
+  "id": "hsk2-l03-12",
+  "h": "送",
+  "p": "sòng",
+  "e": "accompany sb to his destination; give (as a gift)",
+  "t": "送",
+  "ez": "我送妹妹去学校。",
+  "ep": "Wǒ sòng mèimei qù xuéxiào.",
+  "ee": "I walk my younger sister to school.",
+  "ec": "我＿＿妹妹去学校。",
+  "pos": "verb",
+  "tiles": [
+   "我",
+   "送",
+   "妹妹",
+   "去",
+   "学校"
+  ]
+ },
+ {
+  "id": "hsk2-l03-13",
+  "h": "回去",
+  "p": "huí qù",
+  "e": "return; go back",
+  "t": "回去",
+  "ez": "你今天几点回去？",
+  "ep": "Nǐ jīntiān jǐ diǎn huíqù?",
+  "ee": "What time are you going back today?",
+  "ec": "你今天几点＿＿？",
+  "pos": "verb",
+  "tiles": [
+   "你",
+   "今天",
+   "几",
+   "点",
+   "回去"
+  ]
+ },
+ {
+  "id": "hsk2-l03-14",
+  "h": "每",
+  "p": "měi",
+  "e": "each; every",
+  "t": "每",
+  "ez": "每人买一本汉语书。",
+  "ep": "Měi rén mǎi yì běn Hànyǔ shū.",
+  "ee": "Everyone buys a Chinese textbook.",
+  "ec": "＿＿人买一本汉语书。",
+  "pos": "pronoun",
+  "tiles": [
+   "每",
+   "人",
+   "买",
+   "一",
+   "本",
+   "汉语",
+   "书"
+  ]
+ },
+ {
+  "id": "hsk2-l03-15",
+  "h": "累",
+  "p": "lèi",
+  "e": "tired; weary",
+  "t": "累",
+  "ez": "工作了一天，我很累。",
+  "ep": "Gōngzuòle yì tiān, wǒ hěn lèi.",
+  "ee": "After working all day, I am very tired.",
+  "ec": "工作了一天，我很＿＿。",
+  "pos": "adjective/verb",
+  "tiles": [
+   "工作",
+   "了",
+   "一",
+   "天",
+   "我",
+   "很",
+   "累"
+  ]
+ },
+ {
+  "id": "hsk2-l04-01",
+  "h": "过",
+  "p": "guo",
+  "e": "to cross; to celebrate (a festival); to exceed",
+  "t": "過",
+  "ez": "你去过商场吗？",
+  "ep": "nǐ qù guò shāng chǎng ma ？",
+  "ee": "Have you been to the department store?",
+  "ec": "你去＿＿商场吗？",
+  "pos": "part.",
+  "tiles": [
+   "你",
+   "去",
+   "过",
+   "商场",
+   "吗"
+  ]
+ },
+ {
+  "id": "hsk2-l04-02",
+  "h": "商场",
+  "p": "shāng chǎng",
+  "e": "shopping mall; department store",
+  "t": "商場",
+  "ez": "我们去商场买衣服。",
+  "ep": "Wǒmen qù shāngchǎng mǎi yīfu.",
+  "ee": "We go to the mall to buy clothes.",
+  "ec": "我们去＿＿买衣服。",
+  "pos": [
+   "noun"
+  ],
+  "tiles": [
+   "我们",
+   "去",
+   "商场",
+   "买",
+   "衣服"
+  ]
+ },
+ {
+  "id": "hsk2-l04-03",
+  "h": "进去",
+  "p": "jìn qù",
+  "e": "to go in",
+  "t": "進去",
+  "ez": "外面下雨了，快进去。",
+  "ep": "Wàimiàn xià yǔ le, kuài jìnqù.",
+  "ee": "It's raining outside; hurry inside.",
+  "ec": "外面下雨了，快＿＿。",
+  "pos": [
+   "verb"
+  ],
+  "tiles": [
+   "外",
+   "面",
+   "下雨",
+   "了",
+   "快",
+   "进去"
+  ]
+ },
+ {
+  "id": "hsk2-l04-04",
+  "h": "条",
+  "p": "tiáo",
+  "e": "measure for long thin things; item",
+  "t": "條",
+  "ez": "我买了两条裤子。",
+  "ep": "Wǒ mǎile liǎng tiáo kùzi.",
+  "ee": "I bought two pairs of trousers.",
+  "ec": "我买了两＿＿裤子。",
+  "pos": [
+   "classifier"
+  ],
+  "tiles": [
+   "我",
+   "买",
+   "了",
+   "两",
+   "条",
+   "裤子"
+  ]
+ },
+ {
+  "id": "hsk2-l04-05",
+  "h": "裤子",
+  "p": "kù zi",
+  "e": "trousers; pants",
+  "t": "褲子",
+  "ez": "我买了一条黑色裤子。",
+  "ep": "Wǒ mǎile yì tiáo hēisè kùzi.",
+  "ee": "I bought a pair of black trousers.",
+  "ec": "我买了一条黑色＿＿。",
+  "pos": [
+   "noun"
+  ],
+  "tiles": [
+   "我",
+   "买",
+   "了",
+   "一",
+   "条",
+   "黑色",
+   "裤子"
+  ]
+ },
+ {
+  "id": "hsk2-l04-06",
+  "h": "白色",
+  "p": "bái sè",
+  "e": "white (color)",
+  "t": "白色",
+  "ez": "我喜欢白色的衣服。",
+  "ep": "Wǒ xǐhuan báisè de yīfu.",
+  "ee": "I like white clothes.",
+  "ec": "我喜欢＿＿的衣服。",
+  "pos": [
+   "noun"
+  ],
+  "tiles": [
+   "我",
+   "喜欢",
+   "白色",
+   "的",
+   "衣服"
+  ]
+ },
+ {
+  "id": "hsk2-l04-07",
+  "h": "因为",
+  "p": "yīn wèi",
+  "e": "because; because of",
+  "t": "因為",
+  "ez": "因为下雨，我们没有去跑步。",
+  "ep": "Yīnwèi xià yǔ, wǒmen méiyǒu qù pǎobù.",
+  "ee": "We didn't go running because it rained.",
+  "ec": "＿＿下雨，我们没有去跑步。",
+  "pos": [
+   "preposition",
+   "conjunction"
+  ],
+  "tiles": [
+   "因为",
+   "下雨",
+   "我们",
+   "没有",
+   "去",
+   "跑",
+   "步"
+  ]
+ },
+ {
+  "id": "hsk2-l04-08",
+  "h": "试",
+  "p": "shì",
+  "e": "try",
+  "t": "試",
+  "ez": "你可以试试这条裤子。",
+  "ep": "nǐ kě yǐ shì shì zhè tiáo kù zi 。",
+  "ee": "You can try on these trousers.",
+  "ec": "你可以＿＿这条裤子。",
+  "pos": "v.",
+  "tiles": [
+   "你",
+   "可以",
+   "试",
+   "试",
+   "这",
+   "条",
+   "裤子"
+  ]
+ },
+ {
+  "id": "hsk2-l04-09",
+  "h": "红色",
+  "p": "hóng sè",
+  "e": "red (color)",
+  "t": "紅色",
+  "ez": "她的书包是红色的。",
+  "ep": "Tā de shūbāo shì hóngsè de.",
+  "ee": "Her schoolbag is red.",
+  "ec": "她的书包是＿＿的。",
+  "pos": [
+   "noun"
+  ],
+  "tiles": [
+   "她",
+   "的",
+   "书包",
+   "是",
+   "红色",
+   "的"
+  ]
+ },
+ {
+  "id": "hsk2-l04-10",
+  "h": "所以",
+  "p": "suǒ yǐ",
+  "e": "so; therefore",
+  "t": "所以",
+  "ez": "下雨了，所以我在家看书。",
+  "ep": "Xià yǔ le, suǒyǐ wǒ zài jiā kàn shū.",
+  "ee": "It's raining, so I am reading at home.",
+  "ec": "下雨了，＿＿我在家看书。",
+  "pos": [
+   "conjunction"
+  ],
+  "tiles": [
+   "下雨",
+   "了",
+   "所以",
+   "我",
+   "在",
+   "家",
+   "看",
+   "书"
+  ]
+ },
+ {
+  "id": "hsk2-l04-11",
+  "h": "书包",
+  "p": "shū bāo",
+  "e": "schoolbag; backpack",
+  "t": "書包",
+  "ez": "我的书包很新。",
+  "ep": "Wǒ de shūbāo hěn xīn.",
+  "ee": "My schoolbag is very new.",
+  "ec": "我的＿＿很新。",
+  "pos": [
+   "noun"
+  ],
+  "tiles": [
+   "我",
+   "的",
+   "书包",
+   "很",
+   "新"
+  ]
+ },
+ {
+  "id": "hsk2-l04-12",
+  "h": "过去",
+  "p": "guò qù",
+  "e": "to pass (by); (of time) to go by",
+  "t": "過去",
+  "ez": "两个星期很快过去了。",
+  "ep": "Liǎng ge xīngqī hěn kuài guòqù le.",
+  "ee": "Two weeks went by very quickly.",
+  "ec": "两个星期很快＿＿了。",
+  "pos": [
+   "verb"
+  ],
+  "tiles": [
+   "两",
+   "个",
+   "星期",
+   "很",
+   "快",
+   "过去",
+   "了"
+  ]
+ },
+ {
+  "id": "hsk2-l04-13",
+  "h": "绿色",
+  "p": "lǜ sè",
+  "e": "green (color)",
+  "t": "綠色",
+  "ez": "她穿绿色的衣服。",
+  "ep": "Tā chuān lǜsè de yīfu.",
+  "ee": "She is wearing green clothes.",
+  "ec": "她穿＿＿的衣服。",
+  "pos": [
+   "noun"
+  ],
+  "tiles": [
+   "她",
+   "穿",
+   "绿色",
+   "的",
+   "衣服"
+  ]
+ },
+ {
+  "id": "hsk2-l04-14",
+  "h": "黑色",
+  "p": "hēi sè",
+  "e": "black (color)",
+  "t": "黑色",
+  "ez": "他穿黑色的裤子。",
+  "ep": "Tā chuān hēisè de kùzi.",
+  "ee": "He is wearing black trousers.",
+  "ec": "他穿＿＿的裤子。",
+  "pos": [
+   "noun"
+  ],
+  "tiles": [
+   "他",
+   "穿",
+   "黑色",
+   "的",
+   "裤子"
+  ]
+ },
+ {
+  "id": "hsk2-l04-15",
+  "h": "更",
+  "p": "gèng",
+  "e": "more; still/even more",
+  "t": "更",
+  "ez": "这件比那件更便宜。",
+  "ep": "zhè jiàn bǐ nà jiàn gèng pián yi 。",
+  "ee": "This one is even cheaper than that one.",
+  "ec": "这件比那件＿＿便宜。",
+  "pos": "adv.",
+  "tiles": [
+   "这",
+   "件",
+   "比",
+   "那",
+   "件",
+   "更",
+   "便宜"
+  ]
+ },
+ {
+  "id": "hsk2-l04-16",
+  "h": "颜色",
+  "p": "yán sè",
+  "e": "color",
+  "t": "顏色",
+  "ez": "这是什么颜色？",
+  "ep": "Zhè shì shénme yánsè?",
+  "ee": "What color is this?",
+  "ec": "这是什么＿＿？",
+  "pos": [
+   "noun"
+  ],
+  "tiles": [
+   "这",
+   "是",
+   "什么",
+   "颜色"
+  ]
+ }
+];
 const G1 = [{"id": "g1-l02-p1", "l": 2, "name": "汉语的基本语序", "nameEn": "Basic Word Order", "ex": "汉语的基本语序是：主语+谓语+宾语（我叫陈天中）。", "exEn": "Chinese word order is Subject + Verb + Object.", "items": [{"q": "我＿陈天中。", "a": "叫", "en": "My name is Chen Tianzhong.", "ap": "jiào"}, {"q": "他是＿。", "a": "学生", "en": "He is a student.", "ap": "xué shēng"}, {"q": "你＿什么名字？", "a": "叫", "en": "What's your name?", "ap": "jiào"}], "examples": [{"zh": "我叫白家月。", "en": "My name is Bai Jiayue.", "py": "wǒ jiào bái jiā yuè 。"}, {"zh": "我是学生。", "en": "I'm a student.", "py": "wǒ shì xué shēng 。"}, {"zh": "你叫什么名字？", "en": "What's your name?", "py": "nǐ jiào shén me míng zì ？"}]}, {"id": "g1-l03-p1", "l": 3, "name": "“是”字句", "nameEn": "“是”Sentence", "ex": "“是”表示人或事物等同什么或属于什么，否定用“不是”。", "exEn": "是 says what somebody/something equals or belongs to; negative = 不是.", "items": [{"q": "她＿中文老师。", "a": "是", "en": "She is a Chinese teacher.", "ap": "shì"}, {"q": "我不＿法国人。", "a": "是", "en": "I'm not French.", "ap": "shì"}, {"q": "他＿我哥哥。", "a": "是", "en": "He's my older brother.", "ap": "shì"}], "examples": [{"zh": "我是法国人。", "en": "I'm French.", "py": "wǒ shì fǎ guó rén 。"}, {"zh": "她是中文老师。", "en": "She's a Chinese teacher.", "py": "tā shì zhōng wén lǎo shī 。"}, {"zh": "我老师不是法国人。", "en": "My teacher isn't French.", "py": "wǒ lǎo shī bú shì fǎ guó rén 。"}]}, {"id": "g1-l03-p2", "l": 3, "name": "结构助词“的”", "nameEn": "Structural Particle 的", "ex": "“的”用在定语和中心语之间，表示领属关系（你的名字）。", "exEn": "的 links a modifier to the noun to show possession: your name.", "items": [{"q": "你＿名字是什么？", "a": "的", "en": "What's your name?", "ap": "de"}, {"q": "白家月＿中文老师。", "a": "的", "en": "Bai Jiayue's Chinese teacher.", "ap": "de"}, {"q": "这是我＿书。", "a": "的", "en": "This is my book.", "ap": "de"}], "examples": [{"zh": "白家月的中文老师", "en": "Bai Jiayue's Chinese teacher", "py": "bái jiā yuè de zhōng wén lǎo shī"}, {"zh": "你的名字", "en": "Your name", "py": "nǐ de míng zì"}, {"zh": "我的手机在桌子上。", "en": "My phone is on the table.", "py": "wǒ de shǒu jī zài zhuō zi shàng 。"}]}, {"id": "g1-l03-p3", "l": 3, "name": "用“吗”的是非问句", "nameEn": "Yes-No Question with 吗", "ex": "“吗”放在句尾表示疑问，回答“是/不是”或“有/没有”。", "exEn": "Put 吗 at the end for a yes/no question.", "items": [{"q": "你是学生＿？", "a": "吗", "en": "Are you a student?", "ap": "ma"}, {"q": "你有姐姐＿？", "a": "吗", "en": "Do you have an older sister?", "ap": "ma"}, {"q": "他会做饭＿？", "a": "吗", "en": "Can he cook?", "ap": "ma"}], "examples": [{"zh": "你是法国人吗？", "en": "Are you French?", "py": "nǐ shì fǎ guó rén ma ？"}, {"zh": "你有哥哥吗？", "en": "Do you have an older brother?", "py": "nǐ yǒu gē gē ma ？"}, {"zh": "今天星期一吗？", "en": "Is it Monday today?", "py": "jīn tiān xīng qī yī ma ？"}]}, {"id": "g1-l04-p1", "l": 4, "name": "“有”字句(1)", "nameEn": "“有”Sentence (1)", "ex": "“有”表示领有，否定形式是“没/没有”。", "exEn": "有 = have/possess; negative = 没(有).", "items": [{"q": "她＿二十个学生。", "a": "有", "en": "She has twenty students.", "ap": "yǒu"}, {"q": "我＿姐姐。", "a": "没有", "en": "I don't have an older sister.", "ap": "méi yǒu"}, {"q": "他有很多＿。", "a": "书", "en": "He has a lot of books.", "ap": "shū"}], "examples": [{"zh": "她有二十个学生。", "en": "She has twenty students.", "py": "tā yǒu èr shí gè xué shēng 。"}, {"zh": "我没有姐姐。", "en": "I don't have an older sister.", "py": "wǒ méi yǒu jiě jiě 。"}, {"zh": "你有几个哥哥？", "en": "How many older brothers do you have?", "py": "nǐ yǒu jǐ gè gē gē ？"}]}, {"id": "g1-l04-p2", "l": 4, "name": "数字的表达", "nameEn": "Expression of Numbers", "ex": "数字100以上：一百、二百零八、一千五百二十八；量词前用“两”，序数用“二”。", "exEn": "Numbers 100+: 一百, 二百零八; use 两 before measure words, 二 in ordinals.", "items": [{"q": "我有＿个姐姐。", "a": "两", "en": "I have two older sisters.", "ap": "liǎng"}, {"q": "他是第＿。", "a": "二", "en": "He's number two (second).", "ap": "èr"}, {"q": "我有＿百块钱。", "a": "三", "en": "I have three hundred yuan.", "ap": "sān"}], "examples": [{"zh": "一百二十二", "en": "122", "py": "yì bǎi èr shí èr"}, {"zh": "两口人", "en": "two people (in a family)", "py": "liǎng kǒu rén"}, {"zh": "第二", "en": "second", "py": "dì èr"}]}, {"id": "g1-l04-p3", "l": 4, "name": "语气助词“呢”(1)", "nameEn": "Modal Particle 呢 (1)", "ex": "“A……，B呢？”用在句尾，询问上文提到的情况。", "exEn": "A…, B呢？ asks about the same thing for B.", "items": [{"q": "我有两个哥哥，你＿？", "a": "呢", "en": "I have two older brothers — and you?", "ap": "ne"}, {"q": "我叫白家月，你＿？", "a": "呢", "en": "My name is Bai Jiayue — and yours?", "ap": "ne"}, {"q": "我是中国人，你＿？", "a": "呢", "en": "I'm Chinese — and you?", "ap": "ne"}], "examples": [{"zh": "我有两个哥哥，你呢？", "en": "I have two older brothers — and you?", "py": "wǒ yǒu liǎng gè gē gē ， nǐ ne ？"}, {"zh": "我叫白家月，你呢？", "en": "My name is Bai Jiayue — and yours?", "py": "wǒ jiào bái jiā yuè ， nǐ ne ？"}, {"zh": "我喜欢喝茶，你呢？", "en": "I like drinking tea — and you?", "py": "wǒ xǐ huān hē chá ， nǐ ne ？"}]}, {"id": "g1-l04-p4", "l": 4, "name": "名量词和名量结构", "nameEn": "Nominal Measure Words", "ex": "数词后一般要带量词：口（人）、个、本；结构是“数词+量词+（名词）”。", "exEn": "Numerals take a measure word: 三口人, 两个哥哥, 两本书.", "items": [{"q": "我家有三＿人。", "a": "口", "en": "There are three people in my family.", "ap": "kǒu"}, {"q": "桌子上有两＿书。", "a": "本", "en": "There are two books on the table.", "ap": "běn"}, {"q": "他有三＿哥哥。", "a": "个", "en": "He has three older brothers.", "ap": "gè"}], "examples": [{"zh": "四口人", "en": "four people", "py": "sì kǒu rén"}, {"zh": "两个哥哥", "en": "two older brothers", "py": "liǎng gè gē gē"}, {"zh": "两本书", "en": "two books", "py": "liǎng běn shū"}]}, {"id": "g1-l05-p1", "l": 5, "name": "时间的表达(1)", "nameEn": "Expression of Time (1)", "ex": "日期、星期的顺序：年→月→日/号→星期。", "exEn": "Date order: year → month → day → day of the week.", "items": [{"q": "1992年5月16日，＿期六。", "a": "星", "en": "May 16, 1992 — Saturday.", "ap": "xīng"}, {"q": "今天是5月22＿。", "a": "号", "en": "Today is May 22.", "ap": "hào"}, {"q": "明天＿期天。", "a": "星", "en": "Tomorrow is Sunday.", "ap": "xīng"}], "examples": [{"zh": "今天9月8号。", "en": "Today is September 8.", "py": "jīn tiān 9 yuè 8 hào 。"}, {"zh": "明天是星期天。", "en": "Tomorrow is Sunday.", "py": "míng tiān shì xīng qī tiān 。"}, {"zh": "2024年10月22号，星期二。", "en": "Tuesday, October 22, 2024.", "py": "2 0 2 4 nián 1 0 yuè 2 2 hào ， xīng qī èr 。"}]}, {"id": "g1-l05-p2", "l": 5, "name": "名词谓语句", "nameEn": "Nominal-Predicate Sentences", "ex": "谓语只是名词或名词性成分，常用来说时间、日期、年龄。", "exEn": "The predicate is just a noun — for time, date, age.", "items": [{"q": "我今年二十＿。", "a": "岁", "en": "I'm twenty this year.", "ap": "suì"}, {"q": "今天星期＿。", "a": "二", "en": "Today is Tuesday.", "ap": "èr"}, {"q": "他弟弟五＿。", "a": "岁", "en": "His younger brother is five.", "ap": "suì"}], "examples": [{"zh": "今天星期一。", "en": "It's Monday today.", "py": "jīn tiān xīng qī yī 。"}, {"zh": "我爸爸四十岁。", "en": "My dad is forty.", "py": "wǒ bà bà sì shí suì 。"}, {"zh": "现在三点。", "en": "It's three o'clock now.", "py": "xiàn zài sān diǎn 。"}]}, {"id": "g1-l05-p3", "l": 5, "name": "能愿动词“会”", "nameEn": "Modal Verb 会", "ex": "“会”用在动词前，表示通过学习懂得怎么做或有能力做。", "exEn": "会 before a verb = know how to / have learned how to.", "items": [{"q": "你会＿饭吗？", "a": "做", "en": "Can you cook?", "ap": "zuò"}, {"q": "我不＿做菜。", "a": "会", "en": "I can't cook.", "ap": "huì"}, {"q": "他＿说汉语。", "a": "会", "en": "He can speak Chinese.", "ap": "huì"}], "examples": [{"zh": "你会做饭吗？", "en": "Can you cook?", "py": "nǐ huì zuò fàn ma ？"}, {"zh": "我会做面条儿。", "en": "I can make noodles.", "py": "wǒ huì zuò miàn tiáo ér 。"}, {"zh": "我不会做菜。", "en": "I can't cook.", "py": "wǒ bú huì zuò cài 。"}]}, {"id": "g1-l06-p1", "l": 6, "name": "能愿动词“想”", "nameEn": "Modal Verb 想", "ex": "“想”用在动词前，表示希望、打算。", "exEn": "想 before a verb = want to / plan to.", "items": [{"q": "我＿去超市。", "a": "想", "en": "I want to go to the supermarket.", "ap": "xiǎng"}, {"q": "我哥哥不＿休息。", "a": "想", "en": "My brother doesn't want to rest.", "ap": "xiǎng"}, {"q": "你＿吃什么？", "a": "想", "en": "What do you want to eat?", "ap": "xiǎng"}], "examples": [{"zh": "我想去超市。", "en": "I want to go to the supermarket.", "py": "wǒ xiǎng qù chāo shì 。"}, {"zh": "我哥哥不想休息。", "en": "My brother doesn't want to rest.", "py": "wǒ gē gē bù xiǎng xiū xī 。"}, {"zh": "我想吃米饭。", "en": "I want to eat rice.", "py": "wǒ xiǎng chī mǐ fàn 。"}]}, {"id": "g1-l06-p2", "l": 6, "name": "连动句(1)", "nameEn": "Serial Verb Sentences (1)", "ex": "谓语由两个动词短语构成：表目的（去超市买东西）或表方式（坐出租车去）。", "exEn": "Two verb phrases in a row: purpose (go to buy) or manner (go by taxi).", "items": [{"q": "我想去超市＿东西。", "a": "买", "en": "I want to go to the supermarket to buy things.", "ap": "mǎi"}, {"q": "我们坐出租车＿饭店。", "a": "去", "en": "We'll go to the restaurant by taxi.", "ap": "qù"}, {"q": "他去医院＿病。", "a": "看", "en": "He went to the hospital to see a doctor.", "ap": "kàn"}], "examples": [{"zh": "我想去超市买东西。", "en": "I want to go to the supermarket to buy things.", "py": "wǒ xiǎng qù chāo shì mǎi dōng xī 。"}, {"zh": "我们坐出租车去西安饭店。", "en": "We'll take a taxi to Xi'an Restaurant.", "py": "wǒ men zuò chū zū chē qù xī ān fàn diàn 。"}, {"zh": "他去医院看病。", "en": "He went to the hospital to see a doctor.", "py": "tā qù yī yuàn kàn bìng 。"}]}, {"id": "g1-l06-p3", "l": 6, "name": "疑问代词“怎么”", "nameEn": "Interrogative Pronoun 怎么", "ex": "“怎么”用在动词前，询问方式。", "exEn": "怎么 before a verb asks about the manner: how to do it.", "items": [{"q": "我们＿去？", "a": "怎么", "en": "How do we get there?", "ap": "zěn me"}, {"q": "她＿去超市？", "a": "怎么", "en": "How is she going to the supermarket?", "ap": "zěn me"}, {"q": "这个字＿写？", "a": "怎么", "en": "How do you write this character?", "ap": "zěn me"}], "examples": [{"zh": "我们怎么去？", "en": "How do we get there?", "py": "wǒ men zěn me qù ？"}, {"zh": "她怎么去超市？", "en": "How is she going to the supermarket?", "py": "tā zěn me qù chāo shì ？"}, {"zh": "这个字怎么写？", "en": "How do you write this character?", "py": "zhè ge zì zěn me xiě ？"}]}, {"id": "g1-l07-p1", "l": 7, "name": "时间的表达(2)", "nameEn": "Expression of Time (2)", "ex": "“点、分”表达时间：整点用“点”，非整点用“分”（八点四十）。", "exEn": "点 for hours, 分 for minutes: 八点四十 = 8:40.", "items": [{"q": "早上八＿四十。", "a": "点", "en": "Eight forty in the morning.", "ap": "diǎn"}, {"q": "现在三点十＿。", "a": "分", "en": "It's 3:10 now.", "ap": "fēn"}, {"q": "下午两＿半。", "a": "点", "en": "Two thirty in the afternoon.", "ap": "diǎn"}], "examples": [{"zh": "早上八点四十。", "en": "Eight forty in the morning.", "py": "zǎo shàng bā diǎn sì shí 。"}, {"zh": "我晚上六点半下班。", "en": "I get off work at 6:30 in the evening.", "py": "wǒ wǎn shàng liù diǎn bàn xià bān 。"}, {"zh": "现在三点十分。", "en": "It's 3:10 now.", "py": "xiàn zài sān diǎn shí fēn 。"}]}, {"id": "g1-l07-p2", "l": 7, "name": "语气助词“吧”(1)", "nameEn": "Modal Particle 吧 (1)", "ex": "“吧”读轻声，在句尾表示建议、商量、劝告、请求。", "exEn": "吧 at the end suggests, proposes, or requests something.", "items": [{"q": "我们走＿。", "a": "吧", "en": "Let's go.", "ap": "ba"}, {"q": "太累了，你休息＿。", "a": "吧", "en": "You're tired — take a rest.", "ap": "ba"}, {"q": "天冷了，多穿点儿＿。", "a": "吧", "en": "It's cold — dress warmer.", "ap": "ba"}], "examples": [{"zh": "我们走吧。", "en": "Let's go.", "py": "wǒ men zǒu ba 。"}, {"zh": "你在家休息吧。", "en": "Rest at home.", "py": "nǐ zài jiā xiū xī ba 。"}, {"zh": "给我一杯茶吧。", "en": "Give me a cup of tea, please.", "py": "gěi wǒ yī bēi chá ba 。"}]}, {"id": "g1-l07-p3", "l": 7, "name": "副词、时间词语作状语的位置", "nameEn": "Position of Adverbs & Time Words", "ex": "副词、时间词语作状语时，一般放在动词或形容词前面。", "exEn": "Adverbs and time words go before the verb or adjective.", "items": [{"q": "他晚上＿学习汉语。", "a": "常常", "en": "He often studies Chinese at night.", "ap": "cháng cháng"}, {"q": "我们＿七点在电影院见。", "a": "明天", "en": "We'll meet at the cinema at seven tomorrow.", "ap": "míng tiān"}, {"q": "妹妹＿喜欢这个杯子。", "a": "很", "en": "My little sister likes this cup a lot.", "ap": "hěn"}], "examples": [{"zh": "他晚上常常学习汉语。", "en": "He often studies Chinese at night.", "py": "tā wǎn shàng cháng cháng xué xí hàn yǔ 。"}, {"zh": "我们明天七点在电影院见。", "en": "We'll meet at the cinema at seven tomorrow.", "py": "wǒ men míng tiān qī diǎn zài diàn yǐng yuàn jiàn 。"}, {"zh": "我很喜欢这个杯子。", "en": "I really like this cup.", "py": "wǒ hěn xǐ huān zhè ge bēi zi 。"}]}, {"id": "g1-l07-p4", "l": 7, "name": "语气助词“呢”(2)", "nameEn": "Modal Particle 呢 (2)", "ex": "句尾的“呢”确认某个事实，语气更肯定（我的书在桌子上呢）。", "exEn": "呢 at the end confirms a fact with extra emphasis: '…, you know.'", "items": [{"q": "我的书在桌子上＿。", "a": "呢", "en": "My book is on the table (you know).", "ap": "ne"}, {"q": "他还在睡觉＿。", "a": "呢", "en": "He's still sleeping.", "ap": "ne"}, {"q": "小猫在桌子下＿。", "a": "呢", "en": "The kitten is under the table.", "ap": "ne"}], "examples": [{"zh": "我的书在桌子上呢。", "en": "My book is on the table.", "py": "wǒ de shū zài zhuō zi shàng ne 。"}, {"zh": "他还在睡觉呢。", "en": "He's still sleeping.", "py": "tā hái zài shuì jiào ne 。"}, {"zh": "我有时间呢。", "en": "I have time, you know.", "py": "wǒ yǒu shí jiān ne 。"}]}, {"id": "g1-l08-p1", "l": 8, "name": "方位词", "nameEn": "Positional Words", "ex": "表达方向、位置：上、下、里、外、前、后。", "exEn": "Location words: 上 下 里 外 前 后.", "items": [{"q": "桌子＿有一本书。", "a": "上", "en": "There's a book on the table.", "ap": "shàng"}, {"q": "小猫在桌子＿。", "a": "下", "en": "The kitten is under the table.", "ap": "xià"}, {"q": "我们去书店＿吧。", "a": "外", "en": "Let's meet outside the bookstore.", "ap": "wài"}], "examples": [{"zh": "房间里有一只小猫。", "en": "There's a kitten in the room.", "py": "fáng jiān lǐ yǒu yī zhī xiǎo māo 。"}, {"zh": "小雪的手机在桌子上呢。", "en": "Xiaoxue's phone is on the table.", "py": "xiǎo xuě de shǒu jī zài zhuō zi shàng ne 。"}, {"zh": "我们去书店外吧。", "en": "Let's go outside the bookstore.", "py": "wǒ men qù shū diàn wài ba 。"}]}, {"id": "g1-l08-p2", "l": 8, "name": "介词“在”", "nameEn": "Preposition 在", "ex": "“在”和处所词语组合，放在动词前，表示在哪儿做什么。", "exEn": "在 + place before the verb says where an action happens.", "items": [{"q": "我＿学校吃午饭。", "a": "在", "en": "I eat lunch at school.", "ap": "zài"}, {"q": "他爸爸＿医院工作。", "a": "在", "en": "His dad works at a hospital.", "ap": "zài"}, {"q": "你＿哪儿买菜？", "a": "在", "en": "Where do you buy vegetables?", "ap": "zài"}], "examples": [{"zh": "我在学校吃午饭。", "en": "I eat lunch at school.", "py": "wǒ zài xué xiào chī wǔ fàn 。"}, {"zh": "他爸爸在医院工作。", "en": "His dad works at a hospital.", "py": "tā bà bà zài yī yuàn gōng zuò 。"}, {"zh": "你在哪儿买菜？", "en": "Where do you buy vegetables?", "py": "nǐ zài nǎ ér mǎi cài ？"}]}, {"id": "g1-l08-p3", "l": 8, "name": "能愿动词“能”", "nameEn": "Modal Verb 能", "ex": "“能”表示有能力或条件做某事；否定“不能”。", "exEn": "能 = be able to (given the circumstances); negative 不能.", "items": [{"q": "我现在有事，不＿去。", "a": "能", "en": "I'm busy now — I can't go.", "ap": "néng"}, {"q": "明天我＿来。", "a": "能", "en": "I can come tomorrow.", "ap": "néng"}, {"q": "你下午两点＿到学校吗？", "a": "能", "en": "Can you get to school at 2 p.m.?", "ap": "néng"}], "examples": [{"zh": "我明天能来。", "en": "I can come tomorrow.", "py": "wǒ míng tiān néng lái 。"}, {"zh": "我现在有事，不能去。", "en": "I'm busy — I can't go.", "py": "wǒ xiàn zài yǒu shì ， bù néng qù 。"}, {"zh": "你下午两点能到学校吗？", "en": "Can you arrive at school at 2?", "py": "nǐ xià wǔ liǎng diǎn néng dào xué xiào ma ？"}]}, {"id": "g1-l09-p1", "l": 9, "name": "存现句(1)", "nameEn": "Existential Sentences (1)", "ex": "表示某处存在某人某物，用“有”或“是”；否定时宾语前不用数量词。", "exEn": "Say someone/something exists somewhere with 有 or 是.", "items": [{"q": "学校前边＿一家电影院。", "a": "有", "en": "There's a cinema in front of the school.", "ap": "yǒu"}, {"q": "桌子上＿小猫。", "a": "没有", "en": "There's no kitten on the table.", "ap": "méi yǒu"}, {"q": "电影院前边＿一家超市。", "a": "是", "en": "In front of the cinema is a supermarket.", "ap": "shì"}], "examples": [{"zh": "学校前边有一家电影院。", "en": "There's a cinema in front of the school.", "py": "xué xiào qián biān yǒu yī jiā diàn yǐng yuàn 。"}, {"zh": "电影院前边是一家超市。", "en": "In front of the cinema is a supermarket.", "py": "diàn yǐng yuàn qián biān shì yī jiā chāo shì 。"}, {"zh": "桌子上没有小猫。", "en": "There's no kitten on the table.", "py": "zhuō zi shàng méi yǒu xiǎo māo 。"}]}, {"id": "g1-l09-p2", "l": 9, "name": "时间词语和处所词语同时作状语的顺序", "nameEn": "Time Before Place", "ex": "时间和处所同时作状语时，时间在前，处在后。", "exEn": "When both appear, time comes before place:明天在电影院见.", "items": [{"q": "安妮＿在家里学中文。", "a": "下午", "en": "Annie studies Chinese at home in the afternoon.", "ap": "xià wǔ"}, {"q": "我们明天＿在电影院外边见。", "a": "七点", "en": "We'll meet outside the cinema at seven tomorrow.", "ap": "qī diǎn"}, {"q": "他＿在学校吃午饭。", "a": "每天", "en": "He eats lunch at school every day.", "ap": "měi tiān"}], "examples": [{"zh": "我们七点在电影院外边见。", "en": "We'll meet outside the cinema at seven.", "py": "wǒ men qī diǎn zài diàn yǐng yuàn wài biān jiàn 。"}, {"zh": "安妮下午在家里学中文。", "en": "Annie studies Chinese at home in the afternoon.", "py": "ān nī xià wǔ zài jiā lǐ xué zhōng wén 。"}, {"zh": "陈天中明天中午在学校吃午饭。", "en": "Chen Tianzhong eats at school at noon tomorrow.", "py": "chén tiān zhōng míng tiān zhōng wǔ zài xué xiào chī wǔ fàn 。"}]}, {"id": "g1-l09-p3", "l": 9, "name": "表示序数的“第”", "nameEn": "Ordinal Numbers with 第", "ex": "“第”放在整数前表示序数：第一、第二个、第三本书。", "exEn": "第 before a number makes it ordinal: 第一, 第二个.", "items": [{"q": "＿一个学生。", "a": "第", "en": "The first student.", "ap": "dì"}, {"q": "他是第＿。", "a": "二", "en": "He is second.", "ap": "èr"}, {"q": "我买了第＿本书。", "a": "三", "en": "I bought the third book.", "ap": "sān"}], "examples": [{"zh": "第一，第二，第三", "en": "First, second, third", "py": "dì yī ， dì èr ， dì sān"}, {"zh": "第一个学生", "en": "the first student", "py": "dì yí gè xué shēng"}, {"zh": "第一本书", "en": "the first book", "py": "dì yī běn shū"}]}, {"id": "g1-l10-p1", "l": 10, "name": "钱数的表达", "nameEn": "Expression of Money", "ex": "人民币单位从大到小：元/块、角/毛、分；顺序是块→毛→分。", "exEn": "Money order: 元/块 → 角/毛 → 分 (colloquial: 块, 毛, 分).", "items": [{"q": "苹果三＿一斤。", "a": "块", "en": "Apples are three yuan a jin.", "ap": "kuài"}, {"q": "这个杯子六十五＿。", "a": "块", "en": "This cup is sixty-five yuan.", "ap": "kuài"}, {"q": "一共两＿八毛。", "a": "块", "en": "Two yuan eight altogether.", "ap": "kuài"}], "examples": [{"zh": "三块", "en": "3 yuan", "py": "sān kuài"}, {"zh": "六块零两分", "en": "6 yuan and 2 fen", "py": "liù kuài líng liǎng fēn"}, {"zh": "二百零二块两毛", "en": "202 yuan 2 mao", "py": "èr bǎi líng èr kuài liǎng máo"}]}, {"id": "g1-l10-p2", "l": 10, "name": "形容词谓语句", "nameEn": "Adjectival-Predicate Sentences", "ex": "形容词可以直接作谓语，前面可用程度副词或否定副词，不用“是”。", "exEn": "Adjectives predicate directly — no 是 needed; add degree/negative adverbs.", "items": [{"q": "这儿的水果真＿。", "a": "不少", "en": "The fruit here is really plentiful.", "ap": "bù shǎo"}, {"q": "我的房间不＿。", "a": "大", "en": "My room isn't big.", "ap": "dà"}, {"q": "那个苹果好＿。", "a": "吃", "en": "That apple is tasty.", "ap": "chī"}], "examples": [{"zh": "这儿的水果真不少！", "en": "There's plenty of fruit here!", "py": "zhè ér de shuǐ guǒ zhēn bù shǎo ！"}, {"zh": "我的房间不大。", "en": "My room isn't big.", "py": "wǒ de fáng jiān bù dà 。"}, {"zh": "那个苹果好吃。", "en": "That apple is delicious.", "py": "nà ge píng guǒ hǎo chī 。"}]}, {"id": "g1-l10-p3", "l": 10, "name": "疑问代词“怎么样”", "nameEn": "Interrogative Pronoun 怎么样", "ex": "“怎么样”用于征求意见、询问状况：……怎么样？", "exEn": "怎么样 asks for an opinion or how something is.", "items": [{"q": "这个杯子＿？", "a": "怎么样", "en": "How's this cup?", "ap": "zěn me yàng"}, {"q": "这本书＿？", "a": "怎么样", "en": "How's this book?", "ap": "zěn me yàng"}, {"q": "你觉得这个菜＿？", "a": "怎么样", "en": "What do you think of this dish?", "ap": "zěn me yàng"}], "examples": [{"zh": "这个杯子怎么样？", "en": "How's this cup?", "py": "zhè ge bēi zi zěn me yàng ？"}, {"zh": "这本书怎么样？", "en": "How's this book?", "py": "zhè běn shū zěn me yàng ？"}, {"zh": "这个菜怎么样？", "en": "How's this dish?", "py": "zhè ge cài zěn me yàng ？"}]}, {"id": "g1-l11-p1", "l": 11, "name": "正反问", "nameEn": "Affirmative-Negative Questions", "ex": "格式是“X不/X没X”：动词用“不/没”，形容词用“不”。", "exEn": "Repeat the verb with 不/没 in between: 去不去, 好不好看.", "items": [{"q": "他＿是学生？", "a": "是不是", "en": "Is he a student or not?", "ap": "shì bú shì"}, {"q": "你去＿去学校？", "a": "没", "en": "Did you go to school or not?", "ap": "méi"}, {"q": "这件衣服好看＿好看？", "a": "不", "en": "Is this piece of clothing nice or not?", "ap": "bù"}], "examples": [{"zh": "他是不是在超市后边？", "en": "Is he behind the supermarket?", "py": "tā shì bú shì zài chāo shì hòu biān ？"}, {"zh": "你去没去学校？", "en": "Did you go to school?", "py": "nǐ qù méi qù xué xiào ？"}, {"zh": "这件衣服好看不好看？", "en": "Is this clothing nice?", "py": "zhè jiàn yī fú hǎo kàn bù hǎo kàn ？"}]}, {"id": "g1-l11-p2", "l": 11, "name": "时间副词“在/正在”", "nameEn": "Temporal Adverbs 在/正在", "ex": "“在/正在”放在动词前表示正在进行；也可以说“动词+呢”；否定用“没(有)”。", "exEn": "在/正在 before a verb = in progress; or verb + 呢; negative 没(有).", "items": [{"q": "弟弟正在＿呢。", "a": "玩", "en": "The little brother is playing.", "ap": "wán"}, {"q": "我＿学习呢，不想去。", "a": "在", "en": "I'm studying — don't want to go.", "ap": "zài"}, {"q": "他＿看电视。", "a": "正在", "en": "He's watching TV.", "ap": "zhèng zài"}], "examples": [{"zh": "你还在读大学吗？", "en": "Are you still at university?", "py": "nǐ hái zài dú dà xué ma ？"}, {"zh": "学生们正在上课呢。", "en": "The students are in class.", "py": "xué shēng men zhèng zài shàng kè ne 。"}, {"zh": "我们读书呢。", "en": "We're reading/studying.", "py": "wǒ men dú shū ne 。"}]}, {"id": "g1-l11-p3", "l": 11, "name": "能愿动词“要”", "nameEn": "Modal Verb 要", "ex": "“要”在动词前，表示想做、打算做。", "exEn": "要 before a verb = want to / intend to.", "items": [{"q": "妈妈＿去超市。", "a": "要", "en": "Mom is going to the supermarket.", "ap": "yào"}, {"q": "白家月＿在家里学中文。", "a": "要", "en": "Bai Jiayue will study Chinese at home.", "ap": "yào"}, {"q": "我不＿休息。", "a": "要", "en": "I don't want to rest.", "ap": "yào"}], "examples": [{"zh": "他今天要和小朋友玩。", "en": "He's playing with the kids today.", "py": "tā jīn tiān yào hé xiǎo péng yǒu wán 。"}, {"zh": "妈妈要去超市。", "en": "Mom is going to the supermarket.", "py": "mā mā yào qù chāo shì 。"}, {"zh": "白家月要在家里学中文。", "en": "Bai Jiayue will study Chinese at home.", "py": "bái jiā yuè yào zài jiā lǐ xué zhōng wén 。"}]}, {"id": "g1-l12-p1", "l": 12, "name": "非主谓句", "nameEn": "Non-Subject-Predicate Sentences", "ex": "不分主语和谓语的句子，口语常用：下雨了、对不起、没关系。", "exEn": "Sentences without subject/predicate: 下雨了, 对不起, 没关系.", "items": [{"q": "＿了。", "a": "下雨", "en": "It started raining.", "ap": "xià yǔ"}, {"q": "＿了。", "a": "上课", "en": "Class has started.", "ap": "shàng kè"}, {"q": "＿！", "a": "对不起", "en": "Sorry!", "ap": "duì bù qǐ"}], "examples": [{"zh": "下雨了。", "en": "It's raining.", "py": "xià yǔ le 。"}, {"zh": "上课了。", "en": "Class is starting.", "py": "shàng kè le 。"}, {"zh": "没关系！", "en": "No problem!", "py": "méi guān xì ！"}]}, {"id": "g1-l12-p2", "l": 12, "name": "语气助词“了”(1)", "nameEn": "Modal Particle 了 (1)", "ex": "句尾的“了”表示变化或出现新情况；否定用“没”，句尾不用“了”。", "exEn": "Sentence-final 了 = a change/new situation; negative 没 drops 了.", "items": [{"q": "下雨＿。", "a": "了", "en": "It's started raining.", "ap": "le"}, {"q": "十二点了，吃午饭＿。", "a": "了", "en": "It's twelve — let's eat lunch.", "ap": "le"}, {"q": "天冷＿。", "a": "了", "en": "It's gotten cold.", "ap": "le"}], "examples": [{"zh": "下雨了。", "en": "It's raining.", "py": "xià yǔ le 。"}, {"zh": "十二点了，吃午饭吧。", "en": "It's noon — time for lunch.", "py": "shí èr diǎn le ， chī wǔ fàn ba 。"}, {"zh": "弟弟起床了吗？—没起床呢。", "en": "Is little brother up? — Not yet.", "py": "dì di qǐ chuáng le ma ？ — méi qǐ chuáng ne 。"}]}, {"id": "g1-l12-p3", "l": 12, "name": "“太……了”格式", "nameEn": "The 太……了 Pattern", "ex": "“太……了”表示程度很高，用于感叹。", "exEn": "太……了 = too / so … (exclamation).", "items": [{"q": "＿冷了！", "a": "太", "en": "It's so cold!", "ap": "tài"}, {"q": "这个杯子＿小了。", "a": "太", "en": "This cup is too small.", "ap": "tài"}, {"q": "我们今天＿高兴了！", "a": "太", "en": "We're so happy today!", "ap": "tài"}], "examples": [{"zh": "太冷了！", "en": "So cold!", "py": "tài lěng le ！"}, {"zh": "这个杯子太小了。", "en": "This cup is too small.", "py": "zhè ge bēi zi tài xiǎo le 。"}, {"zh": "我们今天太高兴了！", "en": "We're so happy today!", "py": "wǒ men jīn tiān tài gāo xìng le ！"}]}, {"id": "g1-l13-p1", "l": 13, "name": "能愿动词“可以”", "nameEn": "Modal Verb 可以", "ex": "“可以”在动词前，表示可能、能够或许可。", "exEn": "可以 before a verb = may / can (permission or possibility).", "items": [{"q": "我＿再问您一个问题吗？", "a": "可以", "en": "May I ask you one more question?", "ap": "kě yǐ"}, {"q": "你们＿看这本书。", "a": "可以", "en": "You can read this book.", "ap": "kě yǐ"}, {"q": "我＿坐吗？", "a": "可以", "en": "May I sit down?", "ap": "kě yǐ"}], "examples": [{"zh": "我可以再问您一个问题吗？", "en": "May I ask you one more question?", "py": "wǒ kě yǐ zài wèn nín yí gè wèn tí ma ？"}, {"zh": "你们可以看这本书。", "en": "You may read this book.", "py": "nǐ men kě yǐ kàn zhè běn shū 。"}, {"zh": "我可以坐吗？—可以，请坐！", "en": "May I sit? — Yes, please.", "py": "wǒ kě yǐ zuò ma ？ — kě yǐ ， qǐng zuò ！"}]}, {"id": "g1-l13-p2", "l": 13, "name": "“动词+一下”结构", "nameEn": "Verb + 一下", "ex": "“动词+一下”表示做一次或试着做，动作时间短。", "exEn": "Verb + 一下 = do it once / give it a try, briefly.", "items": [{"q": "你可以打电话问＿。", "a": "一下", "en": "You can call and ask.", "ap": "yī xià"}, {"q": "请休息＿。", "a": "一下", "en": "Please take a short rest.", "ap": "yī xià"}, {"q": "你看＿吧。", "a": "一下", "en": "Take a look.", "ap": "yī xià"}], "examples": [{"zh": "你可以打电话问一下。", "en": "You can call and ask.", "py": "nǐ kě yǐ dǎ diàn huà wèn yī xià 。"}, {"zh": "请休息一下。", "en": "Take a short rest.", "py": "qǐng xiū xī yī xià 。"}, {"zh": "你看一下吧。", "en": "Take a look.", "py": "nǐ kàn yī xià ba 。"}]}, {"id": "g1-l13-p3", "l": 13, "name": "双宾语句(1)", "nameEn": "Double-Object Sentences (1)", "ex": "一个动词带两个宾语（人+物），本课用“给、问”。", "exEn": "One verb, two objects (person + thing) with 给 or 问.", "items": [{"q": "请＿我一杯牛奶。", "a": "给", "en": "Please give me a glass of milk.", "ap": "gěi"}, {"q": "白家月＿安妮一个苹果。", "a": "给", "en": "Bai Jiayue gave Annie an apple.", "ap": "gěi"}, {"q": "我＿老师两个问题。", "a": "问", "en": "I asked the teacher two questions.", "ap": "wèn"}], "examples": [{"zh": "请给我一杯牛奶。", "en": "Please give me a glass of milk.", "py": "qǐng gěi wǒ yī bēi niú nǎi 。"}, {"zh": "白家月给安妮一个苹果。", "en": "Bai Jiayue gave Annie an apple.", "py": "bái jiā yuè gěi ān nī yí gè píng guǒ 。"}, {"zh": "我问老师两个问题。", "en": "I asked the teacher two questions.", "py": "wǒ wèn lǎo shī liǎng gè wèn tí 。"}]}, {"id": "g1-l14-p1", "l": 14, "name": "动态助词“了”(2)", "nameEn": "Aspect Particle 了 (2)", "ex": "“了”在动词后表示动作已完成；否定用“没”，不加“了”。", "exEn": "Verb + 了 = completed action; negative 没, no 了.", "items": [{"q": "我看＿一个电影。", "a": "了", "en": "I watched a movie.", "ap": "le"}, {"q": "我买＿一个新电脑。", "a": "了", "en": "I bought a new computer.", "ap": "le"}, {"q": "我昨天没＿商店买东西。", "a": "去", "en": "I didn't go shopping yesterday.", "ap": "qù"}], "examples": [{"zh": "我看了一个电影。", "en": "I watched a movie.", "py": "wǒ kàn le yí gè diàn yǐng 。"}, {"zh": "我买了一个新电脑。", "en": "I bought a new computer.", "py": "wǒ mǎi le yí gè xīn diàn nǎo 。"}, {"zh": "我昨天没去商店买东西。", "en": "I didn't go to the store yesterday.", "py": "wǒ zuó tiān méi qù shāng diàn mǎi dōng xī 。"}]}, {"id": "g1-l14-p2", "l": 14, "name": "离合词(1)", "nameEn": "Separable Words (1)", "ex": "上课、睡觉等词可分可合：合起来是词，中间可插成分（睡了八个小时）。", "exEn": "Verbs like 上课/睡觉 split apart: 睡了八个小时.", "items": [{"q": "他每天七点＿班。", "a": "上", "en": "He starts work at seven every day.", "ap": "shàng"}, {"q": "我们中午十二点＿课。", "a": "下", "en": "We finish class at noon.", "ap": "xià"}, {"q": "弟弟正在＿觉。", "a": "睡", "en": "Little brother is sleeping.", "ap": "shuì"}], "examples": [{"zh": "我们每天八点上班。", "en": "We start work at eight every day.", "py": "wǒ men měi tiān bā diǎn shàng bān 。"}, {"zh": "中午十二点下课。", "en": "Class ends at noon.", "py": "zhōng wǔ shí èr diǎn xià kè 。"}, {"zh": "我昨天睡了八个小时。", "en": "I slept eight hours yesterday.", "py": "wǒ zuó tiān shuì le bā gè xiǎo shí 。"}]}, {"id": "g1-l14-p3", "l": 14, "name": "范围副词“都”", "nameEn": "Scope Adverb 都", "ex": "“都”表示全部，总括的对象在“都”前；否定词放在“都”后。", "exEn": "都 = all; the things included go BEFORE 都; negatives go after.", "items": [{"q": "我们＿会写了。", "a": "都", "en": "We can all write now.", "ap": "dōu"}, {"q": "同学们＿没听见。", "a": "都", "en": "None of the students heard it.", "ap": "dōu"}, {"q": "我和朋友们＿去。", "a": "都", "en": "My friends and I are all going.", "ap": "dōu"}], "examples": [{"zh": "我们都会写了。", "en": "We can all write.", "py": "wǒ men dū huì xiě le 。"}, {"zh": "我和我的朋友们都去。", "en": "My friends and I are all going.", "py": "wǒ hé wǒ de péng yǒu men dōu qù 。"}, {"zh": "同学们都没听见。", "en": "The students all didn't hear it.", "py": "tóng xué men dōu méi tīng jiàn 。"}]}, {"id": "g1-l15-p1", "l": 15, "name": "并列复句“……，还/也……”", "nameEn": "Coordinate ……，还/也……", "ex": "两个或多个结构对称的小句并列，用“还/也”连接。", "exEn": "Parallel clauses linked with 还 or 也: '…, and also…'.", "items": [{"q": "我喜欢这个，＿喜欢那个。", "a": "也", "en": "I like this, and I like that too.", "ap": "yě"}, {"q": "我喜欢喝中国茶，＿喜欢吃中国菜。", "a": "还", "en": "I like Chinese tea, and I also like Chinese food.", "ap": "hái"}, {"q": "王老师是北京人，李文＿是北京人。", "a": "也", "en": "Teacher Wang is from Beijing; Li Wen is too.", "ap": "yě"}], "examples": [{"zh": "我喜欢这个，也喜欢那个。", "en": "I like this and that too.", "py": "wǒ xǐ huān zhè ge ， yě xǐ huān nà ge 。"}, {"zh": "王老师是北京人，李文也是北京人。", "en": "Teacher Wang is from Beijing; so is Li Wen.", "py": "wáng lǎo shī shì běi jīng rén ， lǐ wén yě shì běi jīng rén 。"}, {"zh": "我喜欢喝中国茶，还喜欢吃中国菜。", "en": "I like Chinese tea and Chinese food too.", "py": "wǒ xǐ huān hē zhōng guó chá ， hái xǐ huān chī zhōng guó cài 。"}]}];
 const G2 = [{"id": "g2-l01-p1", "l": 1, "name": "语气助词“吧”(2)", "nameEn": "Modal Particle 吧 (2)", "ex": "“吧”用在疑问句末尾，表示猜测、估计，相当于“是不是/大概”。", "exEn": "Put 吧 at the end of a question to show you're guessing or estimating.", "items": [{"q": "你们就是她的学生＿？", "a": "吧", "en": "You're her students, right?", "ap": "ba"}, {"q": "你就是小明的哥哥＿？", "a": "吧", "en": "You must be Xiaoming's older brother, right?", "ap": "ba"}, {"q": "这是你的手机＿？", "a": "吧", "en": "This is your phone, isn't it?", "ap": "ba"}], "examples": [{"zh": "你们就是她的学生吧？", "en": "You're her students, right?", "py": "nǐ men jiù shì tā de xué shēng ba ？"}, {"zh": "她唱歌很好听吧？", "en": "She sings really well, doesn't she?", "py": "tā chàng gē hěn hǎo tīng ba ？"}, {"zh": "你就是从北京来的那位老师吧？", "en": "You must be the teacher from Beijing, right?", "py": "nǐ jiù shì cóng běi jīng lái de nà wèi lǎo shī ba ？"}]}, {"id": "g2-l01-p2", "l": 1, "name": "“是…的”句", "nameEn": "“是…的”Sentence", "ex": "强调动作的时间、地点、方式：“是”放在动词前，“的”放在句尾。", "exEn": "To stress when/how/where an action happened: 是 before the verb, 的 at the end.", "items": [{"q": "我＿坐飞机来的。", "a": "是", "en": "I came by plane. (stress the way)", "ap": "shì"}, {"q": "他＿去年来的北京。", "a": "是", "en": "He came to Beijing last year.", "ap": "shì"}, {"q": "你＿怎么来的？", "a": "是", "en": "How did you get here?", "ap": "shì"}], "examples": [{"zh": "我是坐飞机来的。", "en": "I came by plane.", "py": "wǒ shì zuò fēi jī lái de 。"}, {"zh": "他是昨天来的。", "en": "He came yesterday.", "py": "tā shì zuó tiān lái de 。"}, {"zh": "我们是在饭店认识的。", "en": "We met at a restaurant.", "py": "wǒ men shì zài fàn diàn rèn shí de 。"}]}, {"id": "g2-l01-p3", "l": 1, "name": "兼语句", "nameEn": "Pivotal Sentences", "ex": "两个动词连用：前一个动词（请/让/叫）的宾语，又是后一个动词的主语。", "exEn": "Two verbs in a row: the object of 请/让/叫 becomes the subject of the next verb.", "items": [{"q": "我想＿你帮个忙。", "a": "请", "en": "I'd like to ask you a favor.", "ap": "qǐng"}, {"q": "妈妈＿孩子们回家。", "a": "叫", "en": "Mom told the kids to go home.", "ap": "jiào"}, {"q": "王老师＿我们说中文。", "a": "让", "en": "Teacher Wang makes us speak Chinese.", "ap": "ràng"}], "examples": [{"zh": "我想请你帮个忙。", "en": "I'd like to ask you a favor.", "py": "wǒ xiǎng qǐng nǐ bāng gè máng 。"}, {"zh": "妈妈叫孩子们回家。", "en": "Mom told the kids to go home.", "py": "mā mā jiào hái zi men huí jiā 。"}, {"zh": "老师让我们每天说中文。", "en": "The teacher has us speak Chinese every day.", "py": "lǎo shī ràng wǒ men měi tiān shuō zhōng wén 。"}]}, {"id": "g2-l02-p1", "l": 2, "name": "固定格式“还是…吧”", "nameEn": "Fixed Pattern 还是…吧", "ex": "两个选择里决定一个，语气委婉，意思是“不如…比较好”。", "exEn": "Pick one of two options gently: 'we'd better… / let's just…'.", "items": [{"q": "走路太远了，＿打车去吧。", "a": "还是", "en": "Walking is too far — let's take a taxi.", "ap": "hái shì"}, {"q": "天气不好，＿在家吧。", "a": "还是", "en": "The weather's bad — let's stay home.", "ap": "hái shì"}, {"q": "我们＿坐地铁吧。", "a": "还是", "en": "Let's take the subway instead.", "ap": "hái shì"}], "examples": [{"zh": "走路太远了，还是打车去吧。", "en": "It's too far to walk — let's take a taxi.", "py": "zǒu lù tài yuǎn le ， hái shì dǎ chē qù ba 。"}, {"zh": "我们还是明天再去吧。", "en": "Let's go again tomorrow instead.", "py": "wǒ men hái shì míng tiān zài qù ba 。"}, {"zh": "不太舒服，还是在家休息吧。", "en": "Not feeling well — better rest at home.", "py": "bù tài shū fú ， hái shì zài jiā xiū xī ba 。"}]}, {"id": "g2-l02-p2", "l": 2, "name": "用“多”表达概数", "nameEn": "Approximate Numbers with 多", "ex": "“多”放在数词或数量词后面，表示“比这个数多一点儿”。", "exEn": "Put 多 after a number to mean 'over / more than'.", "items": [{"q": "教室里有二十＿个学生。", "a": "多", "en": "There are over twenty students in the classroom.", "ap": "duō"}, {"q": "这箱苹果有三十斤＿。", "a": "多", "en": "This box of apples weighs over thirty jin.", "ap": "duō"}, {"q": "他等了我半个小时＿。", "a": "多", "en": "He waited for me for over half an hour.", "ap": "duō"}], "examples": [{"zh": "北京大学有四万多名学生呢。", "en": "Peking University has over 40,000 students.", "py": "běi jīng dà xué yǒu sì wàn duō míng xué shēng ne 。"}, {"zh": "教室里有二十多个学生。", "en": "There are more than twenty students in the room.", "py": "jiào shì lǐ yǒu èr shí duō gè xué shēng 。"}, {"zh": "这两个苹果五块多钱。", "en": "These two apples cost over five yuan.", "py": "zhè liǎng gè píng guǒ wǔ kuài duō qián 。"}]}, {"id": "g2-l02-p3", "l": 2, "name": "动词、主谓短语作定语", "nameEn": "Verbs & Phrases as Attributives", "ex": "动词或短语放在名词前面修饰名词，中间常用“的”。", "exEn": "A verb or phrase before a noun describes it, usually with 的 in between.", "items": [{"q": "他就是＿我们中文的老师。", "a": "教", "en": "He's the teacher who teaches us Chinese.", "ap": "jiào"}, {"q": "请给我看看你＿的照片。", "a": "拍", "en": "Show me the photos you took.", "ap": "pāi"}, {"q": "我找＿我唱歌的人。", "a": "教", "en": "I'm looking for the person who teaches me to sing.", "ap": "jiào"}], "examples": [{"zh": "喝咖啡的人都走了。", "en": "The people drinking coffee have left.", "py": "hē kā fēi de rén dōu zǒu le 。"}, {"zh": "我喜欢看的电影都很有意思。", "en": "The movies I like are all interesting.", "py": "wǒ xǐ huān kàn de diàn yǐng dōu hěn yǒu yì si 。"}, {"zh": "说中文的那个女孩是我妹妹。", "en": "The girl speaking Chinese is my sister.", "py": "shuō zhōng wén de nà ge nǚ hái shì wǒ mèi mèi 。"}]}, {"id": "g2-l03-p1", "l": 3, "name": "结果补语", "nameEn": "Complement of Result", "ex": "动词后加别的词表示动作的结果；否定用“没”，同时去掉“了”。", "exEn": "A word after the verb shows its result; negate with 没 and drop 了.", "items": [{"q": "我没＿完饭。", "a": "吃", "en": "I didn't finish eating.", "ap": "chī"}, {"q": "衣服我洗＿了。", "a": "干净", "en": "I washed the clothes clean.", "ap": "gān jìng"}, {"q": "你听＿老师说的话了吗？", "a": "懂", "en": "Did you understand what the teacher said?", "ap": "dǒng"}], "examples": [{"zh": "我没吃完饭。", "en": "I didn't finish my meal.", "py": "wǒ méi chī wán fàn 。"}, {"zh": "小雪今天来晚了。", "en": "Xiaoxue came late today.", "py": "xiǎo xuě jīn tiān lái wǎn le 。"}, {"zh": "他把房间打扫得很干净。", "en": "He cleaned the room spotless.", "py": "tā bǎ fáng jiān dǎ sǎo dé hěn gān jìng 。"}]}, {"id": "g2-l03-p2", "l": 3, "name": "动词重叠(1)", "nameEn": "Verb Reduplication (1)", "ex": "单音节动词重叠“AA”，双音节“ABAB”，表示时间短、轻松或试试。", "exEn": "Reduplicate a verb (AA / ABAB) for 'a bit, briefly, give it a try'.", "items": [{"q": "你休息＿吧。", "a": "休息休息", "en": "Take a rest.", "ap": "xiū xī xiū xī"}, {"q": "让我＿看。", "a": "看看", "en": "Let me take a look.", "ap": "kàn kàn"}, {"q": "你尝＿这个蛋糕。", "a": "尝尝", "en": "Taste this cake.", "ap": "cháng cháng"}], "examples": [{"zh": "你休息休息吧。", "en": "Take a rest.", "py": "nǐ xiū xī xiū xī ba 。"}, {"zh": "我想去看看。", "en": "I want to go take a look.", "py": "wǒ xiǎng qù kàn kàn 。"}, {"zh": "这个问题你想想再回答。", "en": "Think it over before you answer.", "py": "zhè ge wèn tí nǐ xiǎng xiǎng zài huí dá 。"}]}, {"id": "g2-l03-p3", "l": 3, "name": "动词重叠(2)", "nameEn": "Verb Reduplication (2)", "ex": "已发生的动作用“了”：单音节“AA”→“A了A”，双音节用“AB了一下”。", "exEn": "For a completed action: A了A (看了看) or AB了一下 (休息了一下).", "items": [{"q": "我昨天＿＿超市，买了点儿水果。", "a": "逛了逛", "en": "I strolled around the supermarket yesterday.", "ap": "guàng le guàng"}, {"q": "他＿＿那件衣服，觉得不太合适。", "a": "试了试", "en": "He tried on that piece of clothing.", "ap": "shì le shì"}, {"q": "我＿＿表，该走了。", "a": "看了看", "en": "I checked my watch — time to go.", "ap": "kàn le kàn"}], "examples": [{"zh": "我昨天逛了逛超市。", "en": "I strolled around the supermarket yesterday.", "py": "wǒ zuó tiān guàng le guàng chāo shì 。"}, {"zh": "他试了试那件衣服，不太合适。", "en": "He tried the clothes on; they didn't fit.", "py": "tā shì le shì nà jiàn yī fú ， bù tài hé shì 。"}, {"zh": "我看了看表，该走了。", "en": "I checked my watch — time to go.", "py": "wǒ kàn le kàn biǎo ， gāi zǒu le 。"}]}, {"id": "g2-l04-p1", "l": 4, "name": "动态助词“过”", "nameEn": "Aspect Particle 过", "ex": "“过”放在动词后，表示过去有过某种经历；否定用“没(有)”。", "exEn": "过 after a verb = 'have ever (done it)'; negate with 没(有).", "items": [{"q": "我去＿中国。", "a": "过", "en": "I've been to China.", "ap": "guò"}, {"q": "你吃＿饺子吗？", "a": "过", "en": "Have you ever eaten dumplings?", "ap": "guò"}, {"q": "她没＿过那部电影。", "a": "看", "en": "She hasn't seen that movie.", "ap": "kàn"}], "examples": [{"zh": "她去过中国。", "en": "She's been to China.", "py": "tā qù guò zhōng guó 。"}, {"zh": "我吃过饺子，很好吃。", "en": "I've had dumplings — delicious.", "py": "wǒ chī guò jiǎo zi ， hěn hǎo chī 。"}, {"zh": "你看过那个电影吗？", "en": "Have you seen that movie?", "py": "nǐ kàn guò nà ge diàn yǐng ma ？"}]}, {"id": "g2-l04-p2", "l": 4, "name": "因果复句“因为…所以…”", "nameEn": "Because… So…", "ex": "“因为”引出原因，“所以”引出结果，两个词常常成对使用。", "exEn": "因为 gives the reason, so gives the result; they often come in pairs.", "items": [{"q": "＿今天下雨，所以我没去。", "a": "因为", "en": "Because it rained today, I didn't go.", "ap": "yīn wèi"}, {"q": "因为他生病了，＿没来上课。", "a": "所以", "en": "Because he was sick, so he missed class.", "ap": "suǒ yǐ"}, {"q": "＿堵车，我们迟到了。", "a": "因为", "en": "Because of the traffic jam, we were late.", "ap": "yīn wèi"}], "examples": [{"zh": "因为今天下雨，所以我没去。", "en": "Because it rained today, I didn't go.", "py": "yīn wèi jīn tiān xià yǔ ， suǒ yǐ wǒ méi qù 。"}, {"zh": "因为他生病了，所以他没来。", "en": "He was sick, so he didn't come.", "py": "yīn wèi tā shēng bìng le ， suǒ yǐ tā méi lái 。"}, {"zh": "因为家离学校很近，所以我走路去。", "en": "Home is close to school, so I walk.", "py": "yīn wèi jiā lí xué xiào hěn jìn ， suǒ yǐ wǒ zǒu lù qù 。"}]}, {"id": "g2-l04-p3", "l": 4, "name": "“的”字短语", "nameEn": "“的”Phrase", "ex": "“的”可以代替名词，如“红的”“我的”，相当于“…的东西/人”。", "exEn": "的 can stand for a noun: 红的 = 'the red one'.", "items": [{"q": "我要买红＿。", "a": "的", "en": "I want to buy the red one.", "ap": "de"}, {"q": "这本是我的，那本是她＿。", "a": "的", "en": "This one's mine, that one's hers.", "ap": "de"}, {"q": "我喜欢甜＿。", "a": "的", "en": "I like the sweet ones.", "ap": "de"}], "examples": [{"zh": "我要买红的。", "en": "I want the red one.", "py": "wǒ yào mǎi hóng de 。"}, {"zh": "这本书是我的。", "en": "This book is mine.", "py": "zhè běn shū shì wǒ de 。"}, {"zh": "穿白裙子的那个是我妹妹。", "en": "The one in the white skirt is my sister.", "py": "chuān bái qún zi de nà ge shì wǒ mèi mèi 。"}]}, {"id": "g2-l05-p1", "l": 5, "name": "简单趋向补语(1)", "nameEn": "Simple Direction Complement (1)", "ex": "“动词+来/去”：来表示朝说话人，去表示背离说话人；常用上、下、进、出、回、过。", "exEn": "Verb + 来 (toward me) / 去 (away from me), with 上下进出回过.", "items": [{"q": "他从外面走＿来了。", "a": "进", "en": "He walked in from outside.", "ap": "jìn"}, {"q": "你先回＿家吧。", "a": "去", "en": "You go home first.", "ap": "qù"}, {"q": "我把书拿＿来了。", "a": "过", "en": "I brought the book over.", "ap": "guò"}], "examples": [{"zh": "我不上去了，就在下面等你。", "en": "I won't go up — I'll wait below.", "py": "wǒ bù shàng qù le ， jiù zài xià miàn děng nǐ 。"}, {"zh": "她拿来一本中文书。", "en": "She brought over a Chinese book.", "py": "tā ná lái yī běn zhōng wén shū 。"}, {"zh": "你出来吧，我们在外面等你。", "en": "Come out — we're waiting outside.", "py": "nǐ chū lái ba ， wǒ men zài wài miàn děng nǐ 。"}]}, {"id": "g2-l05-p2", "l": 5, "name": "简单趋向补语(2)", "nameEn": "Simple Direction Complement (2)", "ex": "“来/去”前可以加上、下、进、出、回、过；“起来”表示起床或向上。", "exEn": "Add 上下进出回过 before 来/去; 起来 means 'get up' or upward.", "items": [{"q": "你起＿吧，让小妹妹坐这儿。", "a": "来", "en": "Get up — let the little girl sit here.", "ap": "lái"}, {"q": "天冷了，快进＿屋吧。", "a": "去", "en": "It's cold — hurry into the house.", "ap": "qù"}, {"q": "他跑＿楼来了。", "a": "上", "en": "He ran upstairs.", "ap": "shàng"}], "examples": [{"zh": "今天早上5点她就起来了。", "en": "She got up at 5 this morning.", "py": "jīn tiān zǎo shàng 5 diǎn tā jiù qǐ lái le 。"}, {"zh": "你起来吧，让小妹妹坐这儿。", "en": "Get up — let the little girl sit here.", "py": "nǐ qǐ lái ba ， ràng xiǎo mèi mèi zuò zhè ér 。"}, {"zh": "他跑上楼来了。", "en": "He ran upstairs.", "py": "tā pǎo shàng lóu lái le 。"}]}, {"id": "g2-l05-p3", "l": 5, "name": "固定格式“都…了”", "nameEn": "Fixed Pattern 都…了", "ex": "“都…了”表示“已经…”或数量多、时间晚。", "exEn": "都…了 means 'already…' or 'it's so much / so late'.", "items": [{"q": "他＿三十岁了。", "a": "都", "en": "He's already thirty.", "ap": "dōu"}, {"q": "天＿黑了，快回家吧。", "a": "都", "en": "It's already dark — go home.", "ap": "dōu"}, {"q": "我们＿毕业一年了。", "a": "都", "en": "We graduated a year ago already.", "ap": "dōu"}], "examples": [{"zh": "他都三十岁了。", "en": "He's already thirty.", "py": "tā dōu sān shí suì le 。"}, {"zh": "天都黑了，快回家吧。", "en": "It's already dark — go home.", "py": "tiān dōu hēi le ， kuài huí jiā ba 。"}, {"zh": "我们都毕业一年了。", "en": "We've been graduated for a year.", "py": "wǒ men dōu bì yè yī nián le 。"}]}, {"id": "g2-l06-p1", "l": 6, "name": "形容词重叠", "nameEn": "Adjective Reduplication", "ex": "单音节形容词重叠“AA”（高高的），双音节“AABB”（干干净净），表示程度深、带感情色彩。", "exEn": "Reduplicate an adjective (AA / AABB) for 'really …, nice and …'.", "items": [{"q": "房间＿＿的，很舒服。", "a": "干干净净", "en": "The room is nice and clean, very cozy.", "ap": "gān gān jìng jìng"}, {"q": "她穿＿＿的裙子来了。", "a": "漂漂亮亮", "en": "She came wearing a pretty dress.", "ap": "piāo piāo liàng liàng"}, {"q": "桌子上放着＿＿的苹果。", "a": "红红", "en": "Rosy apples are on the table.", "ap": "hóng hóng"}], "examples": [{"zh": "房间干干净净的，很舒服。", "en": "The room is spotless and cozy.", "py": "fáng jiān gān gān jìng jìng de ， hěn shū fú 。"}, {"zh": "她高高的个子，说话慢慢的。", "en": "She's tall and speaks slowly.", "py": "tā gāo gāo de gè zi ， shuō huà màn màn de 。"}, {"zh": "这个孩子红红的脸蛋，真可爱。", "en": "The child's rosy cheeks are adorable.", "py": "zhè ge hái zi hóng hóng de liǎn dàn ， zhēn kě ài 。"}]}, {"id": "g2-l06-p2", "l": 6, "name": "固定短语“什么的”", "nameEn": "Set Phrase 什么的", "ex": "“什么的”用在列举之后，表示“等等、之类”。", "exEn": "什么的 after a list means 'and such / and so on'.", "items": [{"q": "他喜欢打篮球、足球＿。", "a": "什么的", "en": "He likes basketball, soccer, and such.", "ap": "shén me de"}, {"q": "妈妈买了苹果、香蕉＿。", "a": "什么的", "en": "Mom bought apples, bananas, etc.", "ap": "shén me de"}, {"q": "她会说汉语、英语＿。", "a": "什么的", "en": "She can speak Chinese, English, and so on.", "ap": "shén me de"}], "examples": [{"zh": "他喜欢打篮球、足球什么的。", "en": "He likes basketball, soccer and such.", "py": "tā xǐ huān dǎ lán qiú 、 zú qiú shén me de 。"}, {"zh": "妈妈买了苹果、香蕉什么的。", "en": "Mom bought apples, bananas and such.", "py": "mā mā mǎi le píng guǒ 、 xiāng jiāo shén me de 。"}, {"zh": "我会说汉语、英语什么的。", "en": "I can speak Chinese, English, etc.", "py": "wǒ huì shuō hàn yǔ 、 yīng yǔ shén me de 。"}]}, {"id": "g2-l06-p3", "l": 6, "name": "结构助词“地”", "nameEn": "Structural Particle 地", "ex": "“地”放在形容词和动词中间，表示动作的方式，如“慢慢地走”。", "exEn": "地 goes between an adjective and a verb to describe how it's done.", "items": [{"q": "他慢慢＿走过来。", "a": "地", "en": "He walked over slowly.", "ap": "dì"}, {"q": "请你大声＿念。", "a": "地", "en": "Please read aloud.", "ap": "dì"}, {"q": "她高兴＿跳了起来。", "a": "地", "en": "She jumped up happily.", "ap": "dì"}], "examples": [{"zh": "他慢慢地走过来。", "en": "He walked over slowly.", "py": "tā màn màn dì zǒu guò lái 。"}, {"zh": "请大声地念。", "en": "Please read aloud.", "py": "qǐng dà shēng dì niàn 。"}, {"zh": "她高兴地跳了起来。", "en": "She jumped up with joy.", "py": "tā gāo xìng dì tiào le qǐ lái 。"}]}, {"id": "g2-l07-p1", "l": 7, "name": "紧缩复句“一…就…”", "nameEn": "As Soon As… Then…", "ex": "“一…就…”表示两个动作紧接着发生。", "exEn": "一…就… = as soon as one thing happens, the next happens right away.", "items": [{"q": "我们一下课＿去吃饭。", "a": "就", "en": "We go eat as soon as class ends.", "ap": "jiù"}, {"q": "他一回家＿看书。", "a": "就", "en": "He reads as soon as he gets home.", "ap": "jiù"}, {"q": "我一到北京＿给你打电话。", "a": "就", "en": "I'll call you as soon as I reach Beijing.", "ap": "jiù"}], "examples": [{"zh": "我们一下课就去吃饭。", "en": "We eat right after class.", "py": "wǒ men yī xià kè jiù qù chī fàn 。"}, {"zh": "他一回家就看书。", "en": "He reads as soon as he gets home.", "py": "tā yī huí jiā jiù kàn shū 。"}, {"zh": "我一到北京就给你打电话。", "en": "I'll call you as soon as I arrive.", "py": "wǒ yī dào běi jīng jiù gěi nǐ dǎ diàn huà 。"}]}, {"id": "g2-l07-p2", "l": 7, "name": "状态补语(1)", "nameEn": "Complement of State (1)", "ex": "“动词+得+形容词”说明动作做得怎么样；否定把“不”放在形容词前。", "exEn": "Verb + 得 + adjective says how well the action went; negative = 不 before the adjective.", "items": [{"q": "他篮球打＿很好。", "a": "得", "en": "He plays basketball very well.", "ap": "dé"}, {"q": "她汉语说＿很流利。", "a": "得", "en": "She speaks Chinese fluently.", "ap": "dé"}, {"q": "这个字写＿不太好看。", "a": "得", "en": "This character isn't written neatly.", "ap": "dé"}], "examples": [{"zh": "他篮球打得很好。", "en": "He plays basketball very well.", "py": "tā lán qiú dǎ dé hěn hǎo 。"}, {"zh": "她汉语说得很流利。", "en": "She speaks fluent Chinese.", "py": "tā hàn yǔ shuō dé hěn liú lì 。"}, {"zh": "这个字写得不太好看。", "en": "This character isn't written neatly.", "py": "zhè ge zì xiě dé bù tài hǎo kàn 。"}]}, {"id": "g2-l07-p3", "l": 7, "name": "状态补语(2)", "nameEn": "Complement of State (2)", "ex": "动词是离合词（睡觉、跑步、唱歌）时，把两个语素拆开，形容词放中间。", "exEn": "With separable verbs (睡觉, 唱歌), split them and put the adjective in the middle.", "items": [{"q": "他昨天晚上睡＿很少。", "a": "得", "en": "He slept very little last night.", "ap": "dé"}, {"q": "我们跑＿很快。", "a": "得", "en": "We ran fast.", "ap": "dé"}, {"q": "她唱＿很好听。", "a": "得", "en": "She sings beautifully.", "ap": "dé"}], "examples": [{"zh": "他昨天晚上睡得很少。", "en": "He slept very little last night.", "py": "tā zuó tiān wǎn shàng shuì dé hěn shǎo 。"}, {"zh": "我们跑得很快。", "en": "We ran fast.", "py": "wǒ men pǎo dé hěn kuài 。"}, {"zh": "她唱歌唱得很好听。", "en": "She sings really well.", "py": "tā chàng gē chàng dé hěn hǎo tīng 。"}]}, {"id": "g2-l08-p1", "l": 8, "name": "比较句(1)", "nameEn": "Comparative Sentences (1)", "ex": "用介词“比”比较差别：A比B + 形容词；否定用“没有”。", "exEn": "用比 to compare: A比B + adjective; negative = A没有B + adjective.", "items": [{"q": "今天比昨天＿。", "a": "冷", "en": "It's colder today than yesterday.", "ap": "lěng"}, {"q": "他比我＿。", "a": "高", "en": "He's taller than me.", "ap": "gāo"}, {"q": "这家店比那家＿。", "a": "远", "en": "This store is farther than that one.", "ap": "yuǎn"}], "examples": [{"zh": "今天比昨天冷。", "en": "It's colder today than yesterday.", "py": "jīn tiān bǐ zuó tiān lěng 。"}, {"zh": "他觉得踢足球比打篮球有意思。", "en": "He thinks soccer is more interesting than basketball.", "py": "tā jué de tī zú qiú bǐ dǎ lán qiú yǒu yì si 。"}, {"zh": "我觉得左边的比右边好看。", "en": "I think the left one looks better.", "py": "wǒ jué de zuǒ biān de bǐ yòu biān hǎo kàn 。"}]}, {"id": "g2-l08-p2", "l": 8, "name": "比较句(2)", "nameEn": "Comparative Sentences (2)", "ex": "“比”字句的形容词前不能用“很”“非常”，可以用“还”“更”表示程度加深。", "exEn": "No 很/非常 before the adjective in a 比 sentence; use 还 or 更 for 'even more'.", "items": [{"q": "奶茶比牛奶还＿。", "a": "好喝", "en": "Milk tea tastes even better than milk.", "ap": "hǎo hē"}, {"q": "今天比昨天更＿。", "a": "热", "en": "Today is even hotter than yesterday.", "ap": "rè"}, {"q": "这个电影比那个更有＿。", "a": "意思", "en": "This movie is more interesting than that one.", "ap": "yì si"}], "examples": [{"zh": "今天比昨天更热。", "en": "Today is even hotter than yesterday.", "py": "jīn tiān bǐ zuó tiān gèng rè 。"}, {"zh": "我觉得奶茶比牛奶还好喝。", "en": "I think milk tea tastes even better than milk.", "py": "wǒ jué de nǎi chá bǐ niú nǎi hái hǎo hē 。"}, {"zh": "这个电影比那个更有意思。", "en": "This movie is more interesting than that one.", "py": "zhè ge diàn yǐng bǐ nà ge gèng yǒu yì si 。"}]}, {"id": "g2-l08-p3", "l": 8, "name": "转折复句“虽然…但是…”", "nameEn": "Although… But…", "ex": "“虽然”让步，“但是”转折，前后意思相反。", "exEn": "虽然 concedes, 但是 turns it around: 'although…, still…'.", "items": [{"q": "＿下雨了，但是我们还是去了。", "a": "虽然", "en": "Although it rained, we went anyway.", "ap": "suī rán"}, {"q": "他虽然很忙，＿每天看书。", "a": "但是", "en": "Busy as he is, he still reads every day.", "ap": "dàn shì"}, {"q": "＿有点儿难，但是很有意思。", "a": "虽然", "en": "A bit hard, but very interesting.", "ap": "suī rán"}], "examples": [{"zh": "虽然下雨了，但是我们还是去了。", "en": "Although it rained, we went anyway.", "py": "suī rán xià yǔ le ， dàn shì wǒ men hái shì qù le 。"}, {"zh": "他虽然很忙，但是每天看书。", "en": "He's busy, but he reads every day.", "py": "tā suī rán hěn máng ， dàn shì měi tiān kàn shū 。"}, {"zh": "虽然有点儿难，但是很有意思。", "en": "It's a bit hard, but really interesting.", "py": "suī rán yǒu diǎn ér nán ， dàn shì hěn yǒu yì si 。"}]}, {"id": "g2-l09-p1", "l": 9, "name": "比较句(3)", "nameEn": "Comparative Sentences (3)", "ex": "否定比较用“没有”：A没有B + 形容词，表示“A不如B”。", "exEn": "Negative comparison: A没有B + adjective = A isn't as…as B.", "items": [{"q": "我没有他＿。", "a": "高", "en": "I'm not as tall as him.", "ap": "gāo"}, {"q": "这家没有那家＿。", "a": "贵", "en": "This store isn't as expensive as that one.", "ap": "guì"}, {"q": "北京没有上海＿。", "a": "大", "en": "Beijing isn't as big as Shanghai.", "ap": "dà"}], "examples": [{"zh": "我没有他高。", "en": "I'm not as tall as him.", "py": "wǒ méi yǒu tā gāo 。"}, {"zh": "这家店没有那家贵。", "en": "This store isn't as expensive as that one.", "py": "zhè jiā diàn méi yǒu nà jiā guì 。"}, {"zh": "我没有你那么喜欢喝茶。", "en": "I don't like tea as much as you do.", "py": "wǒ méi yǒu nǐ nà me xǐ huān hē chá 。"}]}, {"id": "g2-l09-p2", "l": 9, "name": "动词“离”", "nameEn": "Verb 离", "ex": "“离”表示地点或时间的距离：A离B…。", "exEn": "离 shows distance in space or time: A离B….", "items": [{"q": "咖啡店＿这儿有点儿远。", "a": "离", "en": "The café is a bit far from here.", "ap": "lí"}, {"q": "我们学校＿医院不远。", "a": "离", "en": "Our school isn't far from the hospital.", "ap": "lí"}, {"q": "现在＿上课还有十分钟。", "a": "离", "en": "There are ten minutes until class.", "ap": "lí"}], "examples": [{"zh": "咖啡店离这儿有点儿远。", "en": "The café is a bit far from here.", "py": "kā fēi diàn lí zhè ér yǒu diǎn ér yuǎn 。"}, {"zh": "学校离医院不远。", "en": "The school isn't far from the hospital.", "py": "xué xiào lí yī yuàn bù yuǎn 。"}, {"zh": "现在离考试还有三天。", "en": "The exam is three days away.", "py": "xiàn zài lí kǎo shì hái yǒu sān tiān 。"}]}, {"id": "g2-l09-p3", "l": 9, "name": "时量补语(1)", "nameEn": "Complement of Duration (1)", "ex": "用数量短语表示动作持续多久：动词+了+时量。", "exEn": "A length of time after the verb says how long it lasted: V + 了 + duration.", "items": [{"q": "我学中文学了＿。", "a": "两年", "en": "I've studied Chinese for two years.", "ap": "liǎng nián"}, {"q": "他等了＿。", "a": "一个小时", "en": "He waited for an hour.", "ap": "yí gè xiǎo shí"}, {"q": "我们玩了＿。", "a": "一上午", "en": "We played all morning.", "ap": "yī shàng wǔ"}], "examples": [{"zh": "我学中文学了两年了。", "en": "I've studied Chinese for two years.", "py": "wǒ xué zhōng wén xué le liǎng nián le 。"}, {"zh": "他等了一个半小时。", "en": "He waited an hour and a half.", "py": "tā děng le yí gè bàn xiǎo shí 。"}, {"zh": "我们玩了一上午。", "en": "We played all morning.", "py": "wǒ men wán le yī shàng wǔ 。"}]}, {"id": "g2-l10-p1", "l": 10, "name": "主谓谓语句", "nameEn": "Subject-Predicate Phrase as Predicate", "ex": "主谓短语作谓语：小主语是大主语的一部分或跟它相关（他身体很好）。", "exEn": "A small subject-predicate phrase becomes the predicate: 他身体很好.", "items": [{"q": "他身体＿。", "a": "很好", "en": "He's in good health.", "ap": "hěn hǎo"}, {"q": "她汉语＿。", "a": "不错", "en": "Her Chinese is good.", "ap": "bù cuò"}, {"q": "这个孩子眼睛＿。", "a": "很大", "en": "This child has big eyes.", "ap": "hěn dà"}], "examples": [{"zh": "他身体很好。", "en": "He's in good health.", "py": "tā shēn tǐ hěn hǎo 。"}, {"zh": "她汉语说得不错。", "en": "Her Chinese is quite good.", "py": "tā hàn yǔ shuō dé bù cuò 。"}, {"zh": "这个孩子眼睛大大的。", "en": "The child has big eyes.", "py": "zhè ge hái zi yǎn jīng dà dà de 。"}]}, {"id": "g2-l10-p2", "l": 10, "name": "选择问句", "nameEn": "Alternative Questions", "ex": "用“还是”连接两个选择来提问：A还是B？", "exEn": "Join two options with 还是 to ask 'A or B?'", "items": [{"q": "你喝茶＿喝咖啡？", "a": "还是", "en": "Tea or coffee?", "ap": "hái shì"}, {"q": "我们今天去＿明天去？", "a": "还是", "en": "Today or tomorrow?", "ap": "hái shì"}, {"q": "你坐地铁＿打车？", "a": "还是", "en": "Subway or taxi?", "ap": "hái shì"}], "examples": [{"zh": "你喝茶还是喝咖啡？", "en": "Tea or coffee?", "py": "nǐ hē chá hái shì hē kā fēi ？"}, {"zh": "我们今天去还是明天去？", "en": "Today or tomorrow?", "py": "wǒ men jīn tiān qù hái shì míng tiān qù ？"}, {"zh": "你吃米饭还是面条？", "en": "Rice or noodles?", "py": "nǐ chī mǐ fàn hái shì miàn tiáo ？"}]}, {"id": "g2-l10-p3", "l": 10, "name": "固定格式“要/快/快要/就要…了”", "nameEn": "Fixed Pattern About To…", "ex": "表示某事将要发生；句中有时间状语时，一般用“就要…了”。", "exEn": "'About to happen'; with a time word, use 就要…了.", "items": [{"q": "火车快＿了。", "a": "开", "en": "The train is about to leave.", "ap": "kāi"}, {"q": "我们明天＿考试了。", "a": "就要", "en": "We have an exam tomorrow.", "ap": "jiù yào"}, {"q": "天＿下雨了。", "a": "要", "en": "It's about to rain.", "ap": "yào"}], "examples": [{"zh": "火车快开了。", "en": "The train is about to leave.", "py": "huǒ chē kuài kāi le 。"}, {"zh": "我们下星期就要考试了。", "en": "We have an exam next week.", "py": "wǒ men xià xīng qī jiù yào kǎo shì le 。"}, {"zh": "饭菜快做好了。", "en": "The food is almost ready.", "py": "fàn cài kuài zuò hǎo le 。"}]}, {"id": "g2-l11-p1", "l": 11, "name": "动态助词“着”(1)", "nameEn": "Aspect Particle 着 (1)", "ex": "“着”放在动词后，表示动作或状态在持续；否定用“没(有)”。", "exEn": "着 after a verb means the action/state is ongoing; negative = 没(有).", "items": [{"q": "教室的门开＿。", "a": "着", "en": "The classroom door is open.", "ap": "zhe"}, {"q": "你在这儿坐＿，别起来。", "a": "着", "en": "Stay seated here, don't get up.", "ap": "zhe"}, {"q": "教室的门没开＿。", "a": "着", "en": "The classroom door isn't open.", "ap": "zhe"}], "examples": [{"zh": "教室的门开着。", "en": "The classroom door is open.", "py": "jiào shì de mén kāi zhe 。"}, {"zh": "你在这儿坐着，别起来。", "en": "Sit here, don't get up.", "py": "nǐ zài zhè ér zuò zhe ， bié qǐ lái 。"}, {"zh": "她穿着白色的裤子。", "en": "She's wearing white pants.", "py": "tā chuān zhe bái sè de kù zi 。"}]}, {"id": "g2-l11-p2", "l": 11, "name": "动态助词“着”(2)", "nameEn": "Aspect Particle 着 (2)", "ex": "表示持续时，宾语要放在“着”后面：穿着衣服、拿着书。", "exEn": "In ongoing sentences the object comes after 着: 穿着衣服, 拿着书.", "items": [{"q": "她穿＿白色的裙子。", "a": "着", "en": "She's wearing a white skirt.", "ap": "zhe"}, {"q": "他拿＿一杯咖啡。", "a": "着", "en": "He's holding a cup of coffee.", "ap": "zhe"}, {"q": "我们听＿音乐写作业。", "a": "着", "en": "We're doing homework with music on.", "ap": "zhe"}], "examples": [{"zh": "她穿着白色的裙子。", "en": "She's wearing a white skirt.", "py": "tā chuān zhe bái sè de qún zi 。"}, {"zh": "爸爸手里拿着一杯咖啡。", "en": "Dad is holding a cup of coffee.", "py": "bà bà shǒu lǐ ná zhe yī bēi kā fēi 。"}, {"zh": "路上还下着雪，我开慢一点儿。", "en": "It's still snowing — I'll drive slower.", "py": "lù shàng hái xià zhe xuě ， wǒ kāi màn yì diǎn ér 。"}]}, {"id": "g2-l11-p3", "l": 11, "name": "程度副词“最”", "nameEn": "Adverb of Degree 最", "ex": "“最”放在形容词或心理动词前，表示超过所有同类的人或事。", "exEn": "最 before an adjective or mental verb = the most of all.", "items": [{"q": "我＿喜欢吃中国菜。", "a": "最", "en": "I like Chinese food the most.", "ap": "zuì"}, {"q": "在我们家，爸爸＿高。", "a": "最", "en": "Dad is the tallest in our family.", "ap": "zuì"}, {"q": "你＿想去哪儿旅游？", "a": "最", "en": "Where do you most want to travel?", "ap": "zuì"}], "examples": [{"zh": "我最喜欢吃中国菜。", "en": "I like Chinese food the most.", "py": "wǒ zuì xǐ huān chī zhōng guó cài 。"}, {"zh": "在我们家，爸爸最高。", "en": "Dad is the tallest in our family.", "py": "zài wǒ men jiā ， bà bà zuì gāo 。"}, {"zh": "你最喜欢什么颜色？", "en": "What's your favorite color?", "py": "nǐ zuì xǐ huān shén me yán sè ？"}]}, {"id": "g2-l12-p1", "l": 12, "name": "比较句(4)", "nameEn": "Comparative Sentences (4)", "ex": "“比”字句中，形容词后加“多了”或“得多”，表示差别很大。", "exEn": "Add 多了 or 得多 after the adjective: a much bigger difference.", "items": [{"q": "这里比北京冷＿。", "a": "多了", "en": "It's much colder here than in Beijing.", "ap": "duō le"}, {"q": "他比我大＿。", "a": "得多", "en": "He's much older than me.", "ap": "dé duō"}, {"q": "坐飞机比坐火车快＿。", "a": "得多", "en": "Flying is much faster than the train.", "ap": "dé duō"}], "examples": [{"zh": "这里比北京冷多了。", "en": "It's much colder here than in Beijing.", "py": "zhè lǐ bǐ běi jīng lěng duō le 。"}, {"zh": "坐飞机比坐火车快得多。", "en": "Flying is much faster than the train.", "py": "zuò fēi jī bǐ zuò huǒ chē kuài dé duō 。"}, {"zh": "他觉得红茶比绿茶好喝得多。", "en": "He thinks black tea tastes much better than green tea.", "py": "tā jué de hóng chá bǐ lǜ chá hǎo hē dé duō 。"}]}, {"id": "g2-l12-p2", "l": 12, "name": "比较句(5)", "nameEn": "Comparative Sentences (5)", "ex": "“比”字句里动词带状态补语时，“比”放在动词前后都可以：你跑步跑得比我快 / 你跑得比我快。", "exEn": "With a state complement, 比 can go before or after the verb.", "items": [{"q": "昨天比今天下＿大。", "a": "得", "en": "It rained harder yesterday than today.", "ap": "dé"}, {"q": "妈妈比我睡＿晚。", "a": "得", "en": "Mom sleeps later than me.", "ap": "dé"}, {"q": "李文跑＿比白家月快。", "a": "得", "en": "Li Wen runs faster than Bai Jiayue.", "ap": "dé"}], "examples": [{"zh": "昨天比今天下得大。", "en": "It rained harder yesterday than today.", "py": "zuó tiān bǐ jīn tiān xià dé dà 。"}, {"zh": "妈妈比我睡得晚。", "en": "Mom sleeps later than me.", "py": "mā mā bǐ wǒ shuì dé wǎn 。"}, {"zh": "李文跑得比白家月快。", "en": "Li Wen runs faster than Bai Jiayue.", "py": "lǐ wén pǎo dé bǐ bái jiā yuè kuài 。"}]}, {"id": "g2-l12-p3", "l": 12, "name": "比较句(6)", "nameEn": "Comparative Sentences (6)", "ex": "动词既带宾语又带状态补语时，把宾语提前或重复动词；离合词要重复语素。", "exEn": "With both an object and a state complement, move the object up or repeat the verb.", "items": [{"q": "你跑步跑＿比我快。", "a": "得", "en": "You run faster than me.", "ap": "dé"}, {"q": "白家月汉字写＿比陈天中好。", "a": "得", "en": "Bai Jiayue writes characters better than Chen Tianzhong.", "ap": "dé"}, {"q": "他踢足球踢＿比我好。", "a": "得", "en": "He plays soccer better than I do.", "ap": "dé"}], "examples": [{"zh": "你跑步跑得比我快。", "en": "You run faster than me.", "py": "nǐ pǎo bù pǎo dé bǐ wǒ kuài 。"}, {"zh": "白家月汉字写得比陈天中好。", "en": "Bai Jiayue writes characters better than Chen Tianzhong.", "py": "bái jiā yuè hàn zì xiě dé bǐ chén tiān zhōng hǎo 。"}, {"zh": "他踢足球比我踢得好。", "en": "He plays soccer better than I do.", "py": "tā tī zú qiú bǐ wǒ tī dé hǎo 。"}]}, {"id": "g2-l13-p1", "l": 13, "name": "双宾语句(2)", "nameEn": "Double-Object Sentences (2)", "ex": "一个动词带两个宾语（人+物）：他送我一本书；常用拿、送、卖+给。", "exEn": "One verb, two objects (person + thing): 他送我一本书.", "items": [{"q": "他＿我一本书。", "a": "送", "en": "He gave me a book.", "ap": "sòng"}, {"q": "妈妈＿我一个苹果。", "a": "给", "en": "Mom gave me an apple.", "ap": "gěi"}, {"q": "这本词典是爸爸＿我的。", "a": "送", "en": "Dad gave me this dictionary.", "ap": "sòng"}], "examples": [{"zh": "他送我一本书。", "en": "He gave me a book.", "py": "tā sòng wǒ yī běn shū 。"}, {"zh": "妈妈给我一个苹果。", "en": "Mom gave me an apple.", "py": "mā mā gěi wǒ yí gè píng guǒ 。"}, {"zh": "老师给我们每人一支铅笔。", "en": "The teacher gave each of us a pencil.", "py": "lǎo shī gěi wǒ men měi rén yī zhī qiān bǐ 。"}]}, {"id": "g2-l13-p2", "l": 13, "name": "比较句(7)", "nameEn": "Comparative Sentences (7)", "ex": "“比”字句中，数量短语放在形容词后面，表示具体差多少。", "exEn": "Put the number after the adjective to say exactly how much more.", "items": [{"q": "今天的生词比昨天多了十＿。", "a": "个", "en": "Today has ten more new words than yesterday.", "ap": "gè"}, {"q": "姐姐比我大三＿。", "a": "岁", "en": "My older sister is three years older than me.", "ap": "suì"}, {"q": "坐飞机比坐火车快五个小时＿。", "a": "多", "en": "Flying is over five hours faster than the train.", "ap": "duō"}], "examples": [{"zh": "今天的生词比昨天多了十个。", "en": "Today has ten more new words than yesterday.", "py": "jīn tiān de shēng cí bǐ zuó tiān duō le shí gè 。"}, {"zh": "姐姐比我大三岁。", "en": "My sister is three years older than me.", "py": "jiě jiě bǐ wǒ dà sān suì 。"}, {"zh": "坐飞机比坐火车快五个多小时。", "en": "Flying is over five hours faster than the train.", "py": "zuò fēi jī bǐ zuò huǒ chē kuài wǔ gè duō xiǎo shí 。"}]}, {"id": "g2-l13-p3", "l": 13, "name": "比较句(8)", "nameEn": "Comparative Sentences (8)", "ex": "“比”字句中，“一点儿”“一些”放在形容词后，表示差别不大。", "exEn": "一点儿 / 一些 after the adjective = only a small difference.", "items": [{"q": "那条比这条短＿。", "a": "一点儿", "en": "That one is a bit shorter than this one.", "ap": "yì diǎn ér"}, {"q": "姐姐比我高＿。", "a": "一些", "en": "My sister is a bit taller than me.", "ap": "yī xiē"}, {"q": "今天的苹果比昨天的贵＿。", "a": "一点儿", "en": "Today's apples cost a bit more than yesterday's.", "ap": "yì diǎn ér"}], "examples": [{"zh": "那间教室比这间大一些。", "en": "That classroom is a bit bigger than this one.", "py": "nà jiān jiào shì bǐ zhè jiān dà yī xiē 。"}, {"zh": "姐姐比我高一点儿。", "en": "My sister is a bit taller than me.", "py": "jiě jiě bǐ wǒ gāo yì diǎn ér 。"}, {"zh": "这个比那个贵一点儿。", "en": "This one is a bit more expensive than that one.", "py": "zhè ge bǐ nà ge guì yì diǎn ér 。"}]}, {"id": "g2-l14-p1", "l": 14, "name": "存现句(2)", "nameEn": "Existential Sentences (2)", "ex": "“着”构成存现句：处所 + 动词 + 着 + 不确指的人或事物（墙上挂着一幅画）。", "exEn": "Location + verb + 着 + a person/thing: 'There's … hanging/sitting …'.", "items": [{"q": "桌上放＿一本书。", "a": "着", "en": "There's a book lying on the table.", "ap": "zhe"}, {"q": "墙上挂＿一幅画。", "a": "着", "en": "A picture is hanging on the wall.", "ap": "zhe"}, {"q": "门口站＿一个人。", "a": "着", "en": "A person is standing at the door.", "ap": "zhe"}], "examples": [{"zh": "你家楼下站着一个人。", "en": "There's someone standing downstairs.", "py": "nǐ jiā lóu xià zhàn zhe yí gè rén 。"}, {"zh": "爸爸手里拿着一杯咖啡。", "en": "Dad is holding a cup of coffee.", "py": "bà bà shǒu lǐ ná zhe yī bēi kā fēi 。"}, {"zh": "那间教室里坐着不少学生。", "en": "Quite a few students are sitting in that classroom.", "py": "nà jiān jiào shì lǐ zuò zhe bù shǎo xué shēng 。"}]}, {"id": "g2-l14-p2", "l": 14, "name": "程度副词“多”", "nameEn": "Adverb of Degree 多", "ex": "“多”用在形容词前，表示程度很高，多用于感叹句（多好看啊）。", "exEn": "多 before an adjective in an exclamation: 'how …!'", "items": [{"q": "这个电影＿有意思啊！", "a": "多", "en": "How interesting this movie is!", "ap": "duō"}, {"q": "他跑＿快啊！", "a": "多", "en": "How fast he runs!", "ap": "duō"}, {"q": "今天多冷＿！", "a": "啊", "en": "How cold it is today!", "ap": "a"}], "examples": [{"zh": "这个电影多有意思啊！", "en": "How interesting this movie is!", "py": "zhè ge diàn yǐng duō yǒu yì si a ！"}, {"zh": "他跑得多快啊！", "en": "How fast he runs!", "py": "tā pǎo dé duō kuài a ！"}, {"zh": "今天多冷啊！", "en": "How cold it is today!", "py": "jīn tiān duō lěng a ！"}]}, {"id": "g2-l14-p3", "l": 14, "name": "复合趋向补语", "nameEn": "Compound Complement of Direction", "ex": "简单趋向补语前面再加上、下、进、出、回、过：跑上来、走进去。", "exEn": "Add 上下进出回过 before 来/去: 跑上来, 走进去.", "items": [{"q": "他跑＿楼来了。", "a": "上", "en": "He ran upstairs.", "ap": "shàng"}, {"q": "他走进＿去了。", "a": "去", "en": "He walked inside.", "ap": "qù"}, {"q": "她从楼上跑＿来了。", "a": "下", "en": "She ran down from upstairs.", "ap": "xià"}], "examples": [{"zh": "他跑上楼来了。", "en": "He ran upstairs.", "py": "tā pǎo shàng lóu lái le 。"}, {"zh": "他走进教室去了。", "en": "He walked into the classroom.", "py": "tā zǒu jìn jiào shì qù le 。"}, {"zh": "她从楼上跑下来了。", "en": "She ran down from upstairs.", "py": "tā cóng lóu shàng pǎo xià lái le 。"}]}, {"id": "g2-l15-p1", "l": 15, "name": "动量补语(1)", "nameEn": "Complement of Frequency (1)", "ex": "用次、遍、趟、下等表示动作发生的次数，放在动词后面。", "exEn": "次 / 遍 / 趟 / 下 after the verb counts how many times.", "items": [{"q": "这个电影我看＿两遍。", "a": "了", "en": "I've seen this movie twice.", "ap": "le"}, {"q": "请你再说一＿。", "a": "次", "en": "Please say it once more.", "ap": "cì"}, {"q": "我去＿三趟北京。", "a": "了", "en": "I've been to Beijing three times.", "ap": "le"}], "examples": [{"zh": "这个电影我看了两遍。", "en": "I've seen this movie twice.", "py": "zhè ge diàn yǐng wǒ kàn le liǎng biàn 。"}, {"zh": "请你再说一次。", "en": "Please say it once more.", "py": "qǐng nǐ zài shuō yī cì 。"}, {"zh": "我去过三趟北京。", "en": "I've been to Beijing three times.", "py": "wǒ qù guò sān tàng běi jīng 。"}]}, {"id": "g2-l15-p2", "l": 15, "name": "动量补语(2)", "nameEn": "Complement of Frequency (2)", "ex": "宾语是事物名词时，一般放在动量补语后面；是人称代词则放在前面。", "exEn": "Put objects after the frequency complement; pronouns go before it.", "items": [{"q": "我昨天去＿一趟超市。", "a": "了", "en": "I went to the supermarket once yesterday.", "ap": "le"}, {"q": "他敲＿一下门。", "a": "了", "en": "He knocked on the door once.", "ap": "le"}, {"q": "老师叫＿我一声。", "a": "了", "en": "The teacher called my name once.", "ap": "le"}], "examples": [{"zh": "我昨天去了一趟超市。", "en": "I went to the supermarket once yesterday.", "py": "wǒ zuó tiān qù le yī tàng chāo shì 。"}, {"zh": "他敲了一下门。", "en": "He knocked on the door once.", "py": "tā qiāo le yī xià mén 。"}, {"zh": "老师叫了我一声。", "en": "The teacher called out to me.", "py": "lǎo shī jiào le wǒ yī shēng 。"}]}, {"id": "g2-l15-p3", "l": 15, "name": "“有”字句(2)", "nameEn": "“有”Sentence (2)", "ex": "“有”表示达到某个数量（有一米二高、有三十个人）。", "exEn": "有 = 'reach / amount to' a quantity: 有三米长, 有三十个人.", "items": [{"q": "这个孩子＿一米二高。", "a": "有", "en": "The child is 1.2 meters tall.", "ap": "yǒu"}, {"q": "我们班＿三十个人。", "a": "有", "en": "Our class has thirty students.", "ap": "yǒu"}, {"q": "这条路＿两公里长。", "a": "有", "en": "This road is two kilometers long.", "ap": "yǒu"}], "examples": [{"zh": "这个孩子有一米二高。", "en": "The child is 1.2 meters tall.", "py": "zhè ge hái zi yǒu yī mǐ èr gāo 。"}, {"zh": "我们班有三十个人。", "en": "Our class has thirty students.", "py": "wǒ men bān yǒu sān shí gè rén 。"}, {"zh": "这条路有两公里长。", "en": "This road is two kilometers long.", "py": "zhè tiáo lù yǒu liǎng gōng lǐ zhǎng 。"}]}];
 const SECTIONS = [
