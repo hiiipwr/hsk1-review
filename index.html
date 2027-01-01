@@ -169,6 +169,10 @@
        font-size:17px; line-height:1; color:var(--ink); cursor:pointer; padding:0; flex:none;
        display:inline-flex; align-items:center; justify-content:center;}
   .spk:active{transform:scale(.94)}
+  .vsq-row{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:var(--muted); font-size:14px;}
+  .vsq{background:none; border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:13px;
+       color:var(--ink); cursor:pointer; font-family:inherit;}
+  .vsq.on{background:var(--ink); color:var(--bg); border-color:var(--ink);}
   .sect{font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted);
     width:100%; text-align:left; margin-top:16px; border-bottom:1px solid var(--line); padding-bottom:6px}
   .sec-meta{font-size:12px; color:var(--muted); line-height:1.5}
@@ -1508,12 +1512,20 @@ function todayKey(){ return new Date().toISOString().slice(0,10); }
 
 /* ---------- audio: bundled clips (Vivian) with system-TTS fallback ---------- */
 let AUD = null;
+const VR_KEY = "hsk1_voice_rate_v1";
+let VOICE_RATE = (() => { const v = parseFloat(localStorage.getItem(VR_KEY)); return (v >= 0.5 && v <= 1.5) ? v : 1; })();
+function setVoiceRate(r){
+  VOICE_RATE = r;
+  try{ localStorage.setItem(VR_KEY, String(r)); }catch(e){}
+  document.querySelectorAll(".vsq").forEach(b => b.classList.toggle("on", Math.abs(parseFloat(b.dataset.vrate) - r) < 0.01));
+}
 function speakFallback(text){
   try{
     if(!text || !("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "zh-CN";
+    u.rate = VOICE_RATE;
     speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -1521,6 +1533,8 @@ function playClip(file, text){
   try{ if(AUD) AUD.pause(); }catch(e){}
   if(!file){ speakFallback(text); return; }
   const a = new Audio(file);
+  a.playbackRate = VOICE_RATE;
+  try{ a.preservesPitch = true; }catch(e){}
   AUD = a;
   let fell = false;
   const fb = () => { if(!fell){ fell = true; speakFallback(text); } };
@@ -1534,7 +1548,9 @@ function spkBtn(file, text){
 }
 document.addEventListener("click", e => {
   const b = e.target && e.target.closest ? e.target.closest(".spk") : null;
-  if(b){ e.preventDefault(); e.stopPropagation(); playClip(b.dataset.a, b.dataset.t); }
+  if(b){ e.preventDefault(); e.stopPropagation(); playClip(b.dataset.a, b.dataset.t); return; }
+  const v = e.target && e.target.closest ? e.target.closest(".vsq") : null;
+  if(v){ e.preventDefault(); setVoiceRate(parseFloat(v.dataset.vrate)); }
 });
 
 /* ---------- progress sync: private GitHub gist ---------- */
@@ -1907,7 +1923,11 @@ function renderHome(note){
       <div class="sec-body ${uiSec === "ess" ? "open" : ""}" data-sec-body="ess">
         <div class="sec-inner">${sxHtml}</div>
       </div>` : ""}
-    <button class="btn ghost" id="sync-btn" style="width:100%; margin-top:14px; font-size:14px">⚙ Sync</button>
+    <div class="vsq-row">
+      <span>Voice speed</span>
+      ${[0.75, 0.85, 1].map(r => `<button class="vsq ${Math.abs(VOICE_RATE - r) < 0.01 ? "on" : ""}" data-vrate="${r}">${r}×</button>`).join("")}
+    </div>
+    <button class="btn ghost" id="sync-btn" style="width:100%; margin-top:10px; font-size:14px">⚙ Sync</button>
   `);
   const sb = document.getElementById("sync-btn");
   if(sb) sb.onclick = renderSyncScreen;
