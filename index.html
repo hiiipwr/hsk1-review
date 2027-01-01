@@ -165,6 +165,10 @@
   .mode-btn small{color:var(--muted); font-weight:400; font-size:13px; white-space:nowrap}
   .mode-btn:active{transform:scale(.985)}
   .mode-btn:disabled{opacity:.45; cursor:default}
+  .spk{background:none; border:1px solid var(--line); border-radius:50%; width:38px; height:38px;
+       font-size:17px; line-height:1; color:var(--ink); cursor:pointer; padding:0; flex:none;
+       display:inline-flex; align-items:center; justify-content:center;}
+  .spk:active{transform:scale(.94)}
   .sect{font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted);
     width:100%; text-align:left; margin-top:16px; border-bottom:1px solid var(--line); padding-bottom:6px}
   .sec-meta{font-size:12px; color:var(--muted); line-height:1.5}
@@ -1502,6 +1506,37 @@ function load(){
 function save(){ localStorage.setItem(KEY, JSON.stringify(store)); if(typeof queuePush === "function") queuePush(); }
 function todayKey(){ return new Date().toISOString().slice(0,10); }
 
+/* ---------- audio: bundled clips (Vivian) with system-TTS fallback ---------- */
+let AUD = null;
+function speakFallback(text){
+  try{
+    if(!text || !("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN";
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function playClip(file, text){
+  try{ if(AUD) AUD.pause(); }catch(e){}
+  if(!file){ speakFallback(text); return; }
+  const a = new Audio(file);
+  AUD = a;
+  let fell = false;
+  const fb = () => { if(!fell){ fell = true; speakFallback(text); } };
+  a.onerror = fb;
+  const pr = a.play();
+  if(pr && pr.catch) pr.catch(fb);
+}
+function spkBtn(file, text){
+  const t = String(text || "").replace(/"/g, "&quot;");
+  return `<button type="button" class="spk" data-a="${file}" data-t="${t}">🔊</button>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target && e.target.closest ? e.target.closest(".spk") : null;
+  if(b){ e.preventDefault(); e.stopPropagation(); playClip(b.dataset.a, b.dataset.t); }
+});
+
 /* ---------- progress sync: private GitHub gist ---------- */
 const SYNC_GIST = "067b9723da5b634d8397254047ce736f";
 const SKEY = "hsk1_review_sync_v1";
@@ -1932,6 +1967,7 @@ function renderFlip(w, item){
   shell(`
     ${item.isNew ? "" : `<div class="prompt">what does this mean?</div>`}
     <div class="hanzi" id="flip-front">${w.h}</div>
+    <div style="display:flex; justify-content:center; margin:-4px 0 6px">${spkBtn("audio/" + w.id + ".m4a", w.h)}</div>
     <div class="hint-tap" id="flip-hint">tap to reveal <span class="kbd">[space]</span></div>
     <div id="flip-back" style="display:none; width:100%"></div>
   `);
@@ -1950,7 +1986,7 @@ function renderFlip(w, item){
       ${w.pos ? `<div class="pos">${w.pos}</div>` : ""}
       <div class="meaning">${w.e}</div>
       ${w.ez ? `<div class="example">
-        <div class="zh">${w.ez}</div>
+        <div class="zh">${w.ez} ${spkBtn("audio/" + w.id + "-x.m4a", w.ez)}</div>
         <div class="py">${w.ep}</div>
         <div class="en">${w.ee}</div>
       </div>` : ""}`;
@@ -1969,6 +2005,7 @@ function renderMC(w, item){
   shell(`
     <div class="prompt">choose the meaning</div>
     <div class="hanzi">${w.h}</div>
+    <div style="display:flex; justify-content:center; margin:-4px 0 4px">${spkBtn("audio/" + w.id + ".m4a", w.h)}</div>
     <div class="pinyin">${w.p}</div>
     <div class="choices" id="mc-opts">
       ${opts.map((o,i) => `<button data-i="${i}">${o}</button>`).join("")}
@@ -2021,7 +2058,7 @@ function renderCloze(w, item){
     document.getElementById("cloze-fb").className = "fb " + (ok ? "ok" : "no");
     document.getElementById("cloze-reveal").innerHTML = `
       <div class="example">
-        <div class="zh">${w.ez}</div>
+        <div class="zh">${w.ez} ${spkBtn("audio/" + w.id + "-x.m4a", w.ez)}</div>
         <div class="py">${w.ep}</div>
       </div>`;
     showGrades(item, ok ? "good" : "again");
@@ -2061,9 +2098,11 @@ function renderGrammar(item){
     document.getElementById("g-check").disabled = true;
     document.getElementById("g-fb").textContent = ok ? "✓ correct" : "✗ answer: " + q.a;
     document.getElementById("g-fb").className = "fb " + (ok ? "ok" : "no");
+    const full = q.q.replace("＿", q.a);
     document.getElementById("g-reveal").innerHTML = `
+      <div style="display:flex; justify-content:center; margin-bottom:6px">${spkBtn("audio/" + g.id + "-i" + ((item.gi || 0) + 1) + ".m4a", full)}</div>
       <div class="g-ex"><b>${g.name}</b> — ${g.ex}<div class="en" style="margin-top:5px">${g.exEn}</div></div>
-      ${g.examples.map(e => `<div class="example"><div class="zh">${e.zh}</div><div class="py">${e.py}</div><div class="en">${e.en}</div></div>`).join("")}`;
+      ${g.examples.map((e, k) => `<div class="example"><div class="zh">${e.zh} ${spkBtn("audio/" + g.id + "-e" + (k + 1) + ".m4a", e.zh)}</div><div class="py">${e.py}</div><div class="en">${e.en}</div></div>`).join("")}`;
     showGrades(item, ok ? "good" : "again");
   };
   document.getElementById("g-check").onclick = check;
@@ -2124,6 +2163,8 @@ function renderOrder(w, item){
     graded = true;
     document.getElementById("order-fb").textContent = ok ? "✓ correct" : "✗ " + w.ez;
     document.getElementById("order-fb").className = "fb " + (ok ? "ok" : "no");
+    document.getElementById("order-fb").insertAdjacentHTML("afterend",
+      `<div style="display:flex; justify-content:center; margin-top:6px">${spkBtn("audio/" + w.id + "-x.m4a", w.ez)}</div>`);
     document.getElementById("order-actions").style.display = "none";
     [...bankEl.children, ...zone.children].forEach(el => el.onclick = null);
     if(!ok) zone.classList.add("filled");
