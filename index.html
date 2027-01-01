@@ -1492,6 +1492,7 @@ function load(){
           if(!id.startsWith("sx-")) MODES.forEach(m => s.mseen[m][id] = true);
         });
       }
+      MODES.forEach(m => { s.mseen[m] = s.mseen[m] || {}; });   // modes added later (e.g. grammar) must exist on old stores
       return s;
     }
   }catch(e){}
@@ -1578,7 +1579,8 @@ function buildSession(mode, deck){
     const cur = lessons.find(L => byL[L].some(w => !mseen[w.id]));
     const fresh = (cur === undefined ? [] : byL[cur].filter(w => !mseen[w.id]))
       .map(w => itemFor(w, true));
-    const due = shuffle(deck.filter(w => isDue(w.id)));
+    const freshIds = new Set(fresh.map(i => i.id));
+    const due = shuffle(deck.filter(w => isDue(w.id) && !freshIds.has(w.id)));
     const duePart = due.slice(0, Math.max(0, CAP - fresh.length)).map(w => itemFor(w, false));
     return fresh.concat(duePart);   // lesson points lead, then comprehensive reviews
   }
@@ -1586,7 +1588,7 @@ function buildSession(mode, deck){
   const duePart = due.slice(0, CAP).map(w => itemFor(w, false));   // batch = at most 20 words
   // this exercise's own new words: not yet done in THIS mode (matches the button's count,
   // so an enabled button always yields a session — words studied elsewhere count as new here)
-  const fresh = deck.filter(w => !mseen[w.id])
+  const fresh = deck.filter(w => !mseen[w.id] && !isDue(w.id))   // due words already live in the review part
                     .slice(0, CAP - duePart.length)
                     .map(w => itemFor(w, true));
   if(mode === "flashcards"){
@@ -2062,8 +2064,8 @@ function grade(item, g){
   if(item._graded) return; item._graded = true;
   schedule(item.id, g);
   // per-exercise counter: only the exercise you're doing advances
-  if(sessionKind === "hsk" && store.mseen && store.mseen[sessionMode]){
-    store.mseen[sessionMode][item.id] = true;
+  if(sessionKind === "hsk" && store.mseen){
+    (store.mseen[sessionMode] = store.mseen[sessionMode] || {})[item.id] = true;
   }
   sessionStats[g]++;
   if(g === "again" && item.tries < 3){
