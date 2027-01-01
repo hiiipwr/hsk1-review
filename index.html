@@ -1499,14 +1499,133 @@ function load(){
   const mseen = {}; MODES.forEach(m => mseen[m] = {});
   return {srs:{}, seen:{}, mseen, settings:{newLimit:20}, newDay:{}, streak:{day:null, n:0}, session:null};
 }
-function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
+function save(){ localStorage.setItem(KEY, JSON.stringify(store)); if(typeof queuePush === "function") queuePush(); }
 function todayKey(){ return new Date().toISOString().slice(0,10); }
+
+/* ---------- progress sync: private GitHub gist ---------- */
+const SYNC_GIST = "067b9723da5b634d8397254047ce736f";
+const SKEY = "hsk1_review_sync_v1";
+const SYNC_DEFAULT_TOKEN = "";   // injected into the PRIVATE builds only; "" in the public PWA
+let syncing = false, pushTimer = null, syncMsg = "";
+function syncCfg(){ let c = {}; try{ c = JSON.parse(localStorage.getItem(SKEY)) || {}; }catch(e){}
+  if(!c.token && SYNC_DEFAULT_TOKEN) c.token = SYNC_DEFAULT_TOKEN;
+  return c; }
+function setSyncCfg(c){ localStorage.setItem(SKEY, JSON.stringify(c)); }
+function syncBody(){
+  return JSON.stringify({v:1, at:Date.now(), srs:store.srs, seen:store.seen,
+    mseen:store.mseen, newDay:store.newDay, streak:store.streak});
+}
+function mergeRemote(remote){        // merge remote into the local store — union + newest-wins per item
+  if(!remote || !remote.srs) return false;
+  let changed = false;
+  Object.entries(remote.srs).forEach(([id, y]) => {
+    const x = store.srs[id];
+    if(!x || (y.t||0) > (x.t||0)){ store.srs[id] = y; changed = true; }
+  });
+  Object.keys(remote.seen||{}).forEach(id => {
+    if(!(store.seen||{})[id]){ store.seen = store.seen||{}; store.seen[id] = true; changed = true; }
+  });
+  Object.entries(remote.mseen||{}).forEach(([m, obj]) => {
+    store.mseen[m] = store.mseen[m] || {};
+    Object.keys(obj||{}).forEach(id => { if(!store.mseen[m][id]){ store.mseen[m][id] = true; changed = true; } });
+  });
+  Object.entries(remote.newDay||{}).forEach(([d, n]) => {
+    if((n||0) > ((store.newDay||{})[d]||0)){ store.newDay[d] = n; changed = true; }
+  });
+  if(remote.streak && (remote.streak.day||"") > ((store.streak||{}).day||"")){ store.streak = remote.streak; changed = true; }
+  return changed;
+}
+async function ghGet(token, gid){
+  const r = await fetch("https://api.github.com/gists/" + gid,
+    {headers:{Authorization:"Bearer " + token, Accept:"application/vnd.github+json"}});
+  if(!r.ok) throw new Error("GET " + r.status);
+  const j = await r.json();
+  const f = j.files && j.files["hsk1-progress.json"];
+  return f ? JSON.parse(f.content) : null;
+}
+async function ghPut(token, gid){
+  const r = await fetch("https://api.github.com/gists/" + gid, {method:"PATCH",
+    headers:{Authorization:"Bearer " + token, Accept:"application/vnd.github+json", "Content-Type":"application/json"},
+    body: JSON.stringify({files:{"hsk1-progress.json":{content: syncBody()}}})});
+  if(!r.ok) throw new Error("PATCH " + r.status);
+}
+function syncRefresh(){ const el = document.getElementById("sync-msg"); if(el) el.textContent = syncMsg; }
+async function pullSync(manual){
+  const c = syncCfg(); if(!c.token) return;
+  try{
+    syncing = true;
+    const remote = await ghGet(c.token, SYNC_GIST);
+    const ch = remote ? mergeRemote(remote) : false;
+    if(ch) localStorage.setItem(KEY, JSON.stringify(store));
+    syncing = false;
+    c.last = Date.now(); setSyncCfg(c);
+    syncMsg = ch ? "pulled newer progress" : "up to date";
+    if(ch) render();
+  }catch(e){ syncing = false; syncMsg = "pull failed: " + e.message; }
+  if(manual) syncRefresh();
+}
+async function pushSync(manual){
+  const c = syncCfg(); if(!c.token) return;
+  try{
+    syncing = true;
+    const remote = await ghGet(c.token, SYNC_GIST);   // merge first so another device's newer work isn't clobbered
+    if(remote && mergeRemote(remote)) localStorage.setItem(KEY, JSON.stringify(store));
+    await ghPut(c.token, SYNC_GIST);
+    syncing = false;
+    c.last = Date.now(); setSyncCfg(c);
+    syncMsg = "synced";
+  }catch(e){ syncing = false; syncMsg = "sync failed: " + e.message; }
+  if(manual) syncRefresh();
+}
+function queuePush(){
+  if(syncing) return;
+  const c = syncCfg(); if(!c.token) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => pushSync(), 4000);
+}
+function renderSyncScreen(){
+  document.getElementById("grade-area").innerHTML = "";
+  const c = syncCfg();
+  shell(`
+    <div class="prompt">sync</div>
+    <div class="meaning">Progress sync</div>
+    <div style="text-align:center; color:var(--muted); font-size:13px; line-height:1.7; margin-bottom:10px">
+      ${c.last ? "last synced " + new Date(c.last).toLocaleString() : "never synced on this device"}<br>
+      ${c.token ? "token saved on this device ✓" : "no token yet — paste a GitHub token with gist scope"}
+    </div>
+    <div class="answer-row">
+      <input id="sync-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="${c.token ? "token saved — paste a new one to replace" : "GitHub token (gist scope)"}">
+    </div>
+    <div class="home-actions" style="margin-top:12px">
+      <button class="btn" id="sync-save">Save token & sync</button>
+      <button class="btn ghost" id="sync-now">Pull now</button>
+      <button class="btn ghost" id="home-btn">← Home</button>
+    </div>
+    <div class="en" id="sync-msg" style="text-align:center; margin-top:10px; color:var(--muted)">${syncMsg || ""}</div>
+  `);
+  document.getElementById("sync-save").onclick = async () => {
+    const v = document.getElementById("sync-token").value.trim();
+    const cur = syncCfg();
+    if(v) cur.token = v;
+    if(!cur.token){ syncMsg = "paste a token first"; syncRefresh(); return; }
+    setSyncCfg(cur);
+    syncMsg = "syncing…"; syncRefresh();
+    await pushSync(true);
+    renderSyncHomeNote();
+  };
+  document.getElementById("sync-now").onclick = () => { syncMsg = "pulling…"; syncRefresh(); pullSync(true); };
+  document.getElementById("home-btn").onclick = () => renderHome();
+}
+function renderSyncHomeNote(){}
+
 function gloss(w){ return (w.e || w.en || "").split(";")[0].trim(); }
 
 /* ---------- SRS (SM-2 variant: Again / Hard / Good) ---------- */
 function schedule(id, grade){
   const now = Date.now();
   const s = store.srs[id] || {r:0, e:2.5, i:0, d:0, l:0, l2:todayKey()};
+  s.t = now;
   const first = !store.srs[id];
   if(grade === "again"){
     s.r = 0; s.e = Math.max(1.3, s.e - 0.2); s.i = 0; s.d = now + 10*MIN; s.l++;
@@ -1753,7 +1872,10 @@ function renderHome(note){
       <div class="sec-body ${uiSec === "ess" ? "open" : ""}" data-sec-body="ess">
         <div class="sec-inner">${sxHtml}</div>
       </div>` : ""}
+    <button class="btn ghost" id="sync-btn" style="width:100%; margin-top:14px; font-size:14px">⚙ Sync</button>
   `);
+  const sb = document.getElementById("sync-btn");
+  if(sb) sb.onclick = renderSyncScreen;
   const rb = document.getElementById("resume-btn");
   if(rb) rb.onclick = resumeSession;
   // toggle in place — no full re-render, so the content flows smoothly
@@ -2475,6 +2597,7 @@ document.getElementById("btn-reset").onclick = () => {
 /* ---- boot ---- */
 renderStats();
 renderHome();
+setTimeout(() => pullSync(), 800);   // pull latest progress from the gist on launch
 
 /* ---- PWA: register service worker (http(s) only) ---- */
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
